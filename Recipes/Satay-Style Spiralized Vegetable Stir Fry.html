@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Spiralize your zucchini and squash. Clean and press excess water from zucchini with paper towel. See notes for presenting watery spiralized vegetables and zoodles!</p><p class="line">Next, chop your cabbage and red onion. Set aside.</p><p class="line">Heat a wok or skillet to medium high or high and add in your creamy nut butter. (Make sure it’s smooth or slightly creamy beforehand), sesame oil, tamari, garlic, and chili flakes.</p><p class="line">Mix all together and let is melt in pan on medium to medium low, until combined.</p><p class="line">Toss in your onion and cabbage and stir fry on medium high for 1-2 minutes.</p><p class="line">Add in your zucchini noodles and remaining seasoning and spices.</p><p class="line">Stir fry all together for a few minutes until veggies are cooked and coated but not soggy. Remove and garnish with more chili flakes, cilantro, green onion, Thai pepper,splash of lime juice if desired. Drizzle with optional asian chili sauce for a nice kick!</p><p class="line">Great with cooked chicken or beef or shrimp! Or by itself! Keeps well in fridge in airtight container for up to 3-4 days.</p><p class="line">Bake the zoodles first. Or let them sit in a colander with a pinch of sea salt. This will extract a lot of the water and then you can press them dry.</p><p class="line">If baking, preheat the oven to 350 degrees F. Arrange the veggies noodles on a very large baking sheet or casserole dish. Space them out so they are not clumped. Toss with a bit of kosher salt.</p><p class="line">Bake for 10-15 minutes and then place on a towel and press dry. Bam! They are ready for noodle stir fry!</p>
+            <p class="line" itemprop="recipeInstructions">Spiralize your zucchini and squash. Clean and press excess water from zucchini with paper towel. See notes for presenting watery spiralized vegetables and zoodles!</p><p class="line" itemprop="recipeInstructions">Next, chop your cabbage and red onion. Set aside.</p><p class="line" itemprop="recipeInstructions">Heat a wok or skillet to medium high or high and add in your creamy nut butter. (Make sure it’s smooth or slightly creamy beforehand), sesame oil, tamari, garlic, and chili flakes.</p><p class="line" itemprop="recipeInstructions">Mix all together and let is melt in pan on medium to medium low, until combined.</p><p class="line" itemprop="recipeInstructions">Toss in your onion and cabbage and stir fry on medium high for 1-2 minutes.</p><p class="line" itemprop="recipeInstructions">Add in your zucchini noodles and remaining seasoning and spices.</p><p class="line" itemprop="recipeInstructions">Stir fry all together for a few minutes until veggies are cooked and coated but not soggy. Remove and garnish with more chili flakes, cilantro, green onion, Thai pepper,splash of lime juice if desired. Drizzle with optional asian chili sauce for a nice kick!</p><p class="line" itemprop="recipeInstructions">Great with cooked chicken or beef or shrimp! Or by itself! Keeps well in fridge in airtight container for up to 3-4 days.</p><p class="line" itemprop="recipeInstructions">Bake the zoodles first. Or let them sit in a colander with a pinch of sea salt. This will extract a lot of the water and then you can press them dry.</p><p class="line" itemprop="recipeInstructions">If baking, preheat the oven to 350 degrees F. Arrange the veggies noodles on a very large baking sheet or casserole dish. Space them out so they are not clumped. Toss with a bit of kosher salt.</p><p class="line" itemprop="recipeInstructions">Bake for 10-15 minutes and then place on a towel and press dry. Bam! They are ready for noodle stir fry!</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Serving Size: 1 Calories: 200 Sugar: 3 g Sodium: 600 mg Fat: 13 g Saturated Fat: 2 g Unsaturated Fat: 0 g Trans Fat: 0 g Carbohydrates: 12 g Fiber: 3 g Protein: 7 g Cholesterol: 0 mg</p>
     </div>
 </div>
+
 
 
 

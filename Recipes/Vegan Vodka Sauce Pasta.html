@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Bring a large pot of water to a boil and cook pasta according to package instructions. Be sure to salt the water for extra flavor.</p><p class="line">Add the cashews to a bowl and cover with boiling water. If you ever have an issue with cashews not getting smooth in your blender, add them a a pot on the stove with water and boil for 20 minutes, then drain off the water.</p><p class="line">Mince the garlic, chop the onion, and add to a saute pan with the olive oil.</p><p class="line">Saute until lightly golden brown, about 5 minutes over medium/low heat.</p><p class="line">Reduce heat to low, pour in the vodka and let simmer for about 10 minutes. Be sure all of the vodka is cooked off before moving on to the next step.</p><p class="line">Add the cans of tomatoes to the mixture and simmer for 10 minutes so the flavors can absorb.</p><p class="line">Transfer to a</p><p class="line">. Add in the drained and rinsed cashews and all remaining ingredients aside from the basil.</p><p class="line">Process until completely smooth.</p><p class="line">Taste and adjust seasonings as desired.</p><p class="line">Pour the sauce back into the saute pan. Stir in the basil. If using the vegan parmesan cheese, stir it in and let it cook for a couple of minutes.</p><p class="line">Combine with the cooked pasta and stir until well incorporated.</p><p class="line">Top with extra fresh basil and enjoy!</p>
+            <p class="line" itemprop="recipeInstructions">Bring a large pot of water to a boil and cook pasta according to package instructions. Be sure to salt the water for extra flavor.</p><p class="line" itemprop="recipeInstructions">Add the cashews to a bowl and cover with boiling water. If you ever have an issue with cashews not getting smooth in your blender, add them a a pot on the stove with water and boil for 20 minutes, then drain off the water.</p><p class="line" itemprop="recipeInstructions">Mince the garlic, chop the onion, and add to a saute pan with the olive oil.</p><p class="line" itemprop="recipeInstructions">Saute until lightly golden brown, about 5 minutes over medium/low heat.</p><p class="line" itemprop="recipeInstructions">Reduce heat to low, pour in the vodka and let simmer for about 10 minutes. Be sure all of the vodka is cooked off before moving on to the next step.</p><p class="line" itemprop="recipeInstructions">Add the cans of tomatoes to the mixture and simmer for 10 minutes so the flavors can absorb.</p><p class="line" itemprop="recipeInstructions">Transfer to a</p><p class="line" itemprop="recipeInstructions">. Add in the drained and rinsed cashews and all remaining ingredients aside from the basil.</p><p class="line" itemprop="recipeInstructions">Process until completely smooth.</p><p class="line" itemprop="recipeInstructions">Taste and adjust seasonings as desired.</p><p class="line" itemprop="recipeInstructions">Pour the sauce back into the saute pan. Stir in the basil. If using the vegan parmesan cheese, stir it in and let it cook for a couple of minutes.</p><p class="line" itemprop="recipeInstructions">Combine with the cooked pasta and stir until well incorporated.</p><p class="line" itemprop="recipeInstructions">Top with extra fresh basil and enjoy!</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Serving: 1bowl | Calories: 482kcal | Carbohydrates: 49g | Protein: 10.4g | Fat: 28.6g | Fiber: 4.5g</p>
     </div>
 </div>
+
 
 
 

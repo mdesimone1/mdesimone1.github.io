@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style type="text/css">
+            /* Shared styles */
+            body {
+                font-family: Helvetica, sans-serif;
+                font-size: 16.0px;
+                color: #34302e;
+                margin: 0.25in;
+            }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
+            .name {
+                font-size: 18.0px;
+                font-family: Helvetica, sans-serif;
+                font-weight: normal;
+                margin: 0 0 10px 0;
+            }
+            .categories {
+                color: #605D5D;
+                font-size: 14.0px;
+                font-family: Helvetica, sans-serif;
+                font-style: italic;
+            }
+            .rating {
+                color: #d10505;
+                font-size: 14.0px;
+            }
+            .metadata {
+                font-size: 14.0px;
+            }
+            .infobox p {
+                margin: 0;
+                line-height: 150%;
+            }
+            .subhead {
+                color: #d10505;
+                font-weight: bold;
+                font-size: 14.0px;
+                text-transform: uppercase;
+                margin: 10px 0;
+            }
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
+            .ingredients p {
+                margin: 4px 0;
+            }
+            /* To prevent nutrition/directions from getting too close
+               to ingredients */
+            .ingredients {
+                padding-bottom: 10px;
+            }
+            .clear {
+                clear:both;
+            }
+            a {
+                color: #4990E2;
+                text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
+            }
+            /* Full page specific styles */
+            .text {
+                line-height: 130%;
+            }
+            .photobox {
+                
+                float: left;
+                margin-right: 14px;
+                
+                
+            }
+            .photo {
+                max-width: 140.0px;
+                max-height: 140.0px;
+                width: auto;
+                height: auto;
+            }
+            
+            .inline-image {
+                max-width: 25%;
+                max-height: 25%;
+                width: auto;
+                height: auto;
+            }
+            .photoswipe {
+                border: 1px #dddddd solid;
+                cursor: pointer;
+            }
+            .pswp__caption__center {
+                text-align: center !important;
+            }
+            .recipe {
+                
+                page-break-after: always;
+                
+                
+            }
+            .recipe:first-child {
+                border-top: 0 none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Recipe -->
+<div class="recipe" itemscope itemtype="http://schema.org/Recipe" >
+    
+    <div class="infobox">
+
+        <!-- Image -->
+        
+        <div class="photobox">
+            
+            <a href="https://www.gimmesomeoven.com/wp-content/uploads/2019/01/Vegetarian-Tofu-Moo-Shu-Recipe-4-3-400x600.jpg">
+                <img src="Images/90DF91E3-17DB-4855-B343-7DC80C97DF42/90BE00A3-FE28-4161-B66A-F12F6A6852F7.jpg" itemprop="image" class="photo photoswipe"/>
+            </a>
+            
+            
+        </div>
+        
+
+        <!-- Name -->
+        <h1 itemprop="name" class="name">Vegetarian Moo Shu</h1>
+        
+        <!-- Info -->
+        
+        
+        <!-- Rating, categories -->
+        <p itemprop="aggregateRating" class="rating" value="0"></p>
+        
+        
+        <p class="metadata">
+        
+            <!-- Cook time, prep time, servings, difficulty -->
+            
+            <b>Prep Time: </b><span itemprop="prepTime">20 minutes</span>
+            
+            <b>Cook Time: </b><span itemprop="cookTime">30 minutes</span>
+            
+            <b>Servings: </b><span itemprop="recipeYield">6</span>
+            
+
+            <!-- Source -->
+            
+                <b>Source: </b>
+                
+                    <a itemprop="url" href="https://www.gimmesomeoven.com/vegetarian-moo-shu/">
+                        <span itemprop="author">gimmesomeoven.com</span>
+                    </a>
+                
+                
+            
+        </p>
+        
+        
+        
+        <div class="clear"></div>
+        
+
+    </div>
+    
+    <div class="left-column">
+
+        <!-- Ingredients -->
+        
+        <div class="ingredientsbox">
+            <h3 class="subhead">Ingredients</h3>
+            <div class="ingredients text">
+                <p class="line" itemprop="recipeIngredient"><strong>Moo Shu Ingredients:</strong></p><p class="line" itemprop="recipeIngredient"><strong>1</strong> batch crispy tofu (see below)</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> batch sauce (see below)</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons peanut oil (or olive oil)</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> large eggs, whisked</p><p class="line" itemprop="recipeIngredient"><strong>8</strong> ounces shiitake mushrooms, stemmed and thinly sliced</p><p class="line" itemprop="recipeIngredient"><strong>4</strong> cloves garlic, minced or pressed</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> (14-ounce) bag coleslaw*</p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> cup thinly-sliced green onions</p><p class="line" itemprop="recipeIngredient">for serving: flour tortillas, lettuce cups, rice or quinoa</p><p class="line" itemprop="recipeIngredient">toppings: hoisin sauce, extra green onions, toasted sesame seeds</p><p class="line" itemprop="recipeIngredient"><strong>Crispy Tofu Ingredients:</strong></p><p class="line" itemprop="recipeIngredient"><strong>14</strong> ounces extra-firm tofu</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> teaspoons cornstarch</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon fine sea salt</p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> teaspoon black pepper</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> tablespoon peanut oil (or olive oil)</p><p class="line" itemprop="recipeIngredient"><strong>Sauce Ingredients:</strong></p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> cup hoisin sauce</p><p class="line" itemprop="recipeIngredient"><strong>1/4</strong> cup rice vinegar</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons oyster sauce</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons low-sodium soy sauce</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon toasted sesame oil</p><p class="line" itemprop="recipeIngredient"><strong>1/4</strong> teaspoon freshly-cracked black pepper</p>
+            </div>
+        </div>
+        
+        
+        <!-- Nutrition (in two-column mode it goes below the ingredients) -->
+        
+
+    </div>
+    
+    <div class="right-column">
+    
+    <!-- Description -->
+    
+
+    <!-- Directions -->
+    
+    <div class="directionsbox">
+        <h3 class="subhead">Directions</h3>
+        <div itemprop="recipeInstructions" class="directions text">
+            <p class="line" itemprop="recipeInstructions"><strong>To Make The Moo Shu:</strong></p><p class="line" itemprop="recipeInstructions">Prepare the crispy tofu (if using) and sauce. See instructions below.</p><p class="line" itemprop="recipeInstructions">Meanwhile, heat 1 tablespoon oil in a large non-stick sauté pan over medium heat. Add the whisked eggs and let then cooked undisturbed for 2-3 minutes until they are mostly set and form an omelet. Flip the omelet and cook for 1 more minute on the second side. Then transfer the omelet to a separate cutting board, and roughly chop it into small, thin pieces. Set aside.</p><p class="line" itemprop="recipeInstructions">Return the pan to the stove, and increase heat to high heat. Add 1 more tablespoon of oil and heat until shimmering. Then add the mushrooms and sauté for 3-4 minutes, stirring occasionally, until cooked and lightly browned. Add the coleslaw and half of the scallions. Saute for 2-3 minutes more, or until the cabbage has softened to your liking.</p><p class="line" itemprop="recipeInstructions">Add in the cooked tofu, 2/3 of the sauce, half of the green onions. Toss until combined.</p><p class="line" itemprop="recipeInstructions">Taste and season with additional salt and pepper if needed.</p><p class="line" itemprop="recipeInstructions">Serve over flour tortillas, lettuce cups, rice, or quinoa. Drizzle with the remaining sauce, and sprinkle with your desired garnishes. Then serve warm and enjoy!</p><p class="line" itemprop="recipeInstructions"><strong>To Make The Crispy Tofu:</strong></p><p class="line" itemprop="recipeInstructions">Slice your block of tofu into 1/4-inch-thick slabs. Lay some paper towels or a clean tea towel on a large flat surface, like a cutting board, and lay the slabs in a single layer on top of the paper towels. Cover with another layer of paper towels. Then place a second cutting board on top of the tofu, and stack a bunch of heavy cans or pots or whatever you can safely balance on top of the cutting board. The idea is to put a lot of pressure/weight on the tofu, which will help the excess water to press out into the paper towels. Let the tofu drain for at least 15-30 minutes.</p><p class="line" itemprop="recipeInstructions">Once the tofu is ready to go, slice it into your desired shapes. (I made thin strips, which you can see in the photos above.) Add the tofu to a large mixing bowl, sprinkle it evenly with the cornstarch, salt and pepper. Then toss until the tofu is evenly coated in the cornstarch mixture.</p><p class="line" itemprop="recipeInstructions">Heat oil in a large non-stick sauté pan over medium-high heat. Add the tofu and arrange it in a single layer. (You may need to do this in two batches if your pan isn&apos;t large enough for the tofu to all fit in a single layer.) Cook the tofu undisturbed until it is browned on the bottom side, about 2 minutes. Flip the tofu and cook until the second side is browned, about 1-2 minutes. Give the whole mixture a gentle toss and cook for 1 more minute, stirring occasionally, until the tofu is browned to your liking.</p><p class="line" itemprop="recipeInstructions">Transfer the tofu to a clean plate and set aside until ready to use.</p><p class="line" itemprop="recipeInstructions"><strong>To Make The Sauce:</strong></p><p class="line" itemprop="recipeInstructions">Whisk all ingredients together in a small bowl until combined.</p>
+        </div>
+    </div>
+    
+
+    <!-- Notes -->
+    
+    
+    <div class="notesbox">
+        <h3 class="subhead">Notes</h3>
+        <div itemprop="comment" class="notes text">
+            <p>*If you live in a city where bagged coleslaw is not available, feel free to make it yourself. Just thinly-slice about 12 ounces of cabbage (green, red, or a mix) and 1 small carrot, and you&apos;ll be good to go. (If you&apos;d like to speed up the process, just use the slicing attachment on a food processor!)</p><p>**If you would like to speed this recipe up, I recommend multitasking with two sauté pans. Use one to cook the egg omelet, followed by the tofu. (&lt;-- If you only have one non-stick pan, use it here!) And use the other pan to cook the stir-fry.</p>
+        </div>
+    </div>
+    
+    
+
+    <!-- Nutrition (in regular mode it goes below the notes) -->
+    
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
+
+
+    
+    
+    </div>
+    
+    <div class="clear"></div>
+
+</div>
+
+
+
+
+
+    </body>
+</html>

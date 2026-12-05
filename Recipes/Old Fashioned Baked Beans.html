@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Place the dried beans in a pot of water covered by a few inches of water and let soak overnight. Drain the beans, place them back in the pot with fresh water and bring to a boil. Simmer for one hour, then drain, reserving the liquid. See NOTE.</p><p class="line">In a Dutch oven or other oven-proof pot fry the bacon until crispy then add the onions and cook until soft and translucent, 5-7 minutes. Add the garlic and cook for another minute.</p><p class="line">Stir in the tomato sauce, molasses, brown sugar, apple cider vinegar, mustard, Worcestershire sauce, smoked paprika, salt, pepper and bay leaf.</p><p class="line">Add 1 1/2 cups of the reserved bean water and the beans.</p><p class="line">Bring everything to a simmer for a minute or two to heat it up.</p><p class="line">In the meantime preheat the oven to 325 degrees F.</p><p class="line">Transfer the Dutch oven with the lid on to the middle rack of the oven. Bake for 2 to 3 hours or until the beans are tender and the sauce has thickened, removing the lid during the last 20-30 minutes to help the sauce thicken.</p><p class="line">NOTE: If at any point during the cooking process too much liquid evaporates and the beans get dry, add a little more of the reserved bean water. The beans themselves can vary from batch to batch and you may end up either needing to add more liquid if the beans are too dry or you may need to bake the beans longer with the lid off if there is too much liquid. Adjust as needed.</p><p class="line">Add more salt the pepper to taste.</p><p class="line">Serve immediately or let cool completely and refrigerate until ready to serve. Can be reheated on the stovetop or in the microwave.</p><p class="line">SLOW COOKER METHOD: Follow steps 1 and 2 and then pour everything into the slow cooker. Cook on LOW for 6-7 hours or on HIGH for 3-4 hours or until the beans are tender. Open the lid for the last 30 minutes or longer until the sauce has thickened. If the beans are too thick at any point and too much liquid has evaporated, stir in a little extra water.</p>
+            <p class="line" itemprop="recipeInstructions">Place the dried beans in a pot of water covered by a few inches of water and let soak overnight. Drain the beans, place them back in the pot with fresh water and bring to a boil. Simmer for one hour, then drain, reserving the liquid. See NOTE.</p><p class="line" itemprop="recipeInstructions">In a Dutch oven or other oven-proof pot fry the bacon until crispy then add the onions and cook until soft and translucent, 5-7 minutes. Add the garlic and cook for another minute.</p><p class="line" itemprop="recipeInstructions">Stir in the tomato sauce, molasses, brown sugar, apple cider vinegar, mustard, Worcestershire sauce, smoked paprika, salt, pepper and bay leaf.</p><p class="line" itemprop="recipeInstructions">Add 1 1/2 cups of the reserved bean water and the beans.</p><p class="line" itemprop="recipeInstructions">Bring everything to a simmer for a minute or two to heat it up.</p><p class="line" itemprop="recipeInstructions">In the meantime preheat the oven to 325 degrees F.</p><p class="line" itemprop="recipeInstructions">Transfer the Dutch oven with the lid on to the middle rack of the oven. Bake for 2 to 3 hours or until the beans are tender and the sauce has thickened, removing the lid during the last 20-30 minutes to help the sauce thicken.</p><p class="line" itemprop="recipeInstructions">NOTE: If at any point during the cooking process too much liquid evaporates and the beans get dry, add a little more of the reserved bean water. The beans themselves can vary from batch to batch and you may end up either needing to add more liquid if the beans are too dry or you may need to bake the beans longer with the lid off if there is too much liquid. Adjust as needed.</p><p class="line" itemprop="recipeInstructions">Add more salt the pepper to taste.</p><p class="line" itemprop="recipeInstructions">Serve immediately or let cool completely and refrigerate until ready to serve. Can be reheated on the stovetop or in the microwave.</p><p class="line" itemprop="recipeInstructions">SLOW COOKER METHOD: Follow steps 1 and 2 and then pour everything into the slow cooker. Cook on LOW for 6-7 hours or on HIGH for 3-4 hours or until the beans are tender. Open the lid for the last 30 minutes or longer until the sauce has thickened. If the beans are too thick at any point and too much liquid has evaporated, stir in a little extra water.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>537 kcal<br/>Calories: 537kcal | Carbohydrates: 78g | Protein: 22g | Fat: 16g | Saturated Fat: 5g | Cholesterol: 25mg | Sodium: 1196mg | Potassium: 1319mg | Fiber: 19g | Sugar: 33g | Vitamin A: 267IU | Vitamin C: 3mg | Calcium: 168mg | Iron: 6mg</p>
     </div>
 </div>
+
 
 
 

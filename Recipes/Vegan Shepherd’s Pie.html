@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line"><strong>Here are the step-by-step instructions to make this vegan shepherds pie recipe:</strong></p><p class="line">Step One: Make Mashed Potato Topping</p><p class="line">Cut the potatoes into small cubes (I do not skin the potatoes), place in a pot, cover with water, and cook over medium to medium-high heat until boiling. Then reduce the heat a bit and cook until the potatoes are tender. Remove from heat and pour through a strainer to remove the cooking water.</p><p class="line">Add milk and butter and use a masher to mash the potatoes. I like vegan mashed potatoes with some texture so a hand masher works just fine. If you prefer a more smooth potato texture, use a mixer to whip it.</p><p class="line">Add salt to taste and stir. Set the potatoes aside.</p><p class="line">Step Two: Make the Veggie Stew Filling</p><p class="line">Make the veggie stew by combining chopped onions and carrots in a pot with oil. Cook until the carrots are tender, then add minced garlic. Add tomato paste, wine, vegetable broth, and bouillon and stir that all together. Add two bay leaves to the top of the stew and let it simmer for a while until the broth thickens a bit.</p><p class="line">Now, time for my favorite soup thickener. Add cornstarch and water in a small bowl and stir to combine. Pour this into the stew and continue cooking for about 5 more minutes until a thick sauce forms.</p><p class="line">Add the veggie crumbles, corn and peas and stir to combine.</p><p class="line">Step Three: Transfer to a Casserole Dish and Bake</p><p class="line">Pour the stew into a casserole dish and top with mashed potatoes. Bake in the preheated oven for around 30 minutes, until the mashed potato peaks have browned.</p><p class="line">Be sure and allow the veggie shepherd’s pie time to cool after you remove it from the oven!</p><p class="line">Can you freeze shepherds pie?</p><p class="line">You can freeze shepherd’s pie. Simply allow it to cool and then transfer it to a freezer-safe container. It can be frozen for up to 2 months. When you’re ready to eat it, transfer it to the fridge to thaw overnight. Then heat up individual servings or the entire dish in an oven at 350°F for up to an hour, or until heated through.</p><p class="line">How long can shepherd’s pie stay in the fridge?</p><p class="line">Once your shepherd’s pie cools completely, cover and store it in the fridge for up to 5 days.</p><p class="line">This vegan Shepherd’s Pie is a savory, filling dish that will help you realize how tasty vegan recipes can be!</p><p class="line"><strong>For the Potato Topping:</strong></p><p class="line">Chop potatoes (with skins) into small cubes (the smaller the cubes, the faster the cooking time). Place in a large pot and cover with water.</p><p class="line">Place this pot on a burner and bring to a boil. Reduce heat to simmer and cook until the potatoes are fork tender, about 15–20 minutes.</p><p class="line">Remove from heat and allow to cool slightly. Drain the potatoes into a strainer, being careful not to burn yourself with the steam.</p><p class="line">Place the cooked potatoes into a mixing bowl. Add the vegan butter slices and use a mashing tool to mash the potatoes. Slowly add the plant-based milk. Continue mashing until a desired consistency is reach. Add salt to taste and stir to combine.</p><p class="line"><strong>For the Veggie Filling:</strong></p><p class="line">Heat your oven to 400°F.</p><p class="line">Heat the olive oil in a large pot over medium heat. Add the chopped onions and chopped carrots. Cook until tender, about 10–15 minutes. Then add the minced garlic, and cook for another minute or so.</p><p class="line">Add the tomato paste, wine, vegetable broth, and no beef bouillon. Stir to combine. Add bay leaves to the top and bring this to a simmer. Continue cooking about 10 minutes. The liquid should reduce a little during this time.</p><p class="line">Add cornstarch and water in a bowl. Stir to dissolve the cornstarch. Add this into the pot and continue on simmer until a thick sauce forms, about 5 minutes.</p><p class="line">Add the veggie crumbles, frozen corn, and frozen peas. Stir to combine.</p><p class="line">Pour the veggie filling mixture into the bottom of a large casserole dish. Top with the mashed potatoes. You can either spoon the potatoes over the top, or place in a piping bag with a large start tip and create some lovely patterns on the top of your shepherd pie. Either way, be sure to create some peaks in the potato that will brown nicely while baking.</p><p class="line">Place the dish in the oven and bake around 30 minutes, until the potatoes are golden brown and the edges are bubbly.</p><p class="line">When done, remove from the oven and let stand for 10–15 minutes before serving.</p>
+            <p class="line" itemprop="recipeInstructions"><strong>Here are the step-by-step instructions to make this vegan shepherds pie recipe:</strong></p><p class="line" itemprop="recipeInstructions">Step One: Make Mashed Potato Topping</p><p class="line" itemprop="recipeInstructions">Cut the potatoes into small cubes (I do not skin the potatoes), place in a pot, cover with water, and cook over medium to medium-high heat until boiling. Then reduce the heat a bit and cook until the potatoes are tender. Remove from heat and pour through a strainer to remove the cooking water.</p><p class="line" itemprop="recipeInstructions">Add milk and butter and use a masher to mash the potatoes. I like vegan mashed potatoes with some texture so a hand masher works just fine. If you prefer a more smooth potato texture, use a mixer to whip it.</p><p class="line" itemprop="recipeInstructions">Add salt to taste and stir. Set the potatoes aside.</p><p class="line" itemprop="recipeInstructions">Step Two: Make the Veggie Stew Filling</p><p class="line" itemprop="recipeInstructions">Make the veggie stew by combining chopped onions and carrots in a pot with oil. Cook until the carrots are tender, then add minced garlic. Add tomato paste, wine, vegetable broth, and bouillon and stir that all together. Add two bay leaves to the top of the stew and let it simmer for a while until the broth thickens a bit.</p><p class="line" itemprop="recipeInstructions">Now, time for my favorite soup thickener. Add cornstarch and water in a small bowl and stir to combine. Pour this into the stew and continue cooking for about 5 more minutes until a thick sauce forms.</p><p class="line" itemprop="recipeInstructions">Add the veggie crumbles, corn and peas and stir to combine.</p><p class="line" itemprop="recipeInstructions">Step Three: Transfer to a Casserole Dish and Bake</p><p class="line" itemprop="recipeInstructions">Pour the stew into a casserole dish and top with mashed potatoes. Bake in the preheated oven for around 30 minutes, until the mashed potato peaks have browned.</p><p class="line" itemprop="recipeInstructions">Be sure and allow the veggie shepherd’s pie time to cool after you remove it from the oven!</p><p class="line" itemprop="recipeInstructions">Can you freeze shepherds pie?</p><p class="line" itemprop="recipeInstructions">You can freeze shepherd’s pie. Simply allow it to cool and then transfer it to a freezer-safe container. It can be frozen for up to 2 months. When you’re ready to eat it, transfer it to the fridge to thaw overnight. Then heat up individual servings or the entire dish in an oven at 350°F for up to an hour, or until heated through.</p><p class="line" itemprop="recipeInstructions">How long can shepherd’s pie stay in the fridge?</p><p class="line" itemprop="recipeInstructions">Once your shepherd’s pie cools completely, cover and store it in the fridge for up to 5 days.</p><p class="line" itemprop="recipeInstructions">This vegan Shepherd’s Pie is a savory, filling dish that will help you realize how tasty vegan recipes can be!</p><p class="line" itemprop="recipeInstructions"><strong>For the Potato Topping:</strong></p><p class="line" itemprop="recipeInstructions">Chop potatoes (with skins) into small cubes (the smaller the cubes, the faster the cooking time). Place in a large pot and cover with water.</p><p class="line" itemprop="recipeInstructions">Place this pot on a burner and bring to a boil. Reduce heat to simmer and cook until the potatoes are fork tender, about 15–20 minutes.</p><p class="line" itemprop="recipeInstructions">Remove from heat and allow to cool slightly. Drain the potatoes into a strainer, being careful not to burn yourself with the steam.</p><p class="line" itemprop="recipeInstructions">Place the cooked potatoes into a mixing bowl. Add the vegan butter slices and use a mashing tool to mash the potatoes. Slowly add the plant-based milk. Continue mashing until a desired consistency is reach. Add salt to taste and stir to combine.</p><p class="line" itemprop="recipeInstructions"><strong>For the Veggie Filling:</strong></p><p class="line" itemprop="recipeInstructions">Heat your oven to 400°F.</p><p class="line" itemprop="recipeInstructions">Heat the olive oil in a large pot over medium heat. Add the chopped onions and chopped carrots. Cook until tender, about 10–15 minutes. Then add the minced garlic, and cook for another minute or so.</p><p class="line" itemprop="recipeInstructions">Add the tomato paste, wine, vegetable broth, and no beef bouillon. Stir to combine. Add bay leaves to the top and bring this to a simmer. Continue cooking about 10 minutes. The liquid should reduce a little during this time.</p><p class="line" itemprop="recipeInstructions">Add cornstarch and water in a bowl. Stir to dissolve the cornstarch. Add this into the pot and continue on simmer until a thick sauce forms, about 5 minutes.</p><p class="line" itemprop="recipeInstructions">Add the veggie crumbles, frozen corn, and frozen peas. Stir to combine.</p><p class="line" itemprop="recipeInstructions">Pour the veggie filling mixture into the bottom of a large casserole dish. Top with the mashed potatoes. You can either spoon the potatoes over the top, or place in a piping bag with a large start tip and create some lovely patterns on the top of your shepherd pie. Either way, be sure to create some peaks in the potato that will brown nicely while baking.</p><p class="line" itemprop="recipeInstructions">Place the dish in the oven and bake around 30 minutes, until the potatoes are golden brown and the edges are bubbly.</p><p class="line" itemprop="recipeInstructions">When done, remove from the oven and let stand for 10–15 minutes before serving.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Saturated Fat 1g<br/>Sodium 643mg<br/>Potassium 1168mg<br/>Carbohydrates 54g<br/>Fiber 5g<br/>Protein 6g<br/>Calcium 92mg<br/>Iron 2.5mg</p>
     </div>
 </div>
+
 
 
 

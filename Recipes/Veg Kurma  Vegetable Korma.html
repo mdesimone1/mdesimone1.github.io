@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line"><strong>1. Prepare vegetables – Chop the following:</strong></p><p class="line">3. Pour 6 tablespoons water and make a fine paste. We don’t want a coarse paste.</p><p class="line">Make Korma Gravy</p><p class="line">4. Heat 2 tablespoons oil in a pot. Add</p><p class="line">4. Next add 1 cup very finely chopped onions &amp; 1 slit green chili (optional). Saute until the onions turn pink. The raw smell of the onions has to go away.</p><p class="line">5. Add ¾ to 1 tablespoon ginger garlic paste. My ginger garlic paste has turmeric in it, so the color. Saute for 1 to 2 mins, until the raw smell of the ginger garlic has gone away.</p><p class="line">6. Then add ¾ cup chopped tomatoes and salt.</p><p class="line">7. Fry until the tomatoes turn completely soft and mushy.</p><p class="line">8. Add 1 teaspoon red chili powder, 1¼ teaspoon garam masala &amp; few coriander leaves (optional).</p><p class="line">9. On a medium to low flame, saute for 2 to 3 minutes until the masala begins to smell good. By now the mixture also begins to leave the sides.</p><p class="line">10. Add the coconut cashew paste.</p><p class="line">11. Mix and fry for 2 to 3 minutes until the coconut smells good.</p><p class="line">Add vegetables</p><p class="line">12. Lower the flame, add chopped potatoes, beans, carrots, peas and cauliflower.</p><p class="line">13. Mix everything well and saute for 2 to 3 minutes without burning.</p><p class="line">14. Add water just enough to cover the veggies. I used 1.5 cups water. Add ¾ teaspoon salt as well and stir.</p><p class="line">15. Cook on a medium flame until the veggies are tender. Taste the veg kurma and add more salt if needed. Add coriander leaves and switch off.</p><p class="line">Serve veg kurma with rice or chapati.</p><p class="line">6 tablespoons water or coconut milk. Blend to a smooth paste.</p><p class="line">2. Press SAUTE button on your Instant pot and pour oil to the steel insert. Add the whole spices</p><p class="line">3. When the spices begin to sizzle add curry leaves. Saute for 30 seconds.</p><p class="line">5. Saute until the onions lose their raw smell, for about 3 mins. Next add ¾ to 1 tablespoon chopped ginger garlic and saute for 30 seconds.</p><p class="line">6. Add ¾ cup chopped tomatoes and ¾ teaspoon salt. Saute for 1 minute.</p><p class="line">7. Move the onions and tomatoes to one side of the pot. Add the diced potatoes to the other side.</p><p class="line">8. Cover with an external lid and cook for 1 to 2 minutes. The cook time of potatoes and other vegetables in this korma is different. So we are precooking the potatoes first so the cook time of all the veggies match at the next step.</p><p class="line">9. Saute all of these for 1 to 2 minutes. Add in all the spice powders</p><p class="line">10. Press CANCEL button and add the coconut paste. Mix well.</p><p class="line">11. Add the rest of the veggies – ¾ cup beans, ¾ cup carrots, ¾ to 1 cup cauliflower and ¾ cup green peas.</p><p class="line">12. Pour 1 ¾ cup water and deglaze the bottom by scrubbing with a spatula. This releases bits of food stuck there &amp; avoids a burn.</p><p class="line">Tip: If you are not using coconut paste then simply substitute water with 1¾ cups light coconut milk. If you do not have light coconut milk, use 1 cup regular coconut milk mixed with ¾ cup water.</p><p class="line">13. Taste the water and add more salt if needed. Secure the Instant pot with the lid and position the steam release handle/ value to sealing. Press PRESSURE COOK button (high pressure) and set the timer to 1 minute. After the Instant pot beeps, wait for 1 minute. Then release the pressure manually by moving the steam release value from sealing to venting.</p><p class="line">14. Give a gentle stir. Vegetable kurma will look runny at this stage but will thicken after it cools down a bit.</p><p class="line">This is the consistency after cooling slightly.</p><p class="line">Serve vegetable korma with plain basmati rice, dosa, pulao, poori.</p><p class="line">If you do not have coconut milk as well, then simply use ½ cup regular yogurt (not Greek). Blend the cashews with little yogurt until smooth &amp; then add the rest and blend.</p><p class="line">Fine chop onions &amp; tomatoes. Slit chilli and set aside all of these. Cube the veggies to ½ inch sizes and set aside. Keep the potatoes immersed in a bowl of water until used.</p><p class="line">Make a fine paste of coconut, cashews, roasted chana dal &amp; saunf with 6 tbsps water. If you do not like the flavor of fennel seeds you may skip it. Set aside the kurma paste.</p><p class="line">Heat a pot with oil. Then saute bay leaf, star anise, mace, jeera, cardamoms, cloves and cinnamon until they sizzle.</p><p class="line">Next put in the chopped onions and green chili. Fry until they turn transparent &amp; pink in color.</p><p class="line">Fry ginger garlic paste until the raw smell goes off.</p><p class="line">Next saute tomatoes with salt until mushy and soft.</p><p class="line">Add turmeric, chilli powder, garam masala and coriander leaves. Saute well for 2 to 3 mins until the masala smells really good.</p><p class="line">How to Make Veg Kurma</p><p class="line">Transfer the coconut paste and saute for few minutes until the kurma masala smells good.</p><p class="line">Drain the water from potatoes and add them to the pot.</p><p class="line">Next add the other veggies and mix well. Fry for 2 to 3 minutes and then pour water just enough to cover the veggies. Adjust salt if needed.</p><p class="line">Cook until the veggies are cooked. Garnish with coriander leaves.</p><p class="line">Serve veg kurma with chapati, pulao or biryani.</p><p class="line">Instant pot Vegetable Korma</p><p class="line">Press SAUTE button and pour oil to the inner pot of Instant pot. Add all the whole spices and saute for 30 seconds.</p><p class="line">Next add onions and chili. saute for 3 mins.</p><p class="line">Add ginger garlic and saute for 30 seconds.</p><p class="line">Next add tomatoes and salt. Saute for 1 minute.</p><p class="line">Move the onions and tomatoes to one side. Add the potatoes to the other side.</p><p class="line">Cover with an external lid and cook for 1 to 2 minutes.</p><p class="line">Saute all of these for 1 to 2 minutes.</p><p class="line">Add in all the spice powder and saute for 30 to 60 seconds.</p><p class="line">Press CANCEL button and add the coconut paste.</p><p class="line">Add the rest of the veggies and mix well.</p><p class="line">Pour water and deglaze the bottom by scrubbing with a spatula. This releases bits of food stuck there &amp; avoids a burn.</p><p class="line">Taste the water and add more salt if needed.</p><p class="line">Secure the Instant pot with the lid and position the steam release handle/ value to sealing.</p><p class="line">Press PRESSURE COOK button (high pressure) and set the timer to 1 minute.</p><p class="line">After the Instant pot beeps, wait for 1 minute. Then release the pressure manually by moving the steam release value from sealing to venting.</p><p class="line">Give a gentle stir. Vegetable korma will look runny at this stage but will thicken after it cools down a bit.</p>
+            <ol><li class="line" itemprop="recipeInstructions"><strong>Prepare vegetables – Chop the following:</strong></li><li class="line" itemprop="recipeInstructions">Pour 6 tablespoons water and make a fine paste. We don’t want a coarse paste.</li></ol><p class="line" itemprop="recipeInstructions">Make Korma Gravy</p><ol start="4" style="counter-reset: md-item 3"><li class="line" itemprop="recipeInstructions">Heat 2 tablespoons oil in a pot. Add</li><li class="line" itemprop="recipeInstructions">Next add 1 cup very finely chopped onions &amp; 1 slit green chili (optional). Saute until the onions turn pink. The raw smell of the onions has to go away.</li><li class="line" itemprop="recipeInstructions">Add ¾ to 1 tablespoon ginger garlic paste. My ginger garlic paste has turmeric in it, so the color. Saute for 1 to 2 mins, until the raw smell of the ginger garlic has gone away.</li><li class="line" itemprop="recipeInstructions">Then add ¾ cup chopped tomatoes and salt.</li><li class="line" itemprop="recipeInstructions">Fry until the tomatoes turn completely soft and mushy.</li><li class="line" itemprop="recipeInstructions">Add 1 teaspoon red chili powder, 1¼ teaspoon garam masala &amp; few coriander leaves (optional).</li><li class="line" itemprop="recipeInstructions">On a medium to low flame, saute for 2 to 3 minutes until the masala begins to smell good. By now the mixture also begins to leave the sides.</li><li class="line" itemprop="recipeInstructions">Add the coconut cashew paste.</li><li class="line" itemprop="recipeInstructions">Mix and fry for 2 to 3 minutes until the coconut smells good.</li></ol><p class="line" itemprop="recipeInstructions">Add vegetables</p><ol start="12" style="counter-reset: md-item 11"><li class="line" itemprop="recipeInstructions">Lower the flame, add chopped potatoes, beans, carrots, peas and cauliflower.</li><li class="line" itemprop="recipeInstructions">Mix everything well and saute for 2 to 3 minutes without burning.</li><li class="line" itemprop="recipeInstructions">Add water just enough to cover the veggies. I used 1.5 cups water. Add ¾ teaspoon salt as well and stir.</li><li class="line" itemprop="recipeInstructions">Cook on a medium flame until the veggies are tender. Taste the veg kurma and add more salt if needed. Add coriander leaves and switch off.</li></ol><p class="line" itemprop="recipeInstructions">Serve veg kurma with rice or chapati.</p><p class="line" itemprop="recipeInstructions">6 tablespoons water or coconut milk. Blend to a smooth paste.</p><ol start="2" style="counter-reset: md-item 1"><li class="line" itemprop="recipeInstructions">Press SAUTE button on your Instant pot and pour oil to the steel insert. Add the whole spices</li><li class="line" itemprop="recipeInstructions">When the spices begin to sizzle add curry leaves. Saute for 30 seconds.</li><li class="line" itemprop="recipeInstructions">Saute until the onions lose their raw smell, for about 3 mins. Next add ¾ to 1 tablespoon chopped ginger garlic and saute for 30 seconds.</li><li class="line" itemprop="recipeInstructions">Add ¾ cup chopped tomatoes and ¾ teaspoon salt. Saute for 1 minute.</li><li class="line" itemprop="recipeInstructions">Move the onions and tomatoes to one side of the pot. Add the diced potatoes to the other side.</li><li class="line" itemprop="recipeInstructions">Cover with an external lid and cook for 1 to 2 minutes. The cook time of potatoes and other vegetables in this korma is different. So we are precooking the potatoes first so the cook time of all the veggies match at the next step.</li><li class="line" itemprop="recipeInstructions">Saute all of these for 1 to 2 minutes. Add in all the spice powders</li><li class="line" itemprop="recipeInstructions">Press CANCEL button and add the coconut paste. Mix well.</li><li class="line" itemprop="recipeInstructions">Add the rest of the veggies – ¾ cup beans, ¾ cup carrots, ¾ to 1 cup cauliflower and ¾ cup green peas.</li><li class="line" itemprop="recipeInstructions">Pour 1 ¾ cup water and deglaze the bottom by scrubbing with a spatula. This releases bits of food stuck there &amp; avoids a burn.</li></ol><p class="line" itemprop="recipeInstructions">Tip: If you are not using coconut paste then simply substitute water with 1¾ cups light coconut milk. If you do not have light coconut milk, use 1 cup regular coconut milk mixed with ¾ cup water.</p><ol start="13" style="counter-reset: md-item 12"><li class="line" itemprop="recipeInstructions">Taste the water and add more salt if needed. Secure the Instant pot with the lid and position the steam release handle/ value to sealing. Press PRESSURE COOK button (high pressure) and set the timer to 1 minute. After the Instant pot beeps, wait for 1 minute. Then release the pressure manually by moving the steam release value from sealing to venting.</li><li class="line" itemprop="recipeInstructions">Give a gentle stir. Vegetable kurma will look runny at this stage but will thicken after it cools down a bit.</li></ol><p class="line" itemprop="recipeInstructions">This is the consistency after cooling slightly.</p><p class="line" itemprop="recipeInstructions">Serve vegetable korma with plain basmati rice, dosa, pulao, poori.</p><p class="line" itemprop="recipeInstructions">If you do not have coconut milk as well, then simply use ½ cup regular yogurt (not Greek). Blend the cashews with little yogurt until smooth &amp; then add the rest and blend.</p><p class="line" itemprop="recipeInstructions">Fine chop onions &amp; tomatoes. Slit chilli and set aside all of these. Cube the veggies to ½ inch sizes and set aside. Keep the potatoes immersed in a bowl of water until used.</p><p class="line" itemprop="recipeInstructions">Make a fine paste of coconut, cashews, roasted chana dal &amp; saunf with 6 tbsps water. If you do not like the flavor of fennel seeds you may skip it. Set aside the kurma paste.</p><p class="line" itemprop="recipeInstructions">Heat a pot with oil. Then saute bay leaf, star anise, mace, jeera, cardamoms, cloves and cinnamon until they sizzle.</p><p class="line" itemprop="recipeInstructions">Next put in the chopped onions and green chili. Fry until they turn transparent &amp; pink in color.</p><p class="line" itemprop="recipeInstructions">Fry ginger garlic paste until the raw smell goes off.</p><p class="line" itemprop="recipeInstructions">Next saute tomatoes with salt until mushy and soft.</p><p class="line" itemprop="recipeInstructions">Add turmeric, chilli powder, garam masala and coriander leaves. Saute well for 2 to 3 mins until the masala smells really good.</p><p class="line" itemprop="recipeInstructions">How to Make Veg Kurma</p><p class="line" itemprop="recipeInstructions">Transfer the coconut paste and saute for few minutes until the kurma masala smells good.</p><p class="line" itemprop="recipeInstructions">Drain the water from potatoes and add them to the pot.</p><p class="line" itemprop="recipeInstructions">Next add the other veggies and mix well. Fry for 2 to 3 minutes and then pour water just enough to cover the veggies. Adjust salt if needed.</p><p class="line" itemprop="recipeInstructions">Cook until the veggies are cooked. Garnish with coriander leaves.</p><p class="line" itemprop="recipeInstructions">Serve veg kurma with chapati, pulao or biryani.</p><p class="line" itemprop="recipeInstructions">Instant pot Vegetable Korma</p><p class="line" itemprop="recipeInstructions">Press SAUTE button and pour oil to the inner pot of Instant pot. Add all the whole spices and saute for 30 seconds.</p><p class="line" itemprop="recipeInstructions">Next add onions and chili. saute for 3 mins.</p><p class="line" itemprop="recipeInstructions">Add ginger garlic and saute for 30 seconds.</p><p class="line" itemprop="recipeInstructions">Next add tomatoes and salt. Saute for 1 minute.</p><p class="line" itemprop="recipeInstructions">Move the onions and tomatoes to one side. Add the potatoes to the other side.</p><p class="line" itemprop="recipeInstructions">Cover with an external lid and cook for 1 to 2 minutes.</p><p class="line" itemprop="recipeInstructions">Saute all of these for 1 to 2 minutes.</p><p class="line" itemprop="recipeInstructions">Add in all the spice powder and saute for 30 to 60 seconds.</p><p class="line" itemprop="recipeInstructions">Press CANCEL button and add the coconut paste.</p><p class="line" itemprop="recipeInstructions">Add the rest of the veggies and mix well.</p><p class="line" itemprop="recipeInstructions">Pour water and deglaze the bottom by scrubbing with a spatula. This releases bits of food stuck there &amp; avoids a burn.</p><p class="line" itemprop="recipeInstructions">Taste the water and add more salt if needed.</p><p class="line" itemprop="recipeInstructions">Secure the Instant pot with the lid and position the steam release handle/ value to sealing.</p><p class="line" itemprop="recipeInstructions">Press PRESSURE COOK button (high pressure) and set the timer to 1 minute.</p><p class="line" itemprop="recipeInstructions">After the Instant pot beeps, wait for 1 minute. Then release the pressure manually by moving the steam release value from sealing to venting.</p><p class="line" itemprop="recipeInstructions">Give a gentle stir. Vegetable korma will look runny at this stage but will thicken after it cools down a bit.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Saturated Fat 3g<br/>Sodium 544mg<br/>Potassium 720mg<br/>Carbohydrates 28g<br/>Fiber 8g<br/>Protein 7g<br/>Vitamin C 44mg<br/>Calcium 75mg<br/>Iron 4mg</p>
     </div>
 </div>
+
 
 
 

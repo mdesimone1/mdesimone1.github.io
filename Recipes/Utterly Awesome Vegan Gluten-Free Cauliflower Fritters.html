@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Put the raw buckwheat groats and the apple cider in a bowl and cover with fresh water to soak overnight.</p><p class="line">The next day pre-heat oven to 190 degrees C.</p><p class="line">Drain and rinse the buckwheat and place in the blender with 2/3 cup water. Blend until smooth.</p><p class="line">Add the Teff flour and baking powder and pulse the blender until combined and smooth.</p><p class="line">Pour the batter in to a bowl and add salt and spices. Set aside.</p><p class="line">Place the cauliflower in a food processor and pulse to a rough pieces, around 1.5 cm.</p><p class="line">Put the cauliflower on to a roasting tray, drizzle with oil, toss with sumac, cumin and sea salt and roast in the oven for 20 minutes or until beginning brown. Remove from oven to cool slightly.</p><p class="line">Add peas, spinach and cauliflower to the fritter batter and stir to combine.</p><p class="line">Place the avocado, coriander, lemon and salt in a processor or blender and blender until smooth. Add a tiny amount of water if needed. Set aside.</p><p class="line">Heat a large fry pan before adding oil. When the oil is hot, turn the heat down to low/medium.</p><p class="line">Spoon 2 tablespoons of the batter and vegetables to make a fritter round Repeat to make two or three fritters.</p><p class="line">Cook for three minutes before turning the fritter over and cooking on the other side for three to four minutes or until beautifully golden. Sprinkle each cooked fritter with a tiny pinch of cumin and a crack of sea salt.</p><p class="line">Repeat with remaining batter.</p><p class="line">To serve, dollop a few spoons of the avocado puree on to the plate followed by a stack of two or three fritters.</p><p class="line">In a small bowl toss the watercress or baby spinach with a dash of olive oil, a splash of lemon juice and sea salt. Place a small handful on the top of the fritters and serve.</p>
+            <p class="line" itemprop="recipeInstructions">Put the raw buckwheat groats and the apple cider in a bowl and cover with fresh water to soak overnight.</p><p class="line" itemprop="recipeInstructions">The next day pre-heat oven to 190 degrees C.</p><p class="line" itemprop="recipeInstructions">Drain and rinse the buckwheat and place in the blender with 2/3 cup water. Blend until smooth.</p><p class="line" itemprop="recipeInstructions">Add the Teff flour and baking powder and pulse the blender until combined and smooth.</p><p class="line" itemprop="recipeInstructions">Pour the batter in to a bowl and add salt and spices. Set aside.</p><p class="line" itemprop="recipeInstructions">Place the cauliflower in a food processor and pulse to a rough pieces, around 1.5 cm.</p><p class="line" itemprop="recipeInstructions">Put the cauliflower on to a roasting tray, drizzle with oil, toss with sumac, cumin and sea salt and roast in the oven for 20 minutes or until beginning brown. Remove from oven to cool slightly.</p><p class="line" itemprop="recipeInstructions">Add peas, spinach and cauliflower to the fritter batter and stir to combine.</p><p class="line" itemprop="recipeInstructions">Place the avocado, coriander, lemon and salt in a processor or blender and blender until smooth. Add a tiny amount of water if needed. Set aside.</p><p class="line" itemprop="recipeInstructions">Heat a large fry pan before adding oil. When the oil is hot, turn the heat down to low/medium.</p><p class="line" itemprop="recipeInstructions">Spoon 2 tablespoons of the batter and vegetables to make a fritter round Repeat to make two or three fritters.</p><p class="line" itemprop="recipeInstructions">Cook for three minutes before turning the fritter over and cooking on the other side for three to four minutes or until beautifully golden. Sprinkle each cooked fritter with a tiny pinch of cumin and a crack of sea salt.</p><p class="line" itemprop="recipeInstructions">Repeat with remaining batter.</p><p class="line" itemprop="recipeInstructions">To serve, dollop a few spoons of the avocado puree on to the plate followed by a stack of two or three fritters.</p><p class="line" itemprop="recipeInstructions">In a small bowl toss the watercress or baby spinach with a dash of olive oil, a splash of lemon juice and sea salt. Place a small handful on the top of the fritters and serve.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>Calories 173kcal<br/>Calories: 173kcal | Carbohydrates: 19g | Protein: 4g | Fat: 10g | Saturated Fat: 3g | Sodium: 413mg | Potassium: 473mg | Fiber: 6g | Sugar: 2g | Vitamin A: 810IU | Vitamin C: 30mg | Calcium: 64mg | Iron: 2mg</p>
     </div>
 </div>
+
 
 
 

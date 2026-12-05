@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Mash the potatoes. Add cooked Quinoa, onion, chili, ginger, cilantro, spices and crushed bread slice.</p><p class="line">Mix well and shape into patties. Pan roast with a little oil until golden on both sides.</p><p class="line">Serve hot with Chickpea curry, topped with chopped onion and cilantro. Or top with BBQ sauce.</p><p class="line"><strong>For Variations:</strong></p><p class="line">Top with Tamarind Date Chutney or BBQ sauce</p><p class="line">Top with chopped cucumber</p><p class="line">Use spice blends like garam masala, berbere, cajun spice in the patties</p><p class="line">In a large bowl, mash the potatoes well.</p><p class="line">Add the rest of the ingredients, mix well.</p><p class="line">Shape into patties and pan fry them with a little oil on medium heat until both sides are golden and crisp.</p><p class="line">Patties can be served as is with sauce of choice like ketchup, Sriracha or BBQ.</p><p class="line">To serve Tikki chole, ladle some chickpea curry below or on top of the patties.</p><p class="line">Top them with chopped onion and cilantro.</p><p class="line">For variation, top with Tamarind date chutney or a little Barbecue sauce.</p>
+            <p class="line" itemprop="recipeInstructions">Mash the potatoes. Add cooked Quinoa, onion, chili, ginger, cilantro, spices and crushed bread slice.</p><p class="line" itemprop="recipeInstructions">Mix well and shape into patties. Pan roast with a little oil until golden on both sides.</p><p class="line" itemprop="recipeInstructions">Serve hot with Chickpea curry, topped with chopped onion and cilantro. Or top with BBQ sauce.</p><p class="line" itemprop="recipeInstructions"><strong>For Variations:</strong></p><p class="line" itemprop="recipeInstructions">Top with Tamarind Date Chutney or BBQ sauce</p><p class="line" itemprop="recipeInstructions">Top with chopped cucumber</p><p class="line" itemprop="recipeInstructions">Use spice blends like garam masala, berbere, cajun spice in the patties</p><p class="line" itemprop="recipeInstructions">In a large bowl, mash the potatoes well.</p><p class="line" itemprop="recipeInstructions">Add the rest of the ingredients, mix well.</p><p class="line" itemprop="recipeInstructions">Shape into patties and pan fry them with a little oil on medium heat until both sides are golden and crisp.</p><p class="line" itemprop="recipeInstructions">Patties can be served as is with sauce of choice like ketchup, Sriracha or BBQ.</p><p class="line" itemprop="recipeInstructions">To serve Tikki chole, ladle some chickpea curry below or on top of the patties.</p><p class="line" itemprop="recipeInstructions">Top them with chopped onion and cilantro.</p><p class="line" itemprop="recipeInstructions">For variation, top with Tamarind date chutney or a little Barbecue sauce.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p>Sodium 604mg<br/>Potassium 811mg<br/>Carbohydrates 39g<br/>Fiber 7g<br/>Protein 8g<br/>Calcium 74mg<br/>Iron 6.4mg</p>
     </div>
 </div>
+
 
 
 

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style type="text/css">
+            /* Shared styles */
+            body {
+                font-family: Helvetica, sans-serif;
+                font-size: 16.0px;
+                color: #34302e;
+                margin: 0.25in;
+            }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
+            .name {
+                font-size: 18.0px;
+                font-family: Helvetica, sans-serif;
+                font-weight: normal;
+                margin: 0 0 10px 0;
+            }
+            .categories {
+                color: #605D5D;
+                font-size: 14.0px;
+                font-family: Helvetica, sans-serif;
+                font-style: italic;
+            }
+            .rating {
+                color: #d10505;
+                font-size: 14.0px;
+            }
+            .metadata {
+                font-size: 14.0px;
+            }
+            .infobox p {
+                margin: 0;
+                line-height: 150%;
+            }
+            .subhead {
+                color: #d10505;
+                font-weight: bold;
+                font-size: 14.0px;
+                text-transform: uppercase;
+                margin: 10px 0;
+            }
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
+            .ingredients p {
+                margin: 4px 0;
+            }
+            /* To prevent nutrition/directions from getting too close
+               to ingredients */
+            .ingredients {
+                padding-bottom: 10px;
+            }
+            .clear {
+                clear:both;
+            }
+            a {
+                color: #4990E2;
+                text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
+            }
+            /* Full page specific styles */
+            .text {
+                line-height: 130%;
+            }
+            .photobox {
+                
+                float: left;
+                margin-right: 14px;
+                
+                
+            }
+            .photo {
+                max-width: 140.0px;
+                max-height: 140.0px;
+                width: auto;
+                height: auto;
+            }
+            
+            .inline-image {
+                max-width: 25%;
+                max-height: 25%;
+                width: auto;
+                height: auto;
+            }
+            .photoswipe {
+                border: 1px #dddddd solid;
+                cursor: pointer;
+            }
+            .pswp__caption__center {
+                text-align: center !important;
+            }
+            .recipe {
+                
+                page-break-after: always;
+                
+                
+            }
+            .recipe:first-child {
+                border-top: 0 none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Recipe -->
+<div class="recipe" itemscope itemtype="http://schema.org/Recipe" >
+    
+    <div class="infobox">
+
+        <!-- Image -->
+        
+        <div class="photobox">
+            
+            <a href="https://www.brit.co/media-library/image.jpg?id=21938575&amp;width=1200&amp;height=600&amp;coordinates=0%2C91%2C0%2C92">
+                <img src="Images/01A21371-EAB5-7000-B1E6-C2811604EACA/e8d33784-966c-4e43-a672-d93886f2eeb4.jpg" itemprop="image" class="photo photoswipe"/>
+            </a>
+            
+            
+        </div>
+        
+
+        <!-- Name -->
+        <h1 itemprop="name" class="name">3-Ingredient Chicken Pineapple Skewers To Make Game Day Prep Even Easier</h1>
+        
+        <!-- Info -->
+        
+        
+        <!-- Rating, categories -->
+        <p itemprop="aggregateRating" class="rating" value="0"></p>
+        
+        
+        <p class="metadata">
+        
+            <!-- Cook time, prep time, servings, difficulty -->
+            
+
+            <!-- Source -->
+            
+                <b>Source: </b>
+                
+                    <a itemprop="url" href="https://www.brit.co/pineapple-skewers/">
+                        <span itemprop="author">brit.co</span>
+                    </a>
+                
+                
+            
+        </p>
+        
+        
+        
+        <div class="clear"></div>
+        
+
+    </div>
+    
+    <div class="left-column">
+
+        <!-- Ingredients -->
+        
+        <div class="ingredientsbox">
+            <h3 class="subhead">Ingredients</h3>
+            <div class="ingredients text">
+                <p class="line" itemprop="recipeIngredient"><strong>2</strong> cups teriyaki sauce</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> lbs. chicken breasts or tenders</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> can Del Monte Pineapple Chunks (15.5oz can)</p><p class="line" itemprop="recipeIngredient">Optional: sesame seeds for garnish</p><p class="line" itemprop="recipeIngredient"><strong>Lettuce Wraps:</strong></p><p class="line" itemprop="recipeIngredient">butter or bibb lettuce</p><p class="line" itemprop="recipeIngredient">sliced red bell peppers</p><p class="line" itemprop="recipeIngredient">cilantro</p><p class="line" itemprop="recipeIngredient">crushed peanuts</p><p class="line" itemprop="recipeIngredient">coconut peanut sauce (recipe below)</p><p class="line" itemprop="recipeIngredient"><strong>Coconut Peanut Sauce:</strong></p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> can light coconut milk</p><p class="line" itemprop="recipeIngredient"><strong>1/3</strong> cup creamy peanut butter</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons brown sugar</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon chili sauce</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon soy sauce</p>
+            </div>
+        </div>
+        
+        
+        <!-- Nutrition (in two-column mode it goes below the ingredients) -->
+        
+
+    </div>
+    
+    <div class="right-column">
+    
+    <!-- Description -->
+    
+    <div class="descriptionbox">
+        <h3 class="subhead">Description</h3>
+        <div itemprop="description" class="description text">
+            <p>The Big Game is coming up! Do you know what you’re going to serve?</p>
+        </div>
+    </div>
+    
+
+    <!-- Directions -->
+    
+    <div class="directionsbox">
+        <h3 class="subhead">Directions</h3>
+        <div itemprop="recipeInstructions" class="directions text">
+            <p class="line" itemprop="recipeInstructions">Gather your skewer ingredients and preheat your oven to 350 degrees F.</p><p class="line" itemprop="recipeInstructions">Begin by slicing your chicken lengthwise and crosswise into 2-inch chunks.</p><p class="line" itemprop="recipeInstructions">Transfer your chicken to a bowl and add the teriyaki sauce. Let marinate for about 30 minutes.</p><p class="line" itemprop="recipeInstructions">Meanwhile, drain your pineapple chunks and place in a bowl.</p><p class="line" itemprop="recipeInstructions">Time to skewer the chicken and pineapple chunks! We alternated meat and pineapple but you can create your own combo.</p><p class="line" itemprop="recipeInstructions">Lightly grease a pan with rimmed sides and place the skewers inside. Bake for about 20 minutes or until chicken is no longer pink inside. You may need more or less time depending on the size of your chicken chunks.</p>
+        </div>
+    </div>
+    
+
+    <!-- Notes -->
+    
+
+    <!-- Nutrition (in regular mode it goes below the notes) -->
+    
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
+
+
+    
+    
+    </div>
+    
+    <div class="clear"></div>
+
+</div>
+
+
+
+
+
+    </body>
+</html>

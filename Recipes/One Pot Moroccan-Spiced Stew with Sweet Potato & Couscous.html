@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style type="text/css">
+            /* Shared styles */
+            body {
+                font-family: Helvetica, sans-serif;
+                font-size: 16.0px;
+                color: #34302e;
+                margin: 0.25in;
+            }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
+            .name {
+                font-size: 18.0px;
+                font-family: Helvetica, sans-serif;
+                font-weight: normal;
+                margin: 0 0 10px 0;
+            }
+            .categories {
+                color: #605D5D;
+                font-size: 14.0px;
+                font-family: Helvetica, sans-serif;
+                font-style: italic;
+            }
+            .rating {
+                color: #d10505;
+                font-size: 14.0px;
+            }
+            .metadata {
+                font-size: 14.0px;
+            }
+            .infobox p {
+                margin: 0;
+                line-height: 150%;
+            }
+            .subhead {
+                color: #d10505;
+                font-weight: bold;
+                font-size: 14.0px;
+                text-transform: uppercase;
+                margin: 10px 0;
+            }
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
+            .ingredients p {
+                margin: 4px 0;
+            }
+            /* To prevent nutrition/directions from getting too close
+               to ingredients */
+            .ingredients {
+                padding-bottom: 10px;
+            }
+            .clear {
+                clear:both;
+            }
+            a {
+                color: #4990E2;
+                text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
+            }
+            /* Full page specific styles */
+            .text {
+                line-height: 130%;
+            }
+            .photobox {
+                
+                float: left;
+                margin-right: 14px;
+                
+                
+            }
+            .photo {
+                max-width: 140.0px;
+                max-height: 140.0px;
+                width: auto;
+                height: auto;
+            }
+            
+            .inline-image {
+                max-width: 25%;
+                max-height: 25%;
+                width: auto;
+                height: auto;
+            }
+            .photoswipe {
+                border: 1px #dddddd solid;
+                cursor: pointer;
+            }
+            .pswp__caption__center {
+                text-align: center !important;
+            }
+            .recipe {
+                
+                page-break-after: always;
+                
+                
+            }
+            .recipe:first-child {
+                border-top: 0 none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Recipe -->
+<div class="recipe" itemscope itemtype="http://schema.org/Recipe" >
+    
+    <div class="infobox">
+
+        <!-- Image -->
+        
+        <div class="photobox">
+            
+            <a href="https://www.ambitiouskitchen.com/wp-content/uploads/2019/02/One-Pot-Moroccan-Chicken-Stew-5-1-96x96.jpg">
+                <img src="Images/6D95DBC1-DD19-4E59-9F33-B1E83FE28A5D/1D50A669-2428-452B-98C1-0B308B719A78.jpg" itemprop="image" class="photo photoswipe"/>
+            </a>
+            
+            
+        </div>
+        
+
+        <!-- Name -->
+        <h1 itemprop="name" class="name">One Pot Moroccan-Spiced Stew with Sweet Potato &amp; Couscous</h1>
+        
+        <!-- Info -->
+        
+        
+        <!-- Rating, categories -->
+        <p itemprop="aggregateRating" class="rating" value="0"></p>
+        
+        
+        <p class="metadata">
+        
+            <!-- Cook time, prep time, servings, difficulty -->
+            
+            <b>Prep Time: </b><span itemprop="prepTime">20 mins</span>
+            
+            <b>Cook Time: </b><span itemprop="cookTime">45 mins</span>
+            
+            <b>Servings: </b><span itemprop="recipeYield">6</span>
+            
+
+            <!-- Source -->
+            
+                <b>Source: </b>
+                
+                    <a itemprop="url" href="https://www.ambitiouskitchen.com/one-pot-moroccan-chicken-stew-sweet-potato-couscous/">
+                        <span itemprop="author">ambitiouskitchen.com</span>
+                    </a>
+                
+                
+            
+        </p>
+        
+        
+        
+        <div class="clear"></div>
+        
+
+    </div>
+    
+    <div class="left-column">
+
+        <!-- Ingredients -->
+        
+        <div class="ingredientsbox">
+            <h3 class="subhead">Ingredients</h3>
+            <div class="ingredients text">
+                <p class="line" itemprop="recipeIngredient"><strong>For the stew:</strong></p><p class="line" itemprop="recipeIngredient"><strong>1</strong> tablespoon avocado oil</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> pound boneless skinless chicken thighs, cubed OR package tofu OR can of chickpeas, rinsed</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon kosher salt</p><p class="line" itemprop="recipeIngredient">Freshly ground black pepper</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> yellow onion, chopped</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> large carrot, sliced</p><p class="line" itemprop="recipeIngredient"><strong>3 ½</strong> cups small cauliflower florets (from 1 small head of cauliflower)</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> medium sweet potato, peeled and diced into ½ inch cubes</p><p class="line" itemprop="recipeIngredient"><strong>3</strong> cloves garlic, minced</p><p class="line" itemprop="recipeIngredient"><strong>1 ½</strong> teaspoons ground turmeric</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon cumin</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon ground cinnamon</p><p class="line" itemprop="recipeIngredient"><strong>4</strong> cups low-sodium chicken broth</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> cup pearl couscous</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> teaspoon kosher salt, plus more to taste</p><p class="line" itemprop="recipeIngredient">Lots of freshly ground black pepper</p><p class="line" itemprop="recipeIngredient">Mix-ins and garnish</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> cup finely chopped flat-leaf parsley, plus more to garnish</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> cup dried cherries OR dried cranberries</p><p class="line" itemprop="recipeIngredient"><strong>⅓</strong> cup chopped shelled roasted pistachios</p>
+            </div>
+        </div>
+        
+        
+        <!-- Nutrition (in two-column mode it goes below the ingredients) -->
+        
+
+    </div>
+    
+    <div class="right-column">
+    
+    <!-- Description -->
+    
+
+    <!-- Directions -->
+    
+    <div class="directionsbox">
+        <h3 class="subhead">Directions</h3>
+        <div itemprop="recipeInstructions" class="directions text">
+            <p class="line" itemprop="recipeInstructions">Cook the chicken: Add oil to a large dutch oven or pot over medium high heat. Once oil is hot, add in cubed chicken and generously season with salt and pepper. Brown chicken thighs for about 5 to 7 minutes until slightly golden. Remove chicken and transfer to a plate.</p><p class="line" itemprop="recipeInstructions">Cook the veggies: Add in another tablepsoon of oil, then stir in the onion, carrot, cauliflower florets and diced sweet potato. Cook for 5 to 7 minutes, stirring frequently, until onion begins to soften.</p><p class="line" itemprop="recipeInstructions">Add the spices: Stir in the garlic, ground turmeric, cumin, and cinnamon and allow spices to cook for 1 minute to enhance flavors, then add in the chicken thighs back into the pot. Slowly add in chicken broth, then stir in the couscous and salt and pepper. Stir to combine and make sure the chicken is well coated with the broth. Bring to to a slight gentle boil, then cover, reduce heat to low and simmer for 15 minutes. After 15 minutes remove the lid, stir and allow to simmer uncovered for 5 to 10 more minutes or until veggies are fork tender.</p><p class="line" itemprop="recipeInstructions">Next, gently stir in the dried cherries and parsley. Taste and adjust seasonings as necessary, adding more salt and pepper if desired. Serve with extra parsley + a sprinkle of crushed pistachios on top. Serves 6. Enjoy!</p>
+        </div>
+    </div>
+    
+
+    <!-- Notes -->
+    
+
+    <!-- Nutrition (in regular mode it goes below the notes) -->
+    
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+<div class="nutritionbox textbox">
+    <h3 class="subhead">Nutrition</h3>
+    <div itemprop="nutrition" class="nutrition text">
+        <p>Calories: 379cal<br/>Carbohydrates: 49g<br/>Protein: 25.5g<br/>Fat: 9.6g<br/>Saturated Fat: 1.8g<br/>Fiber: 6.2g<br/>Sugar: 13.9g</p>
+    </div>
+</div>
+
+
+
+
+    
+    
+    </div>
+    
+    <div class="clear"></div>
+
+</div>
+
+
+
+
+
+    </body>
+</html>

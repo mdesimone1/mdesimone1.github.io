@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Start the Instant Pot on sauté. Add the oil and once it has heated, add the mustard seeds and wait for them to sputter or change color. Add the chopped onion, garlic, ginger, chili and a pinch of salt. Cook for 2 minutes.</p><p class="line">Add the spices and mix well. Add the tomatoes and a quarter cup of water and cook for 2 minutes stirring occasionally to avoid sticking.</p><p class="line">Add the butternut squash or pumpkin, coconut milk, lentils, water and salt. Mix well to combine and pick up the tomato from the bottom of the pot. Close the lid and pressure cook for 4 minutes. Carefully quick release the pressure slowly once cooking time is done.</p><p class="line">Open the lid and fold in the spinach and mix thoroughly. Taste and adjust the amount of salt, heat and flavor. Add a good dash of lime juice. Garnish with pepper flakes or cilantro. Serve over rice or flat bread or with fresh dinner rolls.</p><p class="line"><strong>Sauce pan instructions:</strong></p><p class="line">Follow step 1 and 2 in a saucepan over medium heat.</p><p class="line">Add the butternut, coconut milk, lentils, salt and water. Partially cover and cook for 12-14 mins or until the lentil and squash are cooked through. Add 1/4 to 1/2 cup more water if the curry is too thick and simmer for a min. Taste and adjust the flavor to your liking, add a dash of lime juice and serve.</p>
+            <p class="line" itemprop="recipeInstructions">Start the Instant Pot on sauté. Add the oil and once it has heated, add the mustard seeds and wait for them to sputter or change color. Add the chopped onion, garlic, ginger, chili and a pinch of salt. Cook for 2 minutes.</p><p class="line" itemprop="recipeInstructions">Add the spices and mix well. Add the tomatoes and a quarter cup of water and cook for 2 minutes stirring occasionally to avoid sticking.</p><p class="line" itemprop="recipeInstructions">Add the butternut squash or pumpkin, coconut milk, lentils, water and salt. Mix well to combine and pick up the tomato from the bottom of the pot. Close the lid and pressure cook for 4 minutes. Carefully quick release the pressure slowly once cooking time is done.</p><p class="line" itemprop="recipeInstructions">Open the lid and fold in the spinach and mix thoroughly. Taste and adjust the amount of salt, heat and flavor. Add a good dash of lime juice. Garnish with pepper flakes or cilantro. Serve over rice or flat bread or with fresh dinner rolls.</p><p class="line" itemprop="recipeInstructions"><strong>Sauce pan instructions:</strong></p><p class="line" itemprop="recipeInstructions">Follow step 1 and 2 in a saucepan over medium heat.</p><p class="line" itemprop="recipeInstructions">Add the butternut, coconut milk, lentils, salt and water. Partially cover and cook for 12-14 mins or until the lentil and squash are cooked through. Add 1/4 to 1/2 cup more water if the curry is too thick and simmer for a min. Taste and adjust the flavor to your liking, add a dash of lime juice and serve.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p>Saturated Fat 7g<br/>Sodium 506mg<br/>Potassium 666mg<br/>Carbohydrates 27g<br/>Fiber 7g<br/>Protein 7g<br/>Vitamin C 32mg<br/>Calcium 82mg<br/>Iron 2.6mg</p>
     </div>
 </div>
+
 
 
 

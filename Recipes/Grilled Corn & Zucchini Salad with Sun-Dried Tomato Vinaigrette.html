@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Start by heating up your grill and prepping the corn and zucchini.</p><p class="line">Slice zucchini thinly lengthwise, brush lightly with avocado or grape seed oil (or another high-heat oil), and sprinkle with salt and pepper. Set aside. Also soak corn (in husk) in cold water for 5 minutes.</p><p class="line">In the meantime, prepare your dressing by adding all ingredients (sun-dried tomatoes, hot water, lemon juice, basil, garlic, olive oil, maple syrup, salt, and pepper) to a blender and blend on high until creamy and smooth. If too thick, add more water to thin until pourable (see photo). Taste and adjust flavor as needed, adding more lemon for acidity, garlic for zing, maple syrup for sweetness, salt + pepper for flavor balance, or basil for freshness/earthiness. Set aside.</p><p class="line">Once your grill is hot, add corn (still in husk) and cover. Cook for 5-8 minutes, rotating to cook all sides, until all sides are lightly browned. Then carefully remove husk and place back on grill until golden brown on all sides - about 5-8 minutes.</p><p class="line">When the corn is almost ready, add zucchini to the grill and grill on each side for about 2-4 minutes, depending on how hot the grill is. You want grill marks, but you don&apos;t want the zucchini to get too soft. Set aside.</p><p class="line">Cut corn off cob and halve zucchini. Then add to a serving bowl. At this time, add roasted chickpeas if desired (see notes for preparation). Drizzle with fresh lime juice and desired amount of dressing, and garnish with fresh basil and/or parsley.</p><p class="line">Best when fresh. Leftover dressing will keep covered in the refrigerator up to 4 days.</p>
+            <p class="line" itemprop="recipeInstructions">Start by heating up your grill and prepping the corn and zucchini.</p><p class="line" itemprop="recipeInstructions">Slice zucchini thinly lengthwise, brush lightly with avocado or grape seed oil (or another high-heat oil), and sprinkle with salt and pepper. Set aside. Also soak corn (in husk) in cold water for 5 minutes.</p><p class="line" itemprop="recipeInstructions">In the meantime, prepare your dressing by adding all ingredients (sun-dried tomatoes, hot water, lemon juice, basil, garlic, olive oil, maple syrup, salt, and pepper) to a blender and blend on high until creamy and smooth. If too thick, add more water to thin until pourable (see photo). Taste and adjust flavor as needed, adding more lemon for acidity, garlic for zing, maple syrup for sweetness, salt + pepper for flavor balance, or basil for freshness/earthiness. Set aside.</p><p class="line" itemprop="recipeInstructions">Once your grill is hot, add corn (still in husk) and cover. Cook for 5-8 minutes, rotating to cook all sides, until all sides are lightly browned. Then carefully remove husk and place back on grill until golden brown on all sides - about 5-8 minutes.</p><p class="line" itemprop="recipeInstructions">When the corn is almost ready, add zucchini to the grill and grill on each side for about 2-4 minutes, depending on how hot the grill is. You want grill marks, but you don&apos;t want the zucchini to get too soft. Set aside.</p><p class="line" itemprop="recipeInstructions">Cut corn off cob and halve zucchini. Then add to a serving bowl. At this time, add roasted chickpeas if desired (see notes for preparation). Drizzle with fresh lime juice and desired amount of dressing, and garnish with fresh basil and/or parsley.</p><p class="line" itemprop="recipeInstructions">Best when fresh. Leftover dressing will keep covered in the refrigerator up to 4 days.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p>Calories: 287 Fat: 19.8g Saturated fat: 2.9g Sodium: 54mg Carbohydrates: 30g Fiber: 4.5g Sugar: 7.9g Protein: 5g</p>
     </div>
 </div>
+
 
 
 

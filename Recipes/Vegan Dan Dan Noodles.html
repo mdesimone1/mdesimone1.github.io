@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -181,7 +240,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Prepare sauce</p><p class="line">Whisk sesame paste and light soy sauce until fully incorporated. Add Chinkiang vinegar. Continue stirring until mixed. Then mix in garlic, green onion, and agave syrup.</p><p class="line">Add homemade chili oil, a tablespoon at a time, mix and taste the sauce. Add more chili oil if you want more spiciness.</p><p class="line">Add toasted and ground Sichuan peppercorns, 1/2 teaspoon at a time. Taste as you mix, until you can taste the numbingness but can still handle it. The more chili oil you add, the more Sichuan peppercorns you will need.</p><p class="line">The consistency of the sauce can vary, depending on the thickness of the sesame paste (peanut butter). If the sauce is too thick, add some water and mix well.</p><p class="line">Prepare toppings</p><p class="line">Combine the mushrooms, pecans, onion, and garlic in a food processor. Blend until the ingredients are chopped into small bits. Add the tofu. Pulse until the ingredients are evenly chopped into bits, but not into a very smooth paste.</p><p class="line">Heat oil in a skillet or a wok over medium heat until hot. Add Sui Mi Ya Cai. Stir a few times to release the fragrance.</p><p class="line">Add the tofu mixture; cook and stir until the bottom of the pan looks dry, 1 to 2 minutes.</p><p class="line">Add the soy sauce and cooking wine. Use a spatula to release any bits that are stuck to the pan. Turn to medium to medium low heat. Cook, stirring occasionally, until the paste thickens enough that you can shape it with your spatula, 10 minutes or so. And some of the mixture will be lightly browned.</p><p class="line">Transfer everything to a bowl and set aside.</p><p class="line">Prepare the noodle bowl</p><p class="line">Cook noodles according to the instructions.</p><p class="line">Bring the vegetable stock to a boil.</p><p class="line">Briefly blanch the green leafy vegetables, drain, and set aside.</p><p class="line">For each noodle bowl, add the noodles, spoon some sauce onto them, add the vegan meat topping, sprinkle the crushed peanuts (if using), and mix well.</p><p class="line">Serve hot or cold.</p>
+            <p class="line" itemprop="recipeInstructions">Prepare sauce</p><p class="line" itemprop="recipeInstructions">Whisk sesame paste and light soy sauce until fully incorporated. Add Chinkiang vinegar. Continue stirring until mixed. Then mix in garlic, green onion, and agave syrup.</p><p class="line" itemprop="recipeInstructions">Add homemade chili oil, a tablespoon at a time, mix and taste the sauce. Add more chili oil if you want more spiciness.</p><p class="line" itemprop="recipeInstructions">Add toasted and ground Sichuan peppercorns, 1/2 teaspoon at a time. Taste as you mix, until you can taste the numbingness but can still handle it. The more chili oil you add, the more Sichuan peppercorns you will need.</p><p class="line" itemprop="recipeInstructions">The consistency of the sauce can vary, depending on the thickness of the sesame paste (peanut butter). If the sauce is too thick, add some water and mix well.</p><p class="line" itemprop="recipeInstructions">Prepare toppings</p><p class="line" itemprop="recipeInstructions">Combine the mushrooms, pecans, onion, and garlic in a food processor. Blend until the ingredients are chopped into small bits. Add the tofu. Pulse until the ingredients are evenly chopped into bits, but not into a very smooth paste.</p><p class="line" itemprop="recipeInstructions">Heat oil in a skillet or a wok over medium heat until hot. Add Sui Mi Ya Cai. Stir a few times to release the fragrance.</p><p class="line" itemprop="recipeInstructions">Add the tofu mixture; cook and stir until the bottom of the pan looks dry, 1 to 2 minutes.</p><p class="line" itemprop="recipeInstructions">Add the soy sauce and cooking wine. Use a spatula to release any bits that are stuck to the pan. Turn to medium to medium low heat. Cook, stirring occasionally, until the paste thickens enough that you can shape it with your spatula, 10 minutes or so. And some of the mixture will be lightly browned.</p><p class="line" itemprop="recipeInstructions">Transfer everything to a bowl and set aside.</p><p class="line" itemprop="recipeInstructions">Prepare the noodle bowl</p><p class="line" itemprop="recipeInstructions">Cook noodles according to the instructions.</p><p class="line" itemprop="recipeInstructions">Bring the vegetable stock to a boil.</p><p class="line" itemprop="recipeInstructions">Briefly blanch the green leafy vegetables, drain, and set aside.</p><p class="line" itemprop="recipeInstructions">For each noodle bowl, add the noodles, spoon some sauce onto them, add the vegan meat topping, sprinkle the crushed peanuts (if using), and mix well.</p><p class="line" itemprop="recipeInstructions">Serve hot or cold.</p>
         </div>
     </div>
     
@@ -200,7 +259,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -209,6 +272,7 @@
         <p>Serving: 6g | Calories: 380kcal | Carbohydrates: 28.1g | Protein: 8.5g | Fat: 27.6g | Saturated Fat: 3.9g | Cholesterol: 14mg | Sodium: 808mg | Potassium: 286mg | Fiber: 3.5g | Sugar: 3.9g | Calcium: 40mg | Iron: 2.5mg</p>
     </div>
 </div>
+
 
 
 

@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -110,7 +169,7 @@
         
         <div class="photobox">
             
-            <a href="https://www.washingtonpost.com/wp-apps/imrs.php?src=https://arc-anglerfish-washpost-prod-washpost.s3.amazonaws.com/public/HJRCQ6AIMT54I3ONNQLAPOZA2Y.jpg&w=1200">
+            <a href="https://www.washingtonpost.com/wp-apps/imrs.php?src=https://arc-anglerfish-washpost-prod-washpost.s3.amazonaws.com/public/HJRCQ6AIMT54I3ONNQLAPOZA2Y.jpg&amp;w=1200">
                 <img src="Images/93903794-5DC5-4EBE-9B54-15187091B699/3EA8CAA5-8383-4699-9763-BC4E366721CA.jpg" itemprop="image" class="photo photoswipe"/>
             </a>
             
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">In a large pot or Dutch oven over medium heat, melt the butter. Add the onions and salt, stir, cover and cook for 5 minutes. Uncover and cook, stirring occasionally, until the onions are nicely browned in spots and the bottom of the pot is covered with stuck-on bits, 20 to 25 minutes.</p><p class="line">Add the port to deglaze by scraping up any browned bits stuck to the bottom of the pot.</p><p class="line">Add the stock or broth, pasta, thyme and pepper, cover partially and increase the heat to bring to a boil. Cook, stirring occasionally and adjusting the heat as needed to keep the mixture at a gentle, not rolling, boil, until the pasta is al dente and the liquid has reduced to coat the pasta, 15 to 20 minutes (see NOTE). Remove from the heat, discard the thyme, and stir in the cheese until melted. Taste, and season with more salt and/or pepper, if needed.</p><p class="line">Divide among bowls, sprinkle with more cheese and fresh thyme leaves, if desired, and serve.</p>
+            <p class="line" itemprop="recipeInstructions">In a large pot or Dutch oven over medium heat, melt the butter. Add the onions and salt, stir, cover and cook for 5 minutes. Uncover and cook, stirring occasionally, until the onions are nicely browned in spots and the bottom of the pot is covered with stuck-on bits, 20 to 25 minutes.</p><p class="line" itemprop="recipeInstructions">Add the port to deglaze by scraping up any browned bits stuck to the bottom of the pot.</p><p class="line" itemprop="recipeInstructions">Add the stock or broth, pasta, thyme and pepper, cover partially and increase the heat to bring to a boil. Cook, stirring occasionally and adjusting the heat as needed to keep the mixture at a gentle, not rolling, boil, until the pasta is al dente and the liquid has reduced to coat the pasta, 15 to 20 minutes (see NOTE). Remove from the heat, discard the thyme, and stir in the cheese until melted. Taste, and season with more salt and/or pepper, if needed.</p><p class="line" itemprop="recipeInstructions">Divide among bowls, sprinkle with more cheese and fresh thyme leaves, if desired, and serve.</p>
         </div>
     </div>
     
@@ -193,7 +252,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -202,6 +265,7 @@
         <p>Calories: 373; Total Fat: 2 g; Saturated Fat: 7 g; Cholesterol: 31 mg; Sodium: 401 mg; Carbohydrates: 47 g; Dietary Fiber: 2 g; Sugar: 3 g; Protein: 15 g</p>
     </div>
 </div>
+
 
 
 

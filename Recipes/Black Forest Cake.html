@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Make the cake: Preheat the oven to 350 degrees F. Butter the bottoms and sides of two 9-inch round cake pans; line the bottoms with parchment paper. Butter the parchment and dust the bottoms and sides of the pans with cocoa powder, tapping out the excess.</p><p class="line">Put the eggs (in their shells) in a medium bowl and cover with hot tap water; let stand 5 minutes (warming the eggs will help them whip better). Sift the cocoa powder, cake flour and salt into a medium bowl, then whisk in the almond flour; set aside.</p><p class="line">Remove the eggs from the water and crack into a large bowl. Add the granulated sugar and beat with a mixer on low speed to combine. Increase the speed to medium high and beat until pale, fluffy and thick, about 10 minutes. The mixture should fall off the beaters in a ribbon when lifted.</p><p class="line">Sprinkle one-third of the flour mixture over the egg mixture and gently fold with a whisk until combined. Repeat with the remaining flour mixture in two batches, adding the vanilla with the final addition. Divide the batter evenly between the prepared pans. Bake until the cakes pull away from the sides of the pans and a toothpick inserted into the centers comes out clean, about 25 minutes. Immediately run a small offset spatula around the edges to loosen. Let the cakes cool 5 minutes in the pans, then remove to a rack, parchment-side down, and let cool completely.</p><p class="line">Meanwhile, make the whipped cream: Whisk the confectioners&apos; sugar and cornstarch in a small saucepan (the cornstarch will help stabilize the whipped cream). Slowly add 3/4 cup heavy cream, whisking, until a paste forms. Bring to a boil over high heat, stirring, until thick and bubbling, about 1 minute. Transfer to a bowl, place a piece of plastic wrap directly onto the surface and refrigerate until completely cooled, about 30 minutes.</p><p class="line">Meanwhile, make the filling: Bring the cherries, cherry syrup, kirsch and granulated sugar to a simmer in a small saucepan, stirring, until the sugar dissolves, 1 to 2 minutes. Stir in the almond extract and transfer to a bowl. Refrigerate 30 minutes.</p><p class="line">Finish the whipped cream: Beat the remaining 2 1/4 cups cold heavy cream and vanilla in a large bowl with a mixer on medium-high speed until soft peaks form, about 1 minute. With the mixer running, add the cooked cream mixture and beat until stiff peaks form, 1 to 2 minutes.</p><p class="line">Drain the cherries and reserve the syrup. Discard the parchment from the cakes. Trim a thin layer off the top of each cake with a long serrated knife. Put one cake cut-side up on a cake stand or serving plate and brush with half of the reserved syrup. Spread about 1 cup whipped cream over the top in a thin layer, then top with all but 1/4 cup cherries. Spread 1 cup whipped cream over the cherries in a thin layer. Top with the remaining cake and brush with the remaining syrup. Spread 1 1/2 cups whipped cream over the top and sides of the cake in a thin layer (some crumbs are OK). Refrigerate 30 minutes.</p><p class="line">Spread the remaining whipped cream over the top and sides of the cake. Refrigerate 30 minutes. Sprinkle the shaved chocolate around the top of the cake and press into the sides; top with the reserved cherries. Refrigerate overnight; the cake will soak up the syrup.</p>
+            <p class="line" itemprop="recipeInstructions">Make the cake: Preheat the oven to 350 degrees F. Butter the bottoms and sides of two 9-inch round cake pans; line the bottoms with parchment paper. Butter the parchment and dust the bottoms and sides of the pans with cocoa powder, tapping out the excess.</p><p class="line" itemprop="recipeInstructions">Put the eggs (in their shells) in a medium bowl and cover with hot tap water; let stand 5 minutes (warming the eggs will help them whip better). Sift the cocoa powder, cake flour and salt into a medium bowl, then whisk in the almond flour; set aside.</p><p class="line" itemprop="recipeInstructions">Remove the eggs from the water and crack into a large bowl. Add the granulated sugar and beat with a mixer on low speed to combine. Increase the speed to medium high and beat until pale, fluffy and thick, about 10 minutes. The mixture should fall off the beaters in a ribbon when lifted.</p><p class="line" itemprop="recipeInstructions">Sprinkle one-third of the flour mixture over the egg mixture and gently fold with a whisk until combined. Repeat with the remaining flour mixture in two batches, adding the vanilla with the final addition. Divide the batter evenly between the prepared pans. Bake until the cakes pull away from the sides of the pans and a toothpick inserted into the centers comes out clean, about 25 minutes. Immediately run a small offset spatula around the edges to loosen. Let the cakes cool 5 minutes in the pans, then remove to a rack, parchment-side down, and let cool completely.</p><p class="line" itemprop="recipeInstructions">Meanwhile, make the whipped cream: Whisk the confectioners&apos; sugar and cornstarch in a small saucepan (the cornstarch will help stabilize the whipped cream). Slowly add 3/4 cup heavy cream, whisking, until a paste forms. Bring to a boil over high heat, stirring, until thick and bubbling, about 1 minute. Transfer to a bowl, place a piece of plastic wrap directly onto the surface and refrigerate until completely cooled, about 30 minutes.</p><p class="line" itemprop="recipeInstructions">Meanwhile, make the filling: Bring the cherries, cherry syrup, kirsch and granulated sugar to a simmer in a small saucepan, stirring, until the sugar dissolves, 1 to 2 minutes. Stir in the almond extract and transfer to a bowl. Refrigerate 30 minutes.</p><p class="line" itemprop="recipeInstructions">Finish the whipped cream: Beat the remaining 2 1/4 cups cold heavy cream and vanilla in a large bowl with a mixer on medium-high speed until soft peaks form, about 1 minute. With the mixer running, add the cooked cream mixture and beat until stiff peaks form, 1 to 2 minutes.</p><p class="line" itemprop="recipeInstructions">Drain the cherries and reserve the syrup. Discard the parchment from the cakes. Trim a thin layer off the top of each cake with a long serrated knife. Put one cake cut-side up on a cake stand or serving plate and brush with half of the reserved syrup. Spread about 1 cup whipped cream over the top in a thin layer, then top with all but 1/4 cup cherries. Spread 1 cup whipped cream over the cherries in a thin layer. Top with the remaining cake and brush with the remaining syrup. Spread 1 1/2 cups whipped cream over the top and sides of the cake in a thin layer (some crumbs are OK). Refrigerate 30 minutes.</p><p class="line" itemprop="recipeInstructions">Spread the remaining whipped cream over the top and sides of the cake. Refrigerate 30 minutes. Sprinkle the shaved chocolate around the top of the cake and press into the sides; top with the reserved cherries. Refrigerate overnight; the cake will soak up the syrup.</p>
         </div>
     </div>
     
@@ -195,7 +254,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

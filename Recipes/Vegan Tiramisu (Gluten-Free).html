@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -187,7 +246,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Sponge: To make the sponge, preheat the oven to 180 degrees Celsius (350 degrees Fahrenheit) and a sheet pan with parchment paper, set aside.</p><p class="line">Sift the white rice flour, all-purpose flour, sugar, corn starch, baking powder, soda, salt, and whisk in a large bowl to combine well.</p><p class="line">In a separate smaller bowl, combine the milk, oil, maple syrup, vinegar, vanilla and whisk them until well combined and slightly frothy.</p><p class="line">Pour the wet ingredients into the dry and mix using the whisk until there are no lumps. Please don’t over mix!</p><p class="line">Pour batter into the prepared sheet pan and place on the middle rack in the oven, baking for 25-30 minutes. Bake until the skewer comes out clean when inserted into the middle of the sponge. Set aside to cool.</p><p class="line">Coconut cream: Put all ingredients in a food processor or blender (on low for blender) and blend until smooth and fluffy. Don’t over-blend, as you will lose the fluffiness. You may need to stop a couple of times to scrape down the sides.</p><p class="line">Coffee cream: Put all ingredients in a food processor or blender and blend until smooth. You may need to stop a couple of times to scrape down the sides. Set aside in the fridge.</p><p class="line">Layering: Now you are ready for layering. Make sure that the sponge is completely cooled before starting. I used small round, flat bottomed glasses, but you can use whatever you like. To layer, cut the sponge into small bite-sized pieces. (You will have some leftover sponge that you can enjoy with other toppings.)</p><p class="line">Dunk the sponge in the coffee and let any excess coffee drain. You want this to be a quick dunk. Place the sponge in the bottom of the glass.</p><p class="line">Add a layer of the coffee cream, then coconut cream, dust a generous amount of cacao powder, and repeat the same process again, starting with the sponge. When you’re finished (before adding the last layer of cacao powder), refrigerate for at least 6 hours, ideally overnight.</p><p class="line">When you’re ready to serve, sprinkle some cacao powder and finely shave or grate dark chocolate on top (if desired).</p><p class="line">Keeps in the fridge to 3-4 days.</p>
+            <p class="line" itemprop="recipeInstructions">Sponge: To make the sponge, preheat the oven to 180 degrees Celsius (350 degrees Fahrenheit) and a sheet pan with parchment paper, set aside.</p><p class="line" itemprop="recipeInstructions">Sift the white rice flour, all-purpose flour, sugar, corn starch, baking powder, soda, salt, and whisk in a large bowl to combine well.</p><p class="line" itemprop="recipeInstructions">In a separate smaller bowl, combine the milk, oil, maple syrup, vinegar, vanilla and whisk them until well combined and slightly frothy.</p><p class="line" itemprop="recipeInstructions">Pour the wet ingredients into the dry and mix using the whisk until there are no lumps. Please don’t over mix!</p><p class="line" itemprop="recipeInstructions">Pour batter into the prepared sheet pan and place on the middle rack in the oven, baking for 25-30 minutes. Bake until the skewer comes out clean when inserted into the middle of the sponge. Set aside to cool.</p><p class="line" itemprop="recipeInstructions">Coconut cream: Put all ingredients in a food processor or blender (on low for blender) and blend until smooth and fluffy. Don’t over-blend, as you will lose the fluffiness. You may need to stop a couple of times to scrape down the sides.</p><p class="line" itemprop="recipeInstructions">Coffee cream: Put all ingredients in a food processor or blender and blend until smooth. You may need to stop a couple of times to scrape down the sides. Set aside in the fridge.</p><p class="line" itemprop="recipeInstructions">Layering: Now you are ready for layering. Make sure that the sponge is completely cooled before starting. I used small round, flat bottomed glasses, but you can use whatever you like. To layer, cut the sponge into small bite-sized pieces. (You will have some leftover sponge that you can enjoy with other toppings.)</p><p class="line" itemprop="recipeInstructions">Dunk the sponge in the coffee and let any excess coffee drain. You want this to be a quick dunk. Place the sponge in the bottom of the glass.</p><p class="line" itemprop="recipeInstructions">Add a layer of the coffee cream, then coconut cream, dust a generous amount of cacao powder, and repeat the same process again, starting with the sponge. When you’re finished (before adding the last layer of cacao powder), refrigerate for at least 6 hours, ideally overnight.</p><p class="line" itemprop="recipeInstructions">When you’re ready to serve, sprinkle some cacao powder and finely shave or grate dark chocolate on top (if desired).</p><p class="line" itemprop="recipeInstructions">Keeps in the fridge to 3-4 days.</p>
         </div>
     </div>
     
@@ -206,7 +265,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

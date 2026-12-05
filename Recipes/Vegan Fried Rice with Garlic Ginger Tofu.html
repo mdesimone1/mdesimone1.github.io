@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line"><strong>Prepare the tofu:</strong></p><p class="line">Slice pressed block of tofu into bite-sized cubes and toss in a bowl, with cornstarch.</p><p class="line">Whisk together the 1 teaspoon of grated ginger, 3 cloves of pressed or minced garlic, and 2 tablespoons of tamari or soy sauce. Set aside.</p><p class="line">Heat a large metal or cast-iron skillet over medium heat.</p><p class="line">Once the skillet is hot, add 2 tbsp of oil and swirl to coat.</p><p class="line">Place all pieces of tofu in the pan and fry. Once golden brown on 1 side, flip all of the pieces so the other sides get golden brown, as well. (Edit: bake dredges in starch, don’t put into sauce until ready to add in)</p><p class="line">Once both sides are crispy and golden brown, remove any excess oil from the pan and add the ginger/garlic/soy mixture.</p><p class="line">Mix around with a spoon until all tofu pieces are coated.</p><p class="line">Remove tofu from skillet and place in a bowl. Set aside.</p><p class="line"><strong>Prepare vegetables and rice:</strong></p><p class="line">Heat a large wok or skillet on medium-high heat.</p><p class="line">Once it&apos;s hot, add 2 tbsp of oil and swirl to coat.</p><p class="line">Add the 2 teaspoons of grated ginger and 3 cloves of mines or pressed garlic and fry for a minute.</p><p class="line">Add the broccoli and carrots and stir fry for 2 minutes.</p><p class="line">Add the onion and stir fry for another 2 minutes.</p><p class="line">Add the carrots and mushrooms and cook for a few more minutes.</p><p class="line">Add the cooked brown rice and mix so everything is evenly coated.</p><p class="line">Add the 4 tbsp of tamari or soy sauce and stir.</p><p class="line">Add the cooked tofu. Mix again to evenly distribute the tofu pieces.</p><p class="line">Edit: suggest to add sesame oil</p>
+            <p class="line" itemprop="recipeInstructions"><strong>Prepare the tofu:</strong></p><p class="line" itemprop="recipeInstructions">Slice pressed block of tofu into bite-sized cubes and toss in a bowl, with cornstarch.</p><p class="line" itemprop="recipeInstructions">Whisk together the 1 teaspoon of grated ginger, 3 cloves of pressed or minced garlic, and 2 tablespoons of tamari or soy sauce. Set aside.</p><p class="line" itemprop="recipeInstructions">Heat a large metal or cast-iron skillet over medium heat.</p><p class="line" itemprop="recipeInstructions">Once the skillet is hot, add 2 tbsp of oil and swirl to coat.</p><p class="line" itemprop="recipeInstructions">Place all pieces of tofu in the pan and fry. Once golden brown on 1 side, flip all of the pieces so the other sides get golden brown, as well. (Edit: bake dredges in starch, don’t put into sauce until ready to add in)</p><p class="line" itemprop="recipeInstructions">Once both sides are crispy and golden brown, remove any excess oil from the pan and add the ginger/garlic/soy mixture.</p><p class="line" itemprop="recipeInstructions">Mix around with a spoon until all tofu pieces are coated.</p><p class="line" itemprop="recipeInstructions">Remove tofu from skillet and place in a bowl. Set aside.</p><p class="line" itemprop="recipeInstructions"><strong>Prepare vegetables and rice:</strong></p><p class="line" itemprop="recipeInstructions">Heat a large wok or skillet on medium-high heat.</p><p class="line" itemprop="recipeInstructions">Once it&apos;s hot, add 2 tbsp of oil and swirl to coat.</p><p class="line" itemprop="recipeInstructions">Add the 2 teaspoons of grated ginger and 3 cloves of mines or pressed garlic and fry for a minute.</p><p class="line" itemprop="recipeInstructions">Add the broccoli and carrots and stir fry for 2 minutes.</p><p class="line" itemprop="recipeInstructions">Add the onion and stir fry for another 2 minutes.</p><p class="line" itemprop="recipeInstructions">Add the carrots and mushrooms and cook for a few more minutes.</p><p class="line" itemprop="recipeInstructions">Add the cooked brown rice and mix so everything is evenly coated.</p><p class="line" itemprop="recipeInstructions">Add the 4 tbsp of tamari or soy sauce and stir.</p><p class="line" itemprop="recipeInstructions">Add the cooked tofu. Mix again to evenly distribute the tofu pieces.</p><p class="line" itemprop="recipeInstructions">Edit: suggest to add sesame oil</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Calories: 392kcal | Carbohydrates: 51.6g | Protein: 15g | Fat: 14.9g | Saturated Fat: 1.9g | Polyunsaturated Fat: 0.7g | Monounsaturated Fat: 3.2g | Sodium: 750mg | Potassium: 227.7mg | Fiber: 5.6g | Sugar: 3.7g | Vitamin A: 7127.3IU | Vitamin C: 28.7mg | Calcium: 74.6mg | Iron: 2.6mg</p>
     </div>
 </div>
+
 
 
 

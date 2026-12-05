@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line"><strong>To Roast the Cashews:</strong></p><p class="line">If roasting the cashews, preheat the oven to 350º F. Stir. Place in oven for 5 minutes. Stir. Place in oven for another 3 minutes. Remove from oven.</p><p class="line"><strong>To Make the Coconut-Almond Sauce:</strong></p><p class="line">Gently fry the onion in the coconut oil until soft.</p><p class="line">Add the garlic and ginger and fry very gently. (Make sure the onion and garlic don&apos;t brown as this will ruin the color of the sauce)</p><p class="line">Add the spices and stir into the onion mixture.</p><p class="line">Add the coconut milk, water, and cinnamon stick. Bring to a boil and simmer gently for 15 minutes.</p><p class="line">Take cashews out of the oven and stir. Place back into oven for 3 minutes.</p><p class="line">Take sauce off heat and remove cinnamon stick.</p><p class="line">Add ground almonds, lime/lemon zest and juice, and a pinch of salt.</p><p class="line">Let cool. (You will be blending this sauce later, but first you must allow the sauce to cool otherwise it will explode the top of the blender off and you will have a coconut-almond sauce painted kitchen.)</p><p class="line"><strong>To Make the Stew:</strong></p><p class="line">Heat 1 tablespoon coconut oil.</p><p class="line">Fry onion until translucent. Add the garlic and stir-fry for a couple minutes.</p><p class="line">Add the green pepper and orange juice, stir well. Fry until the pepper is soft.</p><p class="line">Transfer the mixture to a large pot and add cooked chickpeas, chopped apricots, chopped dates, diced tomatoes. tomato ketchup, chopped eggplant, lemon juice, coriander (reserve some coriander for the garnish), salt and lots of black pepper. Mix well.</p><p class="line">Cover with lid and, stirring occasionally, simmer for 20 minutes or until eggplant is soft.</p><p class="line">Blend the sauce that you let cool until smooth.</p><p class="line">Top with the coconut-almond sauce, roasted/toasted cashews, and leftover coriander. Serve with couscous, rice, or quinoa.</p>
+            <p class="line" itemprop="recipeInstructions"><strong>To Roast the Cashews:</strong></p><p class="line" itemprop="recipeInstructions">If roasting the cashews, preheat the oven to 350º F. Stir. Place in oven for 5 minutes. Stir. Place in oven for another 3 minutes. Remove from oven.</p><p class="line" itemprop="recipeInstructions"><strong>To Make the Coconut-Almond Sauce:</strong></p><p class="line" itemprop="recipeInstructions">Gently fry the onion in the coconut oil until soft.</p><p class="line" itemprop="recipeInstructions">Add the garlic and ginger and fry very gently. (Make sure the onion and garlic don&apos;t brown as this will ruin the color of the sauce)</p><p class="line" itemprop="recipeInstructions">Add the spices and stir into the onion mixture.</p><p class="line" itemprop="recipeInstructions">Add the coconut milk, water, and cinnamon stick. Bring to a boil and simmer gently for 15 minutes.</p><p class="line" itemprop="recipeInstructions">Take cashews out of the oven and stir. Place back into oven for 3 minutes.</p><p class="line" itemprop="recipeInstructions">Take sauce off heat and remove cinnamon stick.</p><p class="line" itemprop="recipeInstructions">Add ground almonds, lime/lemon zest and juice, and a pinch of salt.</p><p class="line" itemprop="recipeInstructions">Let cool. (You will be blending this sauce later, but first you must allow the sauce to cool otherwise it will explode the top of the blender off and you will have a coconut-almond sauce painted kitchen.)</p><p class="line" itemprop="recipeInstructions"><strong>To Make the Stew:</strong></p><p class="line" itemprop="recipeInstructions">Heat 1 tablespoon coconut oil.</p><p class="line" itemprop="recipeInstructions">Fry onion until translucent. Add the garlic and stir-fry for a couple minutes.</p><p class="line" itemprop="recipeInstructions">Add the green pepper and orange juice, stir well. Fry until the pepper is soft.</p><p class="line" itemprop="recipeInstructions">Transfer the mixture to a large pot and add cooked chickpeas, chopped apricots, chopped dates, diced tomatoes. tomato ketchup, chopped eggplant, lemon juice, coriander (reserve some coriander for the garnish), salt and lots of black pepper. Mix well.</p><p class="line" itemprop="recipeInstructions">Cover with lid and, stirring occasionally, simmer for 20 minutes or until eggplant is soft.</p><p class="line" itemprop="recipeInstructions">Blend the sauce that you let cool until smooth.</p><p class="line" itemprop="recipeInstructions">Top with the coconut-almond sauce, roasted/toasted cashews, and leftover coriander. Serve with couscous, rice, or quinoa.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p>Total Calories: 5618 | Total Carbs: 480 g | Total Fat: 186 g | Total Protein: 100 g | Total Sodium: 1596 g | Total Sugar: 309 g (Per Serving) Calories: 1405 | Carbs: 120 g | Fat: 47 g | Protein: 25 g | Sodium: 399 g | Sugar: 77 g</p>
     </div>
 </div>
+
 
 
 

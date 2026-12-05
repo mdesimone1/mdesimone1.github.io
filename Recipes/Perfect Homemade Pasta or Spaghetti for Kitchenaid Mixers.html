@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Combine the semolina flour, all purpose flour, and salt in a large bowl. Using a fork, mix these ingredients together, then using a sifter, sift into another bowl. Set aside.</p><p class="line">In a separate bowl, combine the eggs &amp; beat well with a fork.</p><p class="line">Add extra-virgin olive oil to the eggs and mix with a fork.</p><p class="line">Add the cold water to the egg &amp; olive oil mixture, and mix with a fork.</p><p class="line">Pour the liquid ingredients into your mixer bowl and attach the flat beater.</p><p class="line">Add half of the sifted flour mixture, turn to speed 2 and mix 20 seconds. Add the rest of the sifted flour mixture and mix an additional 20 seconds.</p><p class="line">Exchange flat beater for the dough hook. Turn to speed 2 and knead for 2 to 3 minutes, until a dough ball is formed.</p><p class="line">Remove dough from bowl and hand-knead for 2 to 3 minutes. NOTE: Good pasta dough should be elastic and pliable, but FIRM (not soft like bread dough). It should not stick to your fingers or fall apart. To test for the correct consistency, pinch a small amount of dough together after kneading for 2 to 3 minutes -- if the dough stays together without sticking to your fingers or falling apart, it should work well. If too soft, add more flour by dusting the top of the dough and knead some more, continuing to dust the dough with flour until achieving the right consistency. If too dry, wet your hands and knead some more, continuing to wet your hands a little at a time &amp; knead until the right consistency. (Achieving the right consistency isn&apos;t hard at all -- I got it just right the very first time I tried this recipe).</p><p class="line">Wrap dough in plastic wrap and put in the refrigerator for a minimum of 1 hour (this step is important).</p><p class="line">Remove dough from refrigerator and let it rest for 15 minutes. Using your hands, roll dough into a log, about 12 inches long.</p><p class="line">Cut log into 8 slices, then flatten each piece slightly. Spread slices out so they aren&apos;t touching and cover with plastic wrap.</p><p class="line">Using the widest setting (1 on the Kitchenaid), turn mixer to speed 2 and taking one piece of the flattened dough, feed through rollers. Fold dough in half &amp; roll again. Repeat 3 more times, lightly dusting the sheet of pasta in between each rolling if it feels the slightest bit sticky.</p><p class="line">Move adjustment knob to setting 2 and feed the dough sheet through the rollers once.</p><p class="line">Move adjustment knob to setting 3 and feed the dough sheet through the rollers once.</p><p class="line">Continue to increase roller setting until desired dough thickness is reached: 3 for Thick &quot;kluski&quot; type egg noodles; 4 for standard egg noodles; 4 or 5 for lasagna noodles, fettuccine, spaghetti, and ravioli; 6 or 7 for tortellini, thin fettuccine, and linguine fini; 7 or 8 for VERY thin &quot;angel-hair&quot; type pasta/capellini or VERY fine linguine.</p><p class="line">Separate sheets once desired thickness is achieved with a thin towel or piece of plastic wrap dusted with flour, so the dough doesn&apos;t dry out too much.</p><p class="line">To cut the noodles, exchange the Pasta Roller Sheet attachment for the cutter attachment of choice, either the fettucine cutter for wider noodles or the spaghetti cutter for spaghetti or linguine. Run each sheet through the cutter. NOTE: Each sheet can be cut in half or thirds before putting through the cutter to prevent &quot;too long&quot; of strips. I prefer to use the longer sheets, rather than cutting them in half or thirds, as this reduces the time it takes to cut each sheet &amp; hang to dry.</p><p class="line">After cutting each sheet, hang to dry on a pasta rack. Dry for a minimum of 10 minutes. If you don&apos;t have a pasta rack, plastic hangers work great! IMPORTANT: Flour the pasta rack or the plastic hangers before placing pasta on them. ALSO, separate the strips of pasta as best you can, so they aren&apos;t touching. This way they won&apos;t dry sticking together. If you want to dry the pasta for later use, dry for several hours and then store in airtight plastic bags (i.e. Ziploc Freezer or Storage Bags).</p><p class="line">When ready to cook, boil your water and add salt. For the 1.5 pounds of pasta, I use 2 teaspoons of salt. Oil in the water is not necessary.</p><p class="line">Fresh pasta will cook faster than commercially bought pasta -- about 4 to 5 minutes in vigorously boiling water for el dente.</p>
+            <p class="line" itemprop="recipeInstructions">Combine the semolina flour, all purpose flour, and salt in a large bowl. Using a fork, mix these ingredients together, then using a sifter, sift into another bowl. Set aside.</p><p class="line" itemprop="recipeInstructions">In a separate bowl, combine the eggs &amp; beat well with a fork.</p><p class="line" itemprop="recipeInstructions">Add extra-virgin olive oil to the eggs and mix with a fork.</p><p class="line" itemprop="recipeInstructions">Add the cold water to the egg &amp; olive oil mixture, and mix with a fork.</p><p class="line" itemprop="recipeInstructions">Pour the liquid ingredients into your mixer bowl and attach the flat beater.</p><p class="line" itemprop="recipeInstructions">Add half of the sifted flour mixture, turn to speed 2 and mix 20 seconds. Add the rest of the sifted flour mixture and mix an additional 20 seconds.</p><p class="line" itemprop="recipeInstructions">Exchange flat beater for the dough hook. Turn to speed 2 and knead for 2 to 3 minutes, until a dough ball is formed.</p><p class="line" itemprop="recipeInstructions">Remove dough from bowl and hand-knead for 2 to 3 minutes. NOTE: Good pasta dough should be elastic and pliable, but FIRM (not soft like bread dough). It should not stick to your fingers or fall apart. To test for the correct consistency, pinch a small amount of dough together after kneading for 2 to 3 minutes -- if the dough stays together without sticking to your fingers or falling apart, it should work well. If too soft, add more flour by dusting the top of the dough and knead some more, continuing to dust the dough with flour until achieving the right consistency. If too dry, wet your hands and knead some more, continuing to wet your hands a little at a time &amp; knead until the right consistency. (Achieving the right consistency isn&apos;t hard at all -- I got it just right the very first time I tried this recipe).</p><p class="line" itemprop="recipeInstructions">Wrap dough in plastic wrap and put in the refrigerator for a minimum of 1 hour (this step is important).</p><p class="line" itemprop="recipeInstructions">Remove dough from refrigerator and let it rest for 15 minutes. Using your hands, roll dough into a log, about 12 inches long.</p><p class="line" itemprop="recipeInstructions">Cut log into 8 slices, then flatten each piece slightly. Spread slices out so they aren&apos;t touching and cover with plastic wrap.</p><p class="line" itemprop="recipeInstructions">Using the widest setting (1 on the Kitchenaid), turn mixer to speed 2 and taking one piece of the flattened dough, feed through rollers. Fold dough in half &amp; roll again. Repeat 3 more times, lightly dusting the sheet of pasta in between each rolling if it feels the slightest bit sticky.</p><p class="line" itemprop="recipeInstructions">Move adjustment knob to setting 2 and feed the dough sheet through the rollers once.</p><p class="line" itemprop="recipeInstructions">Move adjustment knob to setting 3 and feed the dough sheet through the rollers once.</p><p class="line" itemprop="recipeInstructions">Continue to increase roller setting until desired dough thickness is reached: 3 for Thick &quot;kluski&quot; type egg noodles; 4 for standard egg noodles; 4 or 5 for lasagna noodles, fettuccine, spaghetti, and ravioli; 6 or 7 for tortellini, thin fettuccine, and linguine fini; 7 or 8 for VERY thin &quot;angel-hair&quot; type pasta/capellini or VERY fine linguine.</p><p class="line" itemprop="recipeInstructions">Separate sheets once desired thickness is achieved with a thin towel or piece of plastic wrap dusted with flour, so the dough doesn&apos;t dry out too much.</p><p class="line" itemprop="recipeInstructions">To cut the noodles, exchange the Pasta Roller Sheet attachment for the cutter attachment of choice, either the fettucine cutter for wider noodles or the spaghetti cutter for spaghetti or linguine. Run each sheet through the cutter. NOTE: Each sheet can be cut in half or thirds before putting through the cutter to prevent &quot;too long&quot; of strips. I prefer to use the longer sheets, rather than cutting them in half or thirds, as this reduces the time it takes to cut each sheet &amp; hang to dry.</p><p class="line" itemprop="recipeInstructions">After cutting each sheet, hang to dry on a pasta rack. Dry for a minimum of 10 minutes. If you don&apos;t have a pasta rack, plastic hangers work great! IMPORTANT: Flour the pasta rack or the plastic hangers before placing pasta on them. ALSO, separate the strips of pasta as best you can, so they aren&apos;t touching. This way they won&apos;t dry sticking together. If you want to dry the pasta for later use, dry for several hours and then store in airtight plastic bags (i.e. Ziploc Freezer or Storage Bags).</p><p class="line" itemprop="recipeInstructions">When ready to cook, boil your water and add salt. For the 1.5 pounds of pasta, I use 2 teaspoons of salt. Oil in the water is not necessary.</p><p class="line" itemprop="recipeInstructions">Fresh pasta will cook faster than commercially bought pasta -- about 4 to 5 minutes in vigorously boiling water for el dente.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>Fat: 3.6<br/>Calories: 296.8<br/>Saturated Fat: 0.7<br/>Sodium: 165.1<br/>Fiber: 2.5<br/>Sugar: 0.1<br/>Carbohydrate: 54.3<br/>Cholesterol: 46.5<br/>Protein: 10.1</p>
     </div>
 </div>
+
 
 
 

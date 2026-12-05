@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -179,7 +238,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">First, you&apos;ll want to cut your tofu, and Nguyen slices them into pieces &quot;roughly the size and shape of a deck of cards,&quot; about half an inch thick. Depending on the block of tofu you have, she estimates that you&apos;ll end up with six to 10 pieces. Then, it&apos;s time to weight the slices down, and you&apos;ll need a few supplies—dish towels or paper towels, two baking sheets, and then something roughly four pounds to weight everything down (Nguyen says she uses two large cans of tomatoes). Take your first baking sheet and line it with either a clean dish towel or two layers of paper towels, and then place the tofu slices on top. Then, cover them with a second layer of dish towel, followed by the second baking sheet. Finally, the weights go on—and then you let the tofu sit for three to four hours.</p><p class="line">&quot;You want to firm it up,&quot; she says. &quot;So much so that after the three to four hours, you hold a piece of tofu on one side and you can kind of wiggle it without fear of the thing falling apart.&quot;</p><p class="line">Simmer It</p><p class="line">After the tofu has been firmed up, it&apos;s time to infuse it with flavor. Rather than coating it and baking it, Nguyen achieves that through simmering the pieces in a seasoned water mixture, and then letting the tofu sit in that mixture overnight. It could include things like soy sauce, spices, and ginger—if you want to take it in a smoky direction, she suggests smoked paprika, or even trying liquid smoke. Barbecue sauce is an option, too.</p><p class="line">&quot;That simmering liquid is really a fabulous way for people to play with the flavors of the tofu,&quot; she says.</p><p class="line">Whatever seasonings you choose, you want to make sure there&apos;s enough liquid to cover the tofu. Nguyen likens tofu to a sponge—pressing it releases the water, and then, when you simmer it, the pores will absorb the seasoned liquid. She recommends simmering the pieces for 15 to 20 minutes, until they &quot;kind of plump up a little bit.&quot;</p><p class="line">Store It Overnight</p><p class="line">After the tofu is done simmering and you&apos;ve allowed it to cool, you want to refrigerate it and allow it to sit submerged in the liquid overnight (Nguyen places a lid over the pot and places the whole thing in the fridge). As it rests, the tofu will further absorb the liquid and seasonings.</p><p class="line">Let It Drain and Bake It</p><p class="line">The next day, it&apos;s time to bake. Nguyen recommends placing the tofu on a rack to dry while preheating the oven to &quot;450 [degrees Fahrenheit] or so.&quot; Then, all that&apos;s left to do is coat the tofu pieces in some oil—such as sesame oil, or a neutral oil, she says—and get them in the oven on a rack set within a baking sheet. You&apos;ll want to bake the tofu for 10 to 12 minutes, depending on how firm you want the texture to be. After all, you don&apos;t have to worry about tofu being &quot;done&quot; like raw meat. </p><p class="line">&quot;The difference between 10 and 12 minutes is that [with] 12 minutes, you&apos;re going to get a slightly drier result,&quot; she says.</p><p class="line">Nguyen explains that the edges of the tofu slices will darken slightly during this stage. Once you&apos;re satisfied, she recommends flipping the pieces and baking them for an additional five minutes for more browning.</p><p class="line">After baking, let the tofu cool and dry—it will darken as it dries, she says—and then, it&apos;s ready to go.</p><p class="line">Use It in These Dishes</p><p class="line">Once the tofu is cool, you can store it in the refrigerator in an airtight container for up to two weeks. And there&apos;s all kinds of ways you can cook with it. Nguyen likes to slice it for sandwiches and cut it into &quot;thick matchsticks&quot; for stir-frying, and says you can also put it in steamed buns like bao, use it in salads, or use it as a topping for noodle soups, too.</p><p class="line">&quot;You&apos;ve got your instant flavored protein in your fridge now,&quot; she says. &quot;And you can cut it up and it&apos;s a great convenience food.&quot;</p>
+            <p class="line" itemprop="recipeInstructions">First, you&apos;ll want to cut your tofu, and Nguyen slices them into pieces &quot;roughly the size and shape of a deck of cards,&quot; about half an inch thick. Depending on the block of tofu you have, she estimates that you&apos;ll end up with six to 10 pieces. Then, it&apos;s time to weight the slices down, and you&apos;ll need a few supplies—dish towels or paper towels, two baking sheets, and then something roughly four pounds to weight everything down (Nguyen says she uses two large cans of tomatoes). Take your first baking sheet and line it with either a clean dish towel or two layers of paper towels, and then place the tofu slices on top. Then, cover them with a second layer of dish towel, followed by the second baking sheet. Finally, the weights go on—and then you let the tofu sit for three to four hours.</p><p class="line" itemprop="recipeInstructions">&quot;You want to firm it up,&quot; she says. &quot;So much so that after the three to four hours, you hold a piece of tofu on one side and you can kind of wiggle it without fear of the thing falling apart.&quot;</p><p class="line" itemprop="recipeInstructions">Simmer It</p><p class="line" itemprop="recipeInstructions">After the tofu has been firmed up, it&apos;s time to infuse it with flavor. Rather than coating it and baking it, Nguyen achieves that through simmering the pieces in a seasoned water mixture, and then letting the tofu sit in that mixture overnight. It could include things like soy sauce, spices, and ginger—if you want to take it in a smoky direction, she suggests smoked paprika, or even trying liquid smoke. Barbecue sauce is an option, too.</p><p class="line" itemprop="recipeInstructions">&quot;That simmering liquid is really a fabulous way for people to play with the flavors of the tofu,&quot; she says.</p><p class="line" itemprop="recipeInstructions">Whatever seasonings you choose, you want to make sure there&apos;s enough liquid to cover the tofu. Nguyen likens tofu to a sponge—pressing it releases the water, and then, when you simmer it, the pores will absorb the seasoned liquid. She recommends simmering the pieces for 15 to 20 minutes, until they &quot;kind of plump up a little bit.&quot;</p><p class="line" itemprop="recipeInstructions">Store It Overnight</p><p class="line" itemprop="recipeInstructions">After the tofu is done simmering and you&apos;ve allowed it to cool, you want to refrigerate it and allow it to sit submerged in the liquid overnight (Nguyen places a lid over the pot and places the whole thing in the fridge). As it rests, the tofu will further absorb the liquid and seasonings.</p><p class="line" itemprop="recipeInstructions">Let It Drain and Bake It</p><p class="line" itemprop="recipeInstructions">The next day, it&apos;s time to bake. Nguyen recommends placing the tofu on a rack to dry while preheating the oven to &quot;450 [degrees Fahrenheit] or so.&quot; Then, all that&apos;s left to do is coat the tofu pieces in some oil—such as sesame oil, or a neutral oil, she says—and get them in the oven on a rack set within a baking sheet. You&apos;ll want to bake the tofu for 10 to 12 minutes, depending on how firm you want the texture to be. After all, you don&apos;t have to worry about tofu being &quot;done&quot; like raw meat. </p><p class="line" itemprop="recipeInstructions">&quot;The difference between 10 and 12 minutes is that [with] 12 minutes, you&apos;re going to get a slightly drier result,&quot; she says.</p><p class="line" itemprop="recipeInstructions">Nguyen explains that the edges of the tofu slices will darken slightly during this stage. Once you&apos;re satisfied, she recommends flipping the pieces and baking them for an additional five minutes for more browning.</p><p class="line" itemprop="recipeInstructions">After baking, let the tofu cool and dry—it will darken as it dries, she says—and then, it&apos;s ready to go.</p><p class="line" itemprop="recipeInstructions">Use It in These Dishes</p><p class="line" itemprop="recipeInstructions">Once the tofu is cool, you can store it in the refrigerator in an airtight container for up to two weeks. And there&apos;s all kinds of ways you can cook with it. Nguyen likes to slice it for sandwiches and cut it into &quot;thick matchsticks&quot; for stir-frying, and says you can also put it in steamed buns like bao, use it in salads, or use it as a topping for noodle soups, too.</p><p class="line" itemprop="recipeInstructions">&quot;You&apos;ve got your instant flavored protein in your fridge now,&quot; she says. &quot;And you can cut it up and it&apos;s a great convenience food.&quot;</p>
         </div>
     </div>
     
@@ -189,7 +248,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

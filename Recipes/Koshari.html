@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Make the crispy onion topping.</p><p class="line">Sprinkle the onion rings with salt, then toss them in the flour to coat. Shake off excess flour.</p><p class="line">In a large skillet, heat the cooking oil over medium-high heat, cook the onion rings, stirring often, until they turn a nice caramelized brown. Onions must be crispy, but not burned (15-20 minutes).</p><p class="line">Make the Tomato Sauce.</p><p class="line">In a saucepan, heat 1 tbsp cooking oil. Add the grated onion, cook on medium-high until the onion turns a translucent gold (do not brown). Now add the garlic, coriander, and red pepper flakes, if using, and saute briefly until fragrant (30-45 seconds more).</p><p class="line">Stir in tomato sauce and pinch of salt. Bring to a simmer and cook until the sauce thickens (15 minutes or so).</p><p class="line">Stir in the distilled white vinegar, and turn the heat to low. Cover and keep warm until ready to serve.</p><p class="line">Make the Koshari</p><p class="line">Cook the lentils. Bring lentils and 4 cups of water to a boil in a medium pot or saucepan over high heat. Reduce the heat to low and cook until lentils are just tender (15-17 minutes). Drain from water and season with a little salt. (Note: when the lentils are ready, they should not be fully cooked. They should be only par-cooked and still have a bite to them as they need to finish cooking with the rice).</p><p class="line">Now, for the rice. Drain the rice from its soaking water. Combine the par-cooked lentils and the rice in the saucepan over medium-high heat with 1 tbsp cooking oil, salt, pepper, and coriander. Cook for 3 minutes, stirring regularly. Add warm water to cover the rice and lentil mixture by about 1 1/2 inches (you’ll probably use about 3 cups of water here). Bring to a boil; the water should reduce a bit. Now cover and cook until all the liquid has been absorbed and both the rice and lentils are well cooked through (about 20 minutes). Keep covered and undisturbed for 5 minutes or so.</p><p class="line">Now make the pasta. While the rice and lentils are cooking, make the pasta according to package instructions by adding the elbow pasta to boiling water with a dash of salt and a little oil. Cook until the pasta is al dente. Drain.</p><p class="line">Cover the chickpeas and warm in the microwave briefly before serving.</p><p class="line">Put it All Together!</p><p class="line">To serve, fluff the rice and lentils with a fork and transfer to a serving platter. Top with the elbow pasta and 1/2 of the tomato sauce, then the chickpeas, and finally 1/2 of the crispy onions for garnish. Serve, passing the remaining sauce and crispy onions separately.</p>
+            <p class="line" itemprop="recipeInstructions">Make the crispy onion topping.</p><p class="line" itemprop="recipeInstructions">Sprinkle the onion rings with salt, then toss them in the flour to coat. Shake off excess flour.</p><p class="line" itemprop="recipeInstructions">In a large skillet, heat the cooking oil over medium-high heat, cook the onion rings, stirring often, until they turn a nice caramelized brown. Onions must be crispy, but not burned (15-20 minutes).</p><p class="line" itemprop="recipeInstructions">Make the Tomato Sauce.</p><p class="line" itemprop="recipeInstructions">In a saucepan, heat 1 tbsp cooking oil. Add the grated onion, cook on medium-high until the onion turns a translucent gold (do not brown). Now add the garlic, coriander, and red pepper flakes, if using, and saute briefly until fragrant (30-45 seconds more).</p><p class="line" itemprop="recipeInstructions">Stir in tomato sauce and pinch of salt. Bring to a simmer and cook until the sauce thickens (15 minutes or so).</p><p class="line" itemprop="recipeInstructions">Stir in the distilled white vinegar, and turn the heat to low. Cover and keep warm until ready to serve.</p><p class="line" itemprop="recipeInstructions">Make the Koshari</p><p class="line" itemprop="recipeInstructions">Cook the lentils. Bring lentils and 4 cups of water to a boil in a medium pot or saucepan over high heat. Reduce the heat to low and cook until lentils are just tender (15-17 minutes). Drain from water and season with a little salt. (Note: when the lentils are ready, they should not be fully cooked. They should be only par-cooked and still have a bite to them as they need to finish cooking with the rice).</p><p class="line" itemprop="recipeInstructions">Now, for the rice. Drain the rice from its soaking water. Combine the par-cooked lentils and the rice in the saucepan over medium-high heat with 1 tbsp cooking oil, salt, pepper, and coriander. Cook for 3 minutes, stirring regularly. Add warm water to cover the rice and lentil mixture by about 1 1/2 inches (you’ll probably use about 3 cups of water here). Bring to a boil; the water should reduce a bit. Now cover and cook until all the liquid has been absorbed and both the rice and lentils are well cooked through (about 20 minutes). Keep covered and undisturbed for 5 minutes or so.</p><p class="line" itemprop="recipeInstructions">Now make the pasta. While the rice and lentils are cooking, make the pasta according to package instructions by adding the elbow pasta to boiling water with a dash of salt and a little oil. Cook until the pasta is al dente. Drain.</p><p class="line" itemprop="recipeInstructions">Cover the chickpeas and warm in the microwave briefly before serving.</p><p class="line" itemprop="recipeInstructions">Put it All Together!</p><p class="line" itemprop="recipeInstructions">To serve, fluff the rice and lentils with a fork and transfer to a serving platter. Top with the elbow pasta and 1/2 of the tomato sauce, then the chickpeas, and finally 1/2 of the crispy onions for garnish. Serve, passing the remaining sauce and crispy onions separately.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>Calories: 0 Sugar: 0 g<br/>Sodium: 0 mg Fat: 0 g<br/>Saturated Fat: 0 g<br/>Unsaturated Fat: 0 g<br/>Trans Fat: 0 g<br/>Carbohydrates: 0 g<br/>Fiber: 0 g Protein: 0 g<br/>Cholesterol: 0 mg</p>
     </div>
 </div>
+
 
 
 

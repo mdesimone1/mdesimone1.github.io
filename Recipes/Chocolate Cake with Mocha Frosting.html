@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -110,7 +169,7 @@
         
         <div class="photobox">
             
-            <a href="https://d14iv1hjmfkv57.cloudfront.net/assets/recipes/chocolate-cake-with-mocha-frosting/_600x600_crop_center-center_61_line/198-web-horizon.jpg?mtime=20160727125013&focal=none&tmtime=20210324102758">
+            <a href="https://d14iv1hjmfkv57.cloudfront.net/assets/recipes/chocolate-cake-with-mocha-frosting/_600x600_crop_center-center_61_line/198-web-horizon.jpg?mtime=20160727125013&amp;focal=none&amp;tmtime=20210324102758">
                 <img src="Images/449B487D-37E4-473E-9347-1359B77C3B98/E66CD0A7-06D6-430E-8FB4-B828D9A2457B.jpg" itemprop="image" class="photo photoswipe"/>
             </a>
             
@@ -181,7 +240,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Preheat the oven to 350 degrees. Grease a 9 × 13 × 2-inch baking pan. Line with parchment paper, then grease and flour the pan.</p><p class="line">Place the butter and sugar in the bowl of an electric mixer -fitted with the paddle attachment and beat on medium speed for 4 to 5 minutes, until light and fluffy, scraping down the bowl. On medium speed, add the vanilla, then beat in the eggs, one at a time, until incorporated and the batter is smooth.</p><p class="line">Sift the flour, baking soda, and salt together in a medium bowl. In another bowl or a liquid measuring cup, whisk together the hot water, cocoa powder, and espresso powder until smooth. Add the half-and-half and whisk until smooth. With the mixer on low, add the flour and chocolate mixtures alternately in thirds, starting and ending with the flour. With a rubber spatula, scrape down the bowl to be sure the batter is well mixed. Pour the batter into the prepared pan, smooth the top, and bake for 25 to 35 minutes, until a cake tester inserted in the center comes out clean. Cool completely in the pan. Turn out onto a flat platter or board and frost the top with the mocha frosting. Cut in squares and serve.</p><p class="line">Place the chocolate, butter, and espresso powder in a bowl. Heat the cream to simmer and pour it over the chocolate mixture, stirring occasionally, until the chocolate is melted. (If the chocolate isn’t melted, microwave the mixture for 15 seconds.) Stir in the Kahlúa and vanilla and stir until the mixture is smooth. Cover and refrigerate for 30 minutes only, until cool but not cold.</p><p class="line">Scrape down the bowl and beat the frosting with a handheld mixer on high speed for 15 to 20 seconds only, until the mixture forms soft peaks. (If you overbeat it, it will curdle!) Spread on the cake immediately with a metal spatula.</p>
+            <p class="line" itemprop="recipeInstructions">Preheat the oven to 350 degrees. Grease a 9 × 13 × 2-inch baking pan. Line with parchment paper, then grease and flour the pan.</p><p class="line" itemprop="recipeInstructions">Place the butter and sugar in the bowl of an electric mixer -fitted with the paddle attachment and beat on medium speed for 4 to 5 minutes, until light and fluffy, scraping down the bowl. On medium speed, add the vanilla, then beat in the eggs, one at a time, until incorporated and the batter is smooth.</p><p class="line" itemprop="recipeInstructions">Sift the flour, baking soda, and salt together in a medium bowl. In another bowl or a liquid measuring cup, whisk together the hot water, cocoa powder, and espresso powder until smooth. Add the half-and-half and whisk until smooth. With the mixer on low, add the flour and chocolate mixtures alternately in thirds, starting and ending with the flour. With a rubber spatula, scrape down the bowl to be sure the batter is well mixed. Pour the batter into the prepared pan, smooth the top, and bake for 25 to 35 minutes, until a cake tester inserted in the center comes out clean. Cool completely in the pan. Turn out onto a flat platter or board and frost the top with the mocha frosting. Cut in squares and serve.</p><p class="line" itemprop="recipeInstructions">Place the chocolate, butter, and espresso powder in a bowl. Heat the cream to simmer and pour it over the chocolate mixture, stirring occasionally, until the chocolate is melted. (If the chocolate isn’t melted, microwave the mixture for 15 seconds.) Stir in the Kahlúa and vanilla and stir until the mixture is smooth. Cover and refrigerate for 30 minutes only, until cool but not cold.</p><p class="line" itemprop="recipeInstructions">Scrape down the bowl and beat the frosting with a handheld mixer on high speed for 15 to 20 seconds only, until the mixture forms soft peaks. (If you overbeat it, it will curdle!) Spread on the cake immediately with a metal spatula.</p>
         </div>
     </div>
     
@@ -191,7 +250,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

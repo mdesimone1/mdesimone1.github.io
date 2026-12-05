@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">In a small bowl, add ground flax seed and water. Stir combine then set aside to thicken.</p><p class="line">In a large bowl, add oat flour, baking powder, cinnamon and salt. Whisk to combine and set aside.</p><p class="line">In a measuring cup, combine the milk and apple cider vinegar. Add the maple syrup and vanilla extract.</p><p class="line">In a separate deep bowl or cup, add the tahini and a small amount of the milk mixture. Whisk until the tahini is smooth, adding more of the milk as needed.To the bowl with the flour, add the flax mixture, the tahini, and remaining milk mixture. Stir until evenly combined, assuring there aren’t any clumps of flour, then set aside while you warm the waffle maker. The batter should rest for about 5 minutes before using. This helps it thicken a bit, however, you don’t want it to sit too long or the waffles will turn out more dense.</p><p class="line">Distribute about 1/4 cup for each waffle (this will vary depending on your waffle maker) and cook until golden and crispy. I like to cook mine for a bit longer for crispy edges.</p><p class="line">Serve warm with pure maple syrup and enjoy!</p><p class="line">*You can make your own oat flour by grinding equal amounts of rolled oats in a high speed blender or NutriBullet. Be sure to use certified gluten-free oats for allergies.</p><p class="line">**I prefer a stronger cinnamon flavor which I why I use 2 teaspoons. If you would like to less cinnamon flavor try starting with 1 teaspoon.</p><p class="line">For maximum crispness, allow already cooked waffles to sit on a cooling rack while you cook the rest. Reheat in the toaster before serving. Leftovers can be stored in a sealed container in the refrigerator for up to 1 week or in the freezer for several months.</p><p class="line">If you’re in need of a waffle maker I highly recommend this one!</p>
+            <p class="line" itemprop="recipeInstructions">In a small bowl, add ground flax seed and water. Stir combine then set aside to thicken.</p><p class="line" itemprop="recipeInstructions">In a large bowl, add oat flour, baking powder, cinnamon and salt. Whisk to combine and set aside.</p><p class="line" itemprop="recipeInstructions">In a measuring cup, combine the milk and apple cider vinegar. Add the maple syrup and vanilla extract.</p><p class="line" itemprop="recipeInstructions">In a separate deep bowl or cup, add the tahini and a small amount of the milk mixture. Whisk until the tahini is smooth, adding more of the milk as needed.To the bowl with the flour, add the flax mixture, the tahini, and remaining milk mixture. Stir until evenly combined, assuring there aren’t any clumps of flour, then set aside while you warm the waffle maker. The batter should rest for about 5 minutes before using. This helps it thicken a bit, however, you don’t want it to sit too long or the waffles will turn out more dense.</p><p class="line" itemprop="recipeInstructions">Distribute about 1/4 cup for each waffle (this will vary depending on your waffle maker) and cook until golden and crispy. I like to cook mine for a bit longer for crispy edges.</p><p class="line" itemprop="recipeInstructions">Serve warm with pure maple syrup and enjoy!</p><p class="line" itemprop="recipeInstructions">*You can make your own oat flour by grinding equal amounts of rolled oats in a high speed blender or NutriBullet. Be sure to use certified gluten-free oats for allergies.</p><p class="line" itemprop="recipeInstructions">**I prefer a stronger cinnamon flavor which I why I use 2 teaspoons. If you would like to less cinnamon flavor try starting with 1 teaspoon.</p><p class="line" itemprop="recipeInstructions">For maximum crispness, allow already cooked waffles to sit on a cooling rack while you cook the rest. Reheat in the toaster before serving. Leftovers can be stored in a sealed container in the refrigerator for up to 1 week or in the freezer for several months.</p><p class="line" itemprop="recipeInstructions">If you’re in need of a waffle maker I highly recommend this one!</p>
         </div>
     </div>
     
@@ -195,7 +254,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

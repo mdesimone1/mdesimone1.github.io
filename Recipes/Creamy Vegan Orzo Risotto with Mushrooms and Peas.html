@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Place sauce ingredients into a high speed blender and blend until completely smooth. It will look watery but that’s ok. Set aside.</p><p class="line">In a sauté pan over medium low heat, add uncooked orzo and sliced mushrooms and sauté with veggie broth (or oil if using oil), mixing frequently so it doesn’t stick. Sauté until mushrooms begin to wilt and orzo begins to toast a little.</p><p class="line">Add creamy liquid to the sauté pot and mix well. Cook, constantly stirring, for about 15 minutes until the orzo is cooked.</p><p class="line">I like mine al dente but if you prefer it more well done continue to cook until you get the consistency you want. You may need to add more veggie broth. Be careful or it will stick to the bottom if you don’t stir it often.</p><p class="line">If it gets too dry, or sticks too much, lower the heat a bit and add a little bit more veggie broth. I made this multiple times and it turned out great as long as I constantly stirred it scraping the orzo off the bottom if it began to stick.</p><p class="line">Once orzo is cooked, reduce heat to low and add frozen peas, mint and grated lemon peel (if using). Mix everything together and cook a few more minutes until peas defrost, continuing to stir so it doesn’t stick.</p><p class="line">Serve with a sprinkle of grated lemon peel and freshly chopped mint.</p><p class="line"><strong>Lazy risotto version:</strong></p><p class="line">If you really hate stirring risotto, but still want to make the dish, you can follow the directions but cook the risotto in a separate pot like you would pasta.</p><p class="line">Still sauté the mushrooms and add the creamy liquid, but stir the liquid and mushrooms until it begins to thicken. Once it begins to get thick, add in the cooked orzo and continue with the directions.</p><p class="line"><strong>If making sauce only:</strong></p><p class="line">If you JUST want to make the sauce, blend all sauce ingredients, pour into a pot and heat until thickened. Depending on your stove, you may need to up the heat to get it to thicken nicely. Just stir frequently to prevent sticking. Super easy!</p><p class="line"><strong>Tips to prep ahead:</strong></p><p class="line">Soak cashews if needed. Roast garlic. Slice mushrooms. Boil potato.</p><p class="line"><strong>Baby/kid food idea:</strong></p><p class="line">Chop mushrooms small instead of sliced. When serving, mash peas with your spoon. For young baby, you can add more broth at the end and over cook orzo a bit so it’s really soft and mushy.</p>
+            <p class="line" itemprop="recipeInstructions">Place sauce ingredients into a high speed blender and blend until completely smooth. It will look watery but that’s ok. Set aside.</p><p class="line" itemprop="recipeInstructions">In a sauté pan over medium low heat, add uncooked orzo and sliced mushrooms and sauté with veggie broth (or oil if using oil), mixing frequently so it doesn’t stick. Sauté until mushrooms begin to wilt and orzo begins to toast a little.</p><p class="line" itemprop="recipeInstructions">Add creamy liquid to the sauté pot and mix well. Cook, constantly stirring, for about 15 minutes until the orzo is cooked.</p><p class="line" itemprop="recipeInstructions">I like mine al dente but if you prefer it more well done continue to cook until you get the consistency you want. You may need to add more veggie broth. Be careful or it will stick to the bottom if you don’t stir it often.</p><p class="line" itemprop="recipeInstructions">If it gets too dry, or sticks too much, lower the heat a bit and add a little bit more veggie broth. I made this multiple times and it turned out great as long as I constantly stirred it scraping the orzo off the bottom if it began to stick.</p><p class="line" itemprop="recipeInstructions">Once orzo is cooked, reduce heat to low and add frozen peas, mint and grated lemon peel (if using). Mix everything together and cook a few more minutes until peas defrost, continuing to stir so it doesn’t stick.</p><p class="line" itemprop="recipeInstructions">Serve with a sprinkle of grated lemon peel and freshly chopped mint.</p><p class="line" itemprop="recipeInstructions"><strong>Lazy risotto version:</strong></p><p class="line" itemprop="recipeInstructions">If you really hate stirring risotto, but still want to make the dish, you can follow the directions but cook the risotto in a separate pot like you would pasta.</p><p class="line" itemprop="recipeInstructions">Still sauté the mushrooms and add the creamy liquid, but stir the liquid and mushrooms until it begins to thicken. Once it begins to get thick, add in the cooked orzo and continue with the directions.</p><p class="line" itemprop="recipeInstructions"><strong>If making sauce only:</strong></p><p class="line" itemprop="recipeInstructions">If you JUST want to make the sauce, blend all sauce ingredients, pour into a pot and heat until thickened. Depending on your stove, you may need to up the heat to get it to thicken nicely. Just stir frequently to prevent sticking. Super easy!</p><p class="line" itemprop="recipeInstructions"><strong>Tips to prep ahead:</strong></p><p class="line" itemprop="recipeInstructions">Soak cashews if needed. Roast garlic. Slice mushrooms. Boil potato.</p><p class="line" itemprop="recipeInstructions"><strong>Baby/kid food idea:</strong></p><p class="line" itemprop="recipeInstructions">Chop mushrooms small instead of sliced. When serving, mash peas with your spoon. For young baby, you can add more broth at the end and over cook orzo a bit so it’s really soft and mushy.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Calories: 334 kcal<br/>Saturated Fat 1g<br/>Trans Fat 0g<br/>Polyunsaturated Fat 0g<br/>Monounsaturated Fat 0g<br/>Cholesterol 0mg<br/>Sodium 772mg<br/>Potassium 532mg<br/>Carbohydrates 52g<br/>Fiber 4g<br/>Protein 12g<br/>Calcium 38mg<br/>Iron 2.6mg</p>
     </div>
 </div>
+
 
 
 

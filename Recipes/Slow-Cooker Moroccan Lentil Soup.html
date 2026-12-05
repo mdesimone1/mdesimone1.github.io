@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -110,7 +169,7 @@
         
         <div class="photobox">
             
-            <a href="https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F44%2F2018%2F12%2F27114207%2F39354801.jpg&q=85">
+            <a href="https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fstatic.onecms.io%2Fwp-content%2Fuploads%2Fsites%2F44%2F2018%2F12%2F27114207%2F39354801.jpg&amp;q=85">
                 <img src="Images/617F7FDC-CDDE-4A28-B9DA-008E8CC21098/53E9B652-25EA-4B1B-BC36-9E2948FD4C44.jpg" itemprop="image" class="photo photoswipe"/>
             </a>
             
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Combine onions, carrots, garlic, oil, cumin, coriander, turmeric, cinnamon and pepper in a 5- to 6-quart slow cooker (see Tip). Add broth, water, cauliflower, lentils, tomatoes and tomato paste and stir until well combined.</p><p class="line">Cover and cook until the lentils are tender, 4 to 5 hours on High or 8 to 10 hours on Low.</p><p class="line">During the last 30 minutes of cooking, stir in spinach. Just before serving, stir in cilantro and lemon juice.</p>
+            <p class="line" itemprop="recipeInstructions">Combine onions, carrots, garlic, oil, cumin, coriander, turmeric, cinnamon and pepper in a 5- to 6-quart slow cooker (see Tip). Add broth, water, cauliflower, lentils, tomatoes and tomato paste and stir until well combined.</p><p class="line" itemprop="recipeInstructions">Cover and cook until the lentils are tender, 4 to 5 hours on High or 8 to 10 hours on Low.</p><p class="line" itemprop="recipeInstructions">During the last 30 minutes of cooking, stir in spinach. Just before serving, stir in cilantro and lemon juice.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p><strong>Serving Size: 1 1/4 cups Per Serving: 128 calories; protein 7.6g; carbohydrates 21.3g; dietary fiber 5g; sugars 5.9g; fat 1.1g; saturated fat 0.2g; vitamin a iu 5114.6IU; vitamin c 29.1mg; folate 45.1mcg; calcium 62mg; iron 2.6mg; magnesium 20.8mg; potassium 406mg; sodium 450.1mg; thiamin 0.6mg. Exchanges:</strong></p>
     </div>
 </div>
+
 
 
 

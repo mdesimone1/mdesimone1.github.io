@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -187,7 +246,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">heat the olive oil in a dutch oven or large, heavy bottom soup pot over medium heat. add the carrots and sauté for a few minutes, just to give them a head start. add the onion and sauté for a few minutes, until the onions are beginning to soften. as you’re sautéing, keep an eye on the heat so that the vegetables don’t burn. some brown fond on the bottom of the pan is good but black and burned is bad. dutch ovens retain heat so well that you may need to turn the heat down as you go.</p><p class="line">add the mushrooms and sauté until the mushrooms are golden brown and the onions are soft and translucent. the carrots should be pretty soft by now too (don’t worry if they aren’t totally soft yet though). add the garlic and sauté, stirring constantly, for 30 seconds until the garlic is fragrant. add the tomato paste and continue stirring and sautéing for another 30 seconds.</p><p class="line">add the crushed tomatoes, water, spices, lentils, and cheese rind. stir everything around until it is well combined.</p><p class="line">simmer on lower heat, partially covered, until the lentils are cooked through. the lentil package may offer guidance but the length of time ultimately depends on the age of the lentils and other difficult to discern factors so just start tasting them around the 25 minute mark but keep in mind they may need up to 45 minutes. stir the soup periodically, especially the bottom so it doesn’t burn. you may need to add more water if your lentils take a while to cook or you like your soup thinner.</p><p class="line">when the lentils are done, remove the pot from heat. fish out the bay leaves and cheese rind, or at least make sure you don’t serve them. i do usually leave them in the leftover soup that i’m storing and just watch out for them when i’m dishing out soup.</p><p class="line">i like this soup best with some grated cheese, a hunk of crusty bread, and some extra virgin olive oil to dip it in but you do you.</p><p class="line">this soup lasts about a week in the refrigerator or you can freeze it. it keeps well in the freezer and reheats beautifully.</p>
+            <p class="line" itemprop="recipeInstructions">heat the olive oil in a dutch oven or large, heavy bottom soup pot over medium heat. add the carrots and sauté for a few minutes, just to give them a head start. add the onion and sauté for a few minutes, until the onions are beginning to soften. as you’re sautéing, keep an eye on the heat so that the vegetables don’t burn. some brown fond on the bottom of the pan is good but black and burned is bad. dutch ovens retain heat so well that you may need to turn the heat down as you go.</p><p class="line" itemprop="recipeInstructions">add the mushrooms and sauté until the mushrooms are golden brown and the onions are soft and translucent. the carrots should be pretty soft by now too (don’t worry if they aren’t totally soft yet though). add the garlic and sauté, stirring constantly, for 30 seconds until the garlic is fragrant. add the tomato paste and continue stirring and sautéing for another 30 seconds.</p><p class="line" itemprop="recipeInstructions">add the crushed tomatoes, water, spices, lentils, and cheese rind. stir everything around until it is well combined.</p><p class="line" itemprop="recipeInstructions">simmer on lower heat, partially covered, until the lentils are cooked through. the lentil package may offer guidance but the length of time ultimately depends on the age of the lentils and other difficult to discern factors so just start tasting them around the 25 minute mark but keep in mind they may need up to 45 minutes. stir the soup periodically, especially the bottom so it doesn’t burn. you may need to add more water if your lentils take a while to cook or you like your soup thinner.</p><p class="line" itemprop="recipeInstructions">when the lentils are done, remove the pot from heat. fish out the bay leaves and cheese rind, or at least make sure you don’t serve them. i do usually leave them in the leftover soup that i’m storing and just watch out for them when i’m dishing out soup.</p><p class="line" itemprop="recipeInstructions">i like this soup best with some grated cheese, a hunk of crusty bread, and some extra virgin olive oil to dip it in but you do you.</p><p class="line" itemprop="recipeInstructions">this soup lasts about a week in the refrigerator or you can freeze it. it keeps well in the freezer and reheats beautifully.</p>
         </div>
     </div>
     
@@ -206,7 +265,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

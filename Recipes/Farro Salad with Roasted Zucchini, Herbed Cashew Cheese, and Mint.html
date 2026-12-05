@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -181,7 +240,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Make the cashew cheese. Place the cashews into the bowl of a food processor fitted with the S blade or a high speed blender. Add the lemon juice, nutritional yeast, garlic, sea salt, and pepper. Pulse a few times to break the cashews down. With the motor of the machine running, drizzle in the water. If you’re using a blender, increase the speed to high and blend till the cashew cheese is totally smooth, adding more water as needed. If you’re using a food processor, keep processing until the cheese has the consistency of ricotta and is quite smooth. Stop often to scrape the bowl down, and add a few more tablespoons of water if the cheese is too thick. Taste the cheese and adjust seasonings as needed. Pulse the herbs in at the very end.</p><p class="line">Preheat your oven to 400F. Place the water and the farro in a medium sized saucepan. Bring to a boil and reduce the heat to a simmer. Simmer until the farro is tender (about 30 minutes). Drain the farro well, and then allow it to cool in a large mixing bowl. You may add a drizzle of olive oil to prevent it from clumping as it cools.</p><p class="line">While the farro cooks, roast the zucchini. Toss the zucchini slices with two tablespoons of olive oil, a generous pinch of salt, and pepper to taste. Spread the zucchini on two baking sheets and roast for 15 minutes, or until the zucchini is browning and tender.</p><p class="line">Add the zucchini to the farro, along with the lemon juice, mint, cashew cheese, and salt to taste. Toss it gently (the cashew cheese can get a little smooshed if you don&apos;t toss gingerly). Adjust all of the seasonings (you may need an extra drizzle of oil or a little more lemon). Serve.</p>
+            <p class="line" itemprop="recipeInstructions">Make the cashew cheese. Place the cashews into the bowl of a food processor fitted with the S blade or a high speed blender. Add the lemon juice, nutritional yeast, garlic, sea salt, and pepper. Pulse a few times to break the cashews down. With the motor of the machine running, drizzle in the water. If you’re using a blender, increase the speed to high and blend till the cashew cheese is totally smooth, adding more water as needed. If you’re using a food processor, keep processing until the cheese has the consistency of ricotta and is quite smooth. Stop often to scrape the bowl down, and add a few more tablespoons of water if the cheese is too thick. Taste the cheese and adjust seasonings as needed. Pulse the herbs in at the very end.</p><p class="line" itemprop="recipeInstructions">Preheat your oven to 400F. Place the water and the farro in a medium sized saucepan. Bring to a boil and reduce the heat to a simmer. Simmer until the farro is tender (about 30 minutes). Drain the farro well, and then allow it to cool in a large mixing bowl. You may add a drizzle of olive oil to prevent it from clumping as it cools.</p><p class="line" itemprop="recipeInstructions">While the farro cooks, roast the zucchini. Toss the zucchini slices with two tablespoons of olive oil, a generous pinch of salt, and pepper to taste. Spread the zucchini on two baking sheets and roast for 15 minutes, or until the zucchini is browning and tender.</p><p class="line" itemprop="recipeInstructions">Add the zucchini to the farro, along with the lemon juice, mint, cashew cheese, and salt to taste. Toss it gently (the cashew cheese can get a little smooshed if you don&apos;t toss gingerly). Adjust all of the seasonings (you may need an extra drizzle of oil or a little more lemon). Serve.</p>
         </div>
     </div>
     
@@ -191,7 +250,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

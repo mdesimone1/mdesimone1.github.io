@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -181,7 +240,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Poke each eggplant about 6 times with paring knife.</p><p class="line">FOR THE OVEN: Adjust oven rack 8 inches from broiler element and heat broiler. Line rimmed baking sheet with aluminum foil.</p><p class="line">FOR A CHARCOAL GRILL: Open bottom vent completely. Light large chimney starter filled with charcoal briquettes (6 quarts). When top coals are partially covered with ash, pour evenly over grill. Set cooking grate in place, cover, and open lid vent completely. Heat grill until hot, about 5 minutes.</p><p class="line">FOR A GAS GRILL: Turn all burners to high; cover; and heat grill until hot, about 15 minutes. Turn all burners to medium-high.</p><p class="line">Place eggplants on prepared sheet (or directly on cooking grate) and broil (or grill, covered) for 20 minutes. Remove sheet from oven and flip eggplants (or flip eggplants on grill). Return sheet to oven and broil (or grill, covered) for 10 minutes. (Skin should be charred and have aroma of burning leaves.) Transfer eggplants to plate and let cool completely, about 30minutes.</p><p class="line">Meanwhile, combine lemon juice, garlic, and salt in medium bowl and let sit while eggplants cool.</p><p class="line">Working with 1 eggplant at a time, split lengthwise on 1 side through skin and peel back skin to expose flesh. Using spoon, scoop out eggplant flesh; discard eggplant skin. Chop eggplant flesh fine with chef&apos;s knife and transfer to bowl with lemon juice mixture.</p><p class="line">Add tahini and 2 tablespoons oil to eggplant mixture and whisk to combine. Let baba ghanoush sit for 20 minutes to allow flavors to blend, stirring occasionally. Season with extra lemon juice and salt to taste. Spread baba ghanoush in shallow bowl and drizzle with remaining 2 tablespoons oil. Sprinkle with parsley and serve.</p>
+            <p class="line" itemprop="recipeInstructions">Poke each eggplant about 6 times with paring knife.</p><p class="line" itemprop="recipeInstructions">FOR THE OVEN: Adjust oven rack 8 inches from broiler element and heat broiler. Line rimmed baking sheet with aluminum foil.</p><p class="line" itemprop="recipeInstructions">FOR A CHARCOAL GRILL: Open bottom vent completely. Light large chimney starter filled with charcoal briquettes (6 quarts). When top coals are partially covered with ash, pour evenly over grill. Set cooking grate in place, cover, and open lid vent completely. Heat grill until hot, about 5 minutes.</p><p class="line" itemprop="recipeInstructions">FOR A GAS GRILL: Turn all burners to high; cover; and heat grill until hot, about 15 minutes. Turn all burners to medium-high.</p><p class="line" itemprop="recipeInstructions">Place eggplants on prepared sheet (or directly on cooking grate) and broil (or grill, covered) for 20 minutes. Remove sheet from oven and flip eggplants (or flip eggplants on grill). Return sheet to oven and broil (or grill, covered) for 10 minutes. (Skin should be charred and have aroma of burning leaves.) Transfer eggplants to plate and let cool completely, about 30minutes.</p><p class="line" itemprop="recipeInstructions">Meanwhile, combine lemon juice, garlic, and salt in medium bowl and let sit while eggplants cool.</p><p class="line" itemprop="recipeInstructions">Working with 1 eggplant at a time, split lengthwise on 1 side through skin and peel back skin to expose flesh. Using spoon, scoop out eggplant flesh; discard eggplant skin. Chop eggplant flesh fine with chef&apos;s knife and transfer to bowl with lemon juice mixture.</p><p class="line" itemprop="recipeInstructions">Add tahini and 2 tablespoons oil to eggplant mixture and whisk to combine. Let baba ghanoush sit for 20 minutes to allow flavors to blend, stirring occasionally. Season with extra lemon juice and salt to taste. Spread baba ghanoush in shallow bowl and drizzle with remaining 2 tablespoons oil. Sprinkle with parsley and serve.</p>
         </div>
     </div>
     
@@ -191,7 +250,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -200,6 +263,7 @@
         <p>Trans Fat: 0 grams<br/>Fat: 22 grams<br/>Calories: 246<br/>Saturated Fat: 3 grams<br/>Unsaturated Fat: 13 grams<br/>Sodium: 476 miligrams<br/>Sugar: 5 grams<br/>Cholesterol: 0 miligrams<br/>Carbohydrate: 6 grams<br/>Protein: 4 grams</p>
     </div>
 </div>
+
 
 
 

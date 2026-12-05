@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -110,7 +169,7 @@
         
         <div class="photobox">
             
-            <a href="https://i0.wp.com/www.aspicyperspective.com/wp-content/uploads/2019/10/Vegetarian-Navy-Bean-Soup-Recipe-9.jpg?w=1200&ssl=1">
+            <a href="https://i0.wp.com/www.aspicyperspective.com/wp-content/uploads/2019/10/Vegetarian-Navy-Bean-Soup-Recipe-9.jpg?w=1200&amp;ssl=1">
                 <img src="Images/C669E87F-1D41-4443-9F01-584281421B2B/5F1BE435-0BC3-4F4D-A82C-C961E3D9E7FF.jpg" itemprop="image" class="photo photoswipe"/>
             </a>
             
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">The Night Before: Place the dried beans in a large bowl and cover with three inches of water. Soak the dried beans overnight (up to 24 hours) to soften. Drain when ready to use.</p><p class="line">Place a large 6 quart pot over medium heat. Add the oil, onions, carrots, celery, bell pepper, and garlic. Sauté for 3-5 minutes to soften.</p><p class="line">Then add in the drained beans, thyme, ground cumin, crushed red pepper, bay leaves, and vegetable broth. Stir in 1 teaspoon salt and ¼ teaspoon ground black pepper.</p><p class="line">Bring the soup to a boil. Lower the heat and simmer for 60-90 minutes, covered, until the beans are very soft. Uncover and stir occasionally, then place the lid back on top.</p><p class="line">Once the beans are soft and silky, remove the bay leaves. Taste, then salt and pepper as needed. Stir in the parsley and serve.</p>
+            <p class="line" itemprop="recipeInstructions">The Night Before: Place the dried beans in a large bowl and cover with three inches of water. Soak the dried beans overnight (up to 24 hours) to soften. Drain when ready to use.</p><p class="line" itemprop="recipeInstructions">Place a large 6 quart pot over medium heat. Add the oil, onions, carrots, celery, bell pepper, and garlic. Sauté for 3-5 minutes to soften.</p><p class="line" itemprop="recipeInstructions">Then add in the drained beans, thyme, ground cumin, crushed red pepper, bay leaves, and vegetable broth. Stir in 1 teaspoon salt and ¼ teaspoon ground black pepper.</p><p class="line" itemprop="recipeInstructions">Bring the soup to a boil. Lower the heat and simmer for 60-90 minutes, covered, until the beans are very soft. Uncover and stir occasionally, then place the lid back on top.</p><p class="line" itemprop="recipeInstructions">Once the beans are soft and silky, remove the bay leaves. Taste, then salt and pepper as needed. Stir in the parsley and serve.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Check out the printable recipe card below for the nutrition information including calories, carbohydrates, cholesterol, protein, potassium, fiber, vitamin c, and calcium percentages.<br/>serving: 1.25cups, calories: 252.08kcal, carbohydrates: 44.66g, protein: 13.71g, fat: 2.98g, saturated fat: 0.39g, sodium: 1215.63mg, potassium: 886.69mg, fiber: 15.7g, sugar: 7.42g, vitamin a: 5248.83iu, vitamin c: 26.58mg, calcium: 119.25mg, iron: 4.12mg</p>
     </div>
 </div>
+
 
 
 

@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -179,7 +238,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Fill a large pan of water and bring to the boil</p><p class="line">Wash the Swiss Chard leaves then cut the leafy bits from the thick stem. I just lay the leaf flat on a chopping board and run a sharp knife down either side of the stem then remove it.</p><p class="line">The stems kind of look like celery. Slice them up as you would celery and shred the leaves into bite sized pieces.</p><p class="line">Mix the sauce ingredients up in a small bowl and set aside within easy reach.</p><p class="line">Heat a wok or skillet over a high heat and add the water or oil then the onions and chopped chard stems.</p><p class="line">Drop the noodles into the boiling water. Remember that soba noodles cook quickly (usually about 4 minutes) so make sure everything else is ready before you do this.</p><p class="line">Stir the onions and chard stems around for about 2 to 3 minutes then add the garlic and shredded leaves. Cook for 1 more minute, stirring around frequently. If you used water and not oil, things might get a little sticky. If they do just add another drop or two of water as needed.</p><p class="line">Quickly drain the noodles and throw them into the pan with the chard etc then pour over the sauce.</p><p class="line">Stir to coat everything and give it a minute to warm through then serve immediately.</p><p class="line">Serve sprinkled with some chopped cashews or sesame seeds.</p>
+            <p class="line" itemprop="recipeInstructions">Fill a large pan of water and bring to the boil</p><p class="line" itemprop="recipeInstructions">Wash the Swiss Chard leaves then cut the leafy bits from the thick stem. I just lay the leaf flat on a chopping board and run a sharp knife down either side of the stem then remove it.</p><p class="line" itemprop="recipeInstructions">The stems kind of look like celery. Slice them up as you would celery and shred the leaves into bite sized pieces.</p><p class="line" itemprop="recipeInstructions">Mix the sauce ingredients up in a small bowl and set aside within easy reach.</p><p class="line" itemprop="recipeInstructions">Heat a wok or skillet over a high heat and add the water or oil then the onions and chopped chard stems.</p><p class="line" itemprop="recipeInstructions">Drop the noodles into the boiling water. Remember that soba noodles cook quickly (usually about 4 minutes) so make sure everything else is ready before you do this.</p><p class="line" itemprop="recipeInstructions">Stir the onions and chard stems around for about 2 to 3 minutes then add the garlic and shredded leaves. Cook for 1 more minute, stirring around frequently. If you used water and not oil, things might get a little sticky. If they do just add another drop or two of water as needed.</p><p class="line" itemprop="recipeInstructions">Quickly drain the noodles and throw them into the pan with the chard etc then pour over the sauce.</p><p class="line" itemprop="recipeInstructions">Stir to coat everything and give it a minute to warm through then serve immediately.</p><p class="line" itemprop="recipeInstructions">Serve sprinkled with some chopped cashews or sesame seeds.</p><p class="line" itemprop="recipeInstructions">Add small amount of sesame oil and toss to coat. </p>
         </div>
     </div>
     
@@ -189,7 +248,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -198,6 +261,7 @@
         <p>Serving: 1serving | Calories: 351kcal | Carbohydrates: 76g | Protein: 12g | Fat: 1.6g | Sodium: 1181mg | Fiber: 6.5g | Sugar: 19g | Vitamin A: 7900IU | Vitamin C: 76.7mg | Calcium: 130mg | Iron: 4.1mg</p>
     </div>
 </div>
+
 
 
 

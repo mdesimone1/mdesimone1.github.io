@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Make sure that you are using clean surfaces and utensils and are washing your hands throughout the process of preparing your kimchi in order to prevent introducing bad bacteria and disrupting the fermentation process. The photos provide step-by-step instructions, so if you get lost, refer back to those.</p><p class="line">Start by quartering your well-rinsed and dried cabbage (savoy or napa) and carefully removing the bottom core (hard white section) with a sharp knife. Discard.</p><p class="line">Next place your cabbage in a large mixing bowl and begin packing a generous amount of sea salt in between each of the leaves. Do so by lifting each individual leaf and sprinkling with sea salt. Repeat until all leaves have been salted. Then press down and let rest for 30 minutes. This softens and breaks down the cabbage, drawing out moisture, priming it to be coated in the sauce.</p><p class="line">While your cabbage rests, prepare your vegan fish sauce by adding all ingredients to a small mixing bowl and whisking to combine. Set aside.</p><p class="line">Next, prepare your chili sauce by adding fresh ginger, garlic, onion and red chili flake to a food processor or blender. I started with 1/2 cup chili flake and found it to be quite spicy (as I prefer). So if you desire less heat, start at 3-4 Tbsp and work your way up (amounts as original recipe is written // adjust if altering batch size). Taste and adjust flavor as needed.</p><p class="line">Add vegan fish sauce to this mixture and pulse to combine. Set aside.</p><p class="line">At this time, your cabbage should be ready to flip. Wash your hands and turn each section of cabbage over so it&apos;s facing the opposite direction. Then pack down with hands to compress. You&apos;ll repeat this process 3 more times (for a total of 4 times), waiting 30 minutes in between, and washing hands before touching cabbage.</p><p class="line">In the meantime, add your chopped carrots and green onion (optional) to a medium mixing bowl, along with the sauce. Stir to combine, then cover and set aside.</p><p class="line">While waiting, this is a good time to sterilize your storage containers. Bring a pot of water to a boil and place your containers (I used 1 large mason jar, and 1 small glass container // as original recipe is written // adjust if altering batch size), in a clean sink and pour the boiling water over top. Let containers cool slightly, then dry with a clean towel and set aside.</p><p class="line">Once you have flipped your cabbage 4 times (it should be tender and shrunken down quite a bit), it&apos;s time to rinse. In very cold water, rinse each section of cabbage to remove excess salt, then place on 2-3 absorbent clean towels and pat dry. Also separate the cabbage leaves at this time, so they&apos;re easier to work with.</p><p class="line">Rinse and dry the mixing bowl the cabbage was in, then return the dried cabbage to the bowl. Get your sauce with carrots and green onions and begin coating each leaf with the sauce. If you have gloves (disposable or rubber), use them at this time as the sauce can irritate sensitive hands (I didn&apos;t, but thought it was worth mentioning).</p><p class="line">Be generous when coating, but also keep in mind you need enough sauce to coat all of the cabbage. Once the cabbage is thoroughly coated with sauce, wash hands and get your sterilized storage container(s).</p><p class="line">With clean hands, begin placing the coated cabbage leaves in the container, packing down to ensure there is as little air as possible between leaves. Continue until all cabbage is packed in, then press down very firmly to remove air. Top with clean, sterilized lid, and set in a cool dark place (such as a cabinet, not the refrigerator) to ferment.</p><p class="line">How long to ferment is up to you. The resource I used suggested 36 hours minimum, then transfer to the refrigerator for 1 week to ferment longer. I fermented mine for about 48 hours, but next time I think I&apos;ll do 1 week for softer cabbage and a more intense fermented flavor.</p><p class="line">The longer you ferment the kimchi, the tangier and intense the flavor will be, and the more tender the cabbage will become. From what I&apos;ve read, I wouldn&apos;t ferment for more than 21 days.</p><p class="line">Each day it ferments, open up and press down with a clean utensil, such as a spoon, to press out air bubbles and ensure the kimchi is immersed in liquid. A good sign of proper fermentation is seeing little bubbles in the sauce when you press down.</p><p class="line">A good indicator of when it&apos;s done fermenting is the smell. If it smells pleasant to the nose and tangy, like the kimchi you&apos;re used to trying, it&apos;s probably ready to transfer to the refrigerator.</p><p class="line">Kimchi will keep in the refrigerator for at least 3-4 weeks, and even months. You&apos;ll know it&apos;s gone bad if mold has formed or the smell is sour or unpleasant.</p><p class="line">How to enjoy kimchi?! This makes a great addition or side to any Asian dish, such as Easy Vegan Fried Rice, Vietnamese Spring Rolls, or General Tso&apos;s Tofu Stir Fry.</p>
+            <p class="line" itemprop="recipeInstructions">Make sure that you are using clean surfaces and utensils and are washing your hands throughout the process of preparing your kimchi in order to prevent introducing bad bacteria and disrupting the fermentation process. The photos provide step-by-step instructions, so if you get lost, refer back to those.</p><p class="line" itemprop="recipeInstructions">Start by quartering your well-rinsed and dried cabbage (savoy or napa) and carefully removing the bottom core (hard white section) with a sharp knife. Discard.</p><p class="line" itemprop="recipeInstructions">Next place your cabbage in a large mixing bowl and begin packing a generous amount of sea salt in between each of the leaves. Do so by lifting each individual leaf and sprinkling with sea salt. Repeat until all leaves have been salted. Then press down and let rest for 30 minutes. This softens and breaks down the cabbage, drawing out moisture, priming it to be coated in the sauce.</p><p class="line" itemprop="recipeInstructions">While your cabbage rests, prepare your vegan fish sauce by adding all ingredients to a small mixing bowl and whisking to combine. Set aside.</p><p class="line" itemprop="recipeInstructions">Next, prepare your chili sauce by adding fresh ginger, garlic, onion and red chili flake to a food processor or blender. I started with 1/2 cup chili flake and found it to be quite spicy (as I prefer). So if you desire less heat, start at 3-4 Tbsp and work your way up (amounts as original recipe is written // adjust if altering batch size). Taste and adjust flavor as needed.</p><p class="line" itemprop="recipeInstructions">Add vegan fish sauce to this mixture and pulse to combine. Set aside.</p><p class="line" itemprop="recipeInstructions">At this time, your cabbage should be ready to flip. Wash your hands and turn each section of cabbage over so it&apos;s facing the opposite direction. Then pack down with hands to compress. You&apos;ll repeat this process 3 more times (for a total of 4 times), waiting 30 minutes in between, and washing hands before touching cabbage.</p><p class="line" itemprop="recipeInstructions">In the meantime, add your chopped carrots and green onion (optional) to a medium mixing bowl, along with the sauce. Stir to combine, then cover and set aside.</p><p class="line" itemprop="recipeInstructions">While waiting, this is a good time to sterilize your storage containers. Bring a pot of water to a boil and place your containers (I used 1 large mason jar, and 1 small glass container // as original recipe is written // adjust if altering batch size), in a clean sink and pour the boiling water over top. Let containers cool slightly, then dry with a clean towel and set aside.</p><p class="line" itemprop="recipeInstructions">Once you have flipped your cabbage 4 times (it should be tender and shrunken down quite a bit), it&apos;s time to rinse. In very cold water, rinse each section of cabbage to remove excess salt, then place on 2-3 absorbent clean towels and pat dry. Also separate the cabbage leaves at this time, so they&apos;re easier to work with.</p><p class="line" itemprop="recipeInstructions">Rinse and dry the mixing bowl the cabbage was in, then return the dried cabbage to the bowl. Get your sauce with carrots and green onions and begin coating each leaf with the sauce. If you have gloves (disposable or rubber), use them at this time as the sauce can irritate sensitive hands (I didn&apos;t, but thought it was worth mentioning).</p><p class="line" itemprop="recipeInstructions">Be generous when coating, but also keep in mind you need enough sauce to coat all of the cabbage. Once the cabbage is thoroughly coated with sauce, wash hands and get your sterilized storage container(s).</p><p class="line" itemprop="recipeInstructions">With clean hands, begin placing the coated cabbage leaves in the container, packing down to ensure there is as little air as possible between leaves. Continue until all cabbage is packed in, then press down very firmly to remove air. Top with clean, sterilized lid, and set in a cool dark place (such as a cabinet, not the refrigerator) to ferment.</p><p class="line" itemprop="recipeInstructions">How long to ferment is up to you. The resource I used suggested 36 hours minimum, then transfer to the refrigerator for 1 week to ferment longer. I fermented mine for about 48 hours, but next time I think I&apos;ll do 1 week for softer cabbage and a more intense fermented flavor.</p><p class="line" itemprop="recipeInstructions">The longer you ferment the kimchi, the tangier and intense the flavor will be, and the more tender the cabbage will become. From what I&apos;ve read, I wouldn&apos;t ferment for more than 21 days.</p><p class="line" itemprop="recipeInstructions">Each day it ferments, open up and press down with a clean utensil, such as a spoon, to press out air bubbles and ensure the kimchi is immersed in liquid. A good sign of proper fermentation is seeing little bubbles in the sauce when you press down.</p><p class="line" itemprop="recipeInstructions">A good indicator of when it&apos;s done fermenting is the smell. If it smells pleasant to the nose and tangy, like the kimchi you&apos;re used to trying, it&apos;s probably ready to transfer to the refrigerator.</p><p class="line" itemprop="recipeInstructions">Kimchi will keep in the refrigerator for at least 3-4 weeks, and even months. You&apos;ll know it&apos;s gone bad if mold has formed or the smell is sour or unpleasant.</p><p class="line" itemprop="recipeInstructions">How to enjoy kimchi?! This makes a great addition or side to any Asian dish, such as Easy Vegan Fried Rice, Vietnamese Spring Rolls, or General Tso&apos;s Tofu Stir Fry.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p>Calories: 38 Fat: 0.6g Polyunsaturated fat: 0.06g Monounsaturated fat: 0.02g Sodium: 348mg Potassium: 272mg Carbohydrates: 7.6g Fiber: 1.7g Sugar: 3.2g Protein: 1.8g Vitamin A: 200IU Vitamin C: 23.1mg Calcium: 40mg Iron: 0.9mg</p>
     </div>
 </div>
+
 
 
 

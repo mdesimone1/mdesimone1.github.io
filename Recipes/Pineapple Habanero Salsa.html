@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Prepare and Chop the Ingredients</p><p class="line">Pineapples: Peel and cut the pineapple into chunks. You’ll only use 1 lb. for this recipe. Save the rest in the refrigerator for another use.</p><p class="line">Chilis: Carefully cut the habanero chilis in half lengthwise and use the knife to remove the seeds and veins. Then set aside. Note that these chilis are very hot. Do not touch your eyes or face after handling the chilis because you may get burned. If you’re sensitive to working with chilis, we recommend you wear gloves. Also, if want a little less spice, use only one chili or less.</p><p class="line">Onion and Garlic: Chop the onion and quarter the garlic clove.</p><p class="line">Cilantro: Pull the cilantro leaves from the stem and place into a small bowl.</p><p class="line">Lemons: Squeeze the juice from the two lemons into a small bowl and set aside, removing any seeds that may have fallen into the juice.</p><p class="line">Blend the Salsa</p><p class="line">Add all of the ingredients to the blender and blend for 15 seconds, or until the ingredients are combined. Your salsa will have a nice, yellow color.</p><p class="line">Let the salsa sit for two hours so the flavors can meld.</p><p class="line">Serve the Salsa</p><p class="line">Once the flavors have had a chance to meld, serve your pineapple salsa at room temperature. If you serve it cold, it will taste flat.</p><p class="line">Enjoy your salsa on fish, tamales, shrimp, chicken and pork. Because this salsa is so sweet, it’s not a good dip for chips, so stick with it as a topping for main dishes.</p>
+            <p class="line" itemprop="recipeInstructions">Prepare and Chop the Ingredients</p><p class="line" itemprop="recipeInstructions">Pineapples: Peel and cut the pineapple into chunks. You’ll only use 1 lb. for this recipe. Save the rest in the refrigerator for another use.</p><p class="line" itemprop="recipeInstructions">Chilis: Carefully cut the habanero chilis in half lengthwise and use the knife to remove the seeds and veins. Then set aside. Note that these chilis are very hot. Do not touch your eyes or face after handling the chilis because you may get burned. If you’re sensitive to working with chilis, we recommend you wear gloves. Also, if want a little less spice, use only one chili or less.</p><p class="line" itemprop="recipeInstructions">Onion and Garlic: Chop the onion and quarter the garlic clove.</p><p class="line" itemprop="recipeInstructions">Cilantro: Pull the cilantro leaves from the stem and place into a small bowl.</p><p class="line" itemprop="recipeInstructions">Lemons: Squeeze the juice from the two lemons into a small bowl and set aside, removing any seeds that may have fallen into the juice.</p><p class="line" itemprop="recipeInstructions">Blend the Salsa</p><p class="line" itemprop="recipeInstructions">Add all of the ingredients to the blender and blend for 15 seconds, or until the ingredients are combined. Your salsa will have a nice, yellow color.</p><p class="line" itemprop="recipeInstructions">Let the salsa sit for two hours so the flavors can meld.</p><p class="line" itemprop="recipeInstructions">Serve the Salsa</p><p class="line" itemprop="recipeInstructions">Once the flavors have had a chance to meld, serve your pineapple salsa at room temperature. If you serve it cold, it will taste flat.</p><p class="line" itemprop="recipeInstructions">Enjoy your salsa on fish, tamales, shrimp, chicken and pork. Because this salsa is so sweet, it’s not a good dip for chips, so stick with it as a topping for main dishes.</p>
         </div>
     </div>
     
@@ -204,7 +263,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

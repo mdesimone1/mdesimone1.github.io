@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style type="text/css">
+            /* Shared styles */
+            body {
+                font-family: Helvetica, sans-serif;
+                font-size: 16.0px;
+                color: #34302e;
+                margin: 0.25in;
+            }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
+            .name {
+                font-size: 18.0px;
+                font-family: Helvetica, sans-serif;
+                font-weight: normal;
+                margin: 0 0 10px 0;
+            }
+            .categories {
+                color: #605D5D;
+                font-size: 14.0px;
+                font-family: Helvetica, sans-serif;
+                font-style: italic;
+            }
+            .rating {
+                color: #d10505;
+                font-size: 14.0px;
+            }
+            .metadata {
+                font-size: 14.0px;
+            }
+            .infobox p {
+                margin: 0;
+                line-height: 150%;
+            }
+            .subhead {
+                color: #d10505;
+                font-weight: bold;
+                font-size: 14.0px;
+                text-transform: uppercase;
+                margin: 10px 0;
+            }
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
+            .ingredients p {
+                margin: 4px 0;
+            }
+            /* To prevent nutrition/directions from getting too close
+               to ingredients */
+            .ingredients {
+                padding-bottom: 10px;
+            }
+            .clear {
+                clear:both;
+            }
+            a {
+                color: #4990E2;
+                text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
+            }
+            /* Full page specific styles */
+            .text {
+                line-height: 130%;
+            }
+            .photobox {
+                
+                float: left;
+                margin-right: 14px;
+                
+                
+            }
+            .photo {
+                max-width: 140.0px;
+                max-height: 140.0px;
+                width: auto;
+                height: auto;
+            }
+            
+            .inline-image {
+                max-width: 25%;
+                max-height: 25%;
+                width: auto;
+                height: auto;
+            }
+            .photoswipe {
+                border: 1px #dddddd solid;
+                cursor: pointer;
+            }
+            .pswp__caption__center {
+                text-align: center !important;
+            }
+            .recipe {
+                
+                page-break-after: always;
+                
+                
+            }
+            .recipe:first-child {
+                border-top: 0 none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Recipe -->
+<div class="recipe" itemscope itemtype="http://schema.org/Recipe" >
+    
+    <div class="infobox">
+
+        <!-- Image -->
+        
+        <div class="photobox">
+            
+            <a href="https://ottolenghi.co.uk/cdn/shop/files/black_pepper_tofu.jpg?v=1717600064&amp;width=665">
+                <img src="Images/059D1453-A67C-4188-BAE7-B094EB9EFEE6/CDF00632-64FF-4AB0-9332-797ACF775B6C.jpg" itemprop="image" class="photo photoswipe"/>
+            </a>
+            
+            
+        </div>
+        
+
+        <!-- Name -->
+        <h1 itemprop="name" class="name">Noor’s Black Lime Tofu</h1>
+        
+        <!-- Info -->
+        
+        
+        <!-- Rating, categories -->
+        <p itemprop="aggregateRating" class="rating" value="0"></p>
+        
+        
+        <p class="metadata">
+        
+            <!-- Cook time, prep time, servings, difficulty -->
+            
+            <b>Servings: </b><span itemprop="recipeYield">Serves 4</span>
+            
+
+            <!-- Source -->
+            
+                <b>Source: </b>
+                
+                    <a itemprop="url" href="https://ottolenghi.co.uk/pages/recipes/noors-black-lime-tofu">
+                        <span itemprop="author">ottolenghi.co.uk</span>
+                    </a>
+                
+                
+            
+        </p>
+        
+        
+        
+        <div class="clear"></div>
+        
+
+    </div>
+    
+    <div class="left-column">
+
+        <!-- Ingredients -->
+        
+        <div class="ingredientsbox">
+            <h3 class="subhead">Ingredients</h3>
+            <div class="ingredients text">
+                <p class="line" itemprop="recipeIngredient"><strong>1</strong> tbsp apple cider vinegar</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tsp caster sugar</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> small red onion, thinly sliced into rounds on a mandolin, if you have one, or by hand (60g)</p><p class="line" itemprop="recipeIngredient"><strong>600</strong>ml sunflower oil, for deep-frying</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> blocks of extra-firm tofu (560g), patted dry and cut into 2cm cubes</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tbsp cornflour</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> onions (300g), roughly chopped</p><p class="line" itemprop="recipeIngredient"><strong>6</strong> garlic cloves, roughly chopped</p><p class="line" itemprop="recipeIngredient"><strong>60</strong>ml olive oil</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tsp cumin seeds, roughly crushed in a pestle and mortar</p><p class="line" itemprop="recipeIngredient"><strong>2–3</strong> dried black limes, blitzed in a spice grinder to get 2 tbsp (10g – use a food processor if you don’t have a grinder, and pass through a sieve) (if you can’t get any black limes, substitute with 1 tbsp lime juice and 1 tbsp lime zest)</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tbsp tomato paste</p><p class="line" itemprop="recipeIngredient"><strong>20</strong>g parsley, roughly chopped</p><p class="line" itemprop="recipeIngredient"><strong>250</strong>g baby spinach</p><p class="line" itemprop="recipeIngredient">salt and black pepper</p>
+            </div>
+        </div>
+        
+        
+        <!-- Nutrition (in two-column mode it goes below the ingredients) -->
+        
+
+    </div>
+    
+    <div class="right-column">
+    
+    <!-- Description -->
+    
+
+    <!-- Directions -->
+    
+    <div class="directionsbox">
+        <h3 class="subhead">Directions</h3>
+        <div itemprop="recipeInstructions" class="directions text">
+            <p class="line" itemprop="recipeInstructions">Put the vinegar, 1 teaspoon of sugar, the red onion and ⅛ teaspoon of salt into a small bowl and mix well to combine. Set aside to pickle while you continue with the rest.</p><p class="line" itemprop="recipeInstructions">Heat the sunflower oil in a medium high-sided sauté pan on a medium-high heat. Toss the tofu in a bowl with the cornflour until well coated. Once hot, fry the tofu (in two batches) until crispy and lightly browned, about 6 minutes per batch, then transfer to a plate lined with kitchen paper and set aside.</p><p class="line" itemprop="recipeInstructions">While the tofu is frying, prepare the sauce. Put the onions and garlic into a food processor and pulse a few times until very finely minced but not puréed. Put the olive oil into a large sauté pan on a medium-high heat. Add the onion mixture and cook, stirring occasionally, until softened and lightly browned, about 10 minutes. Add the cumin, black limes (or regular lime zest and juice) and tomato paste and cook for 1 minute more. Add 400ml of water, the remaining 1 teaspoon of sugar, 1¼ teaspoons of salt and a generous grind of pepper. Bring to a simmer and cook for 6 minutes, stirring occasionally, until thick and rich. Add the crispy tofu, parsley and another grind of pepper and stir to coat. Add the spinach in increments, stirring until just wilted, about 3 minutes.</p><p class="line" itemprop="recipeInstructions">To serve, transfer the mixture to a shallow serving platter and top with the pickled red onion (or serve straight from the pan).</p>
+        </div>
+    </div>
+    
+
+    <!-- Notes -->
+    
+
+    <!-- Nutrition (in regular mode it goes below the notes) -->
+    
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
+
+
+    
+    
+    </div>
+    
+    <div class="clear"></div>
+
+</div>
+
+
+
+
+
+    </body>
+</html>

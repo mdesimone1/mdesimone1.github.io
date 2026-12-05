@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -179,7 +238,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Turn on the sauté feature of your Instant Pot and add the oil or butter. When heated, add the onions and sauté until slightly translucent, about 2-3 minutes.</p><p class="line">Now add the garlic, thyme, oregano, smoked paprika and crushed red pepper. Sauté for about a minute.</p><p class="line">Add the carrots and celery. Sauté 1-2 minutes.</p><p class="line">Cancel the sauté function and add the broth, split peas, liquid smoke, bay leaves, salt, and pepper.</p><p class="line">Close and secure the lid. Turn the steam release handle to the Sealing position. Push the Pressure Cooker (Manual Setting) button to high pressure and set the time to 15 minutes by using the + or - button. The screen will then display ON while the preheating is in progress (this could take 10-12 minutes). When the Instant Pot has come to pressure, you&apos;ll see the 15 minutes displayed on the screen again.</p><p class="line">The cooker will beep when the time is up. Don&apos;t touch anything, just let the pressure naturally release for another 15 minutes. Now carefully turn the steam release handle to the Venting position (It will loudly spurt out lots of steam and some water). Once the Float Valve goes down you can carefully open the lid.</p><p class="line">Remove the bay leaves and taste for seasoning. Add more if needed. Let the soup sit a minute before serving. This will give it time to thicken up. If it&apos;s too thick for your taste, you can add a small amount of vegetable broth. *See notes stovetop instructions.</p>
+            <p class="line" itemprop="recipeInstructions">Turn on the sauté feature of your Instant Pot and add the oil or butter. When heated, add the onions and sauté until slightly translucent, about 2-3 minutes.</p><p class="line" itemprop="recipeInstructions">Now add the garlic, thyme, oregano, smoked paprika and crushed red pepper. Sauté for about a minute.</p><p class="line" itemprop="recipeInstructions">Add the carrots and celery. Sauté 1-2 minutes.</p><p class="line" itemprop="recipeInstructions">Cancel the sauté function and add the broth, split peas, liquid smoke, bay leaves, salt, and pepper.</p><p class="line" itemprop="recipeInstructions">Close and secure the lid. Turn the steam release handle to the Sealing position. Push the Pressure Cooker (Manual Setting) button to high pressure and set the time to 15 minutes by using the + or - button. The screen will then display ON while the preheating is in progress (this could take 10-12 minutes). When the Instant Pot has come to pressure, you&apos;ll see the 15 minutes displayed on the screen again.</p><p class="line" itemprop="recipeInstructions">The cooker will beep when the time is up. Don&apos;t touch anything, just let the pressure naturally release for another 15 minutes. Now carefully turn the steam release handle to the Venting position (It will loudly spurt out lots of steam and some water). Once the Float Valve goes down you can carefully open the lid.</p><p class="line" itemprop="recipeInstructions">Remove the bay leaves and taste for seasoning. Add more if needed. Let the soup sit a minute before serving. This will give it time to thicken up. If it&apos;s too thick for your taste, you can add a small amount of vegetable broth. *See notes stovetop instructions.</p>
         </div>
     </div>
     
@@ -198,7 +257,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -207,6 +270,7 @@
         <p>Calories: 384kcal | Carbohydrates: 56g | Protein: 25g | Fat: 7g | Saturated Fat: 1g | Sodium: 626mg | Potassium: 1222mg | Fiber: 22g | Sugar: 9g | Vitamin A: 5410IU | Vitamin C: 6.3mg | Calcium: 89mg | Iron: 4.8mg</p>
     </div>
 </div>
+
 
 
 

@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -181,7 +240,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Heat the oven to 375°F. Pierce the sweet potato several times with the tines of a fork. Place the sweet potato inside a loose nest of foil. Bake until tender when pierced with the tip of a paring knife, 40 to 50 minutes. Remove them from the oven and let them cool enough to handle.</p><p class="line">→ Make-Ahead Tip: One or more sweet potatoes can be cooked ahead of time and kept refrigerated for about 5 days. See Recipe Notes for reheating instructions.</p><p class="line">Open the sweet potato across the top, pushing the flesh slightly so it rises out of the skin. Spoon on the yogurt, then the syrup. Sprinkle with nuts, and serve.</p>
+            <p class="line" itemprop="recipeInstructions">Heat the oven to 375°F. Pierce the sweet potato several times with the tines of a fork. Place the sweet potato inside a loose nest of foil. Bake until tender when pierced with the tip of a paring knife, 40 to 50 minutes. Remove them from the oven and let them cool enough to handle.</p><p class="line" itemprop="recipeInstructions">→ Make-Ahead Tip: One or more sweet potatoes can be cooked ahead of time and kept refrigerated for about 5 days. See Recipe Notes for reheating instructions.</p><p class="line" itemprop="recipeInstructions">Open the sweet potato across the top, pushing the flesh slightly so it rises out of the skin. Spoon on the yogurt, then the syrup. Sprinkle with nuts, and serve.</p>
         </div>
     </div>
     
@@ -200,7 +259,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -209,6 +272,7 @@
         <p>fish-free<br/>alcohol-free<br/>vegetarian<br/>shellfish-free<br/>pork-free<br/>pescatarian<br/>balanced<br/>gluten-free<br/>egg-free<br/>high-fiber<br/>soy-free<br/>wheat-free<br/>low-sodium<br/>red-meat-free<br/>no-oil-added<br/>Calories 317<br/>Fat 9.7 g (14.9%)<br/>Saturated 1.7 g (8.5%)<br/>Carbs 52.4 g (17.5%)<br/>Fiber 5.4 g (21.8%)<br/>Sugars 26.0 g<br/>Protein 8.0 g (16.1%)<br/>Sodium 116.4 mg (4.8%)</p>
     </div>
 </div>
+
 
 
 

@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -181,7 +240,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line"><strong>If you are using the grill:</strong></p><p class="line">Preheat the grill to medium.</p><p class="line"><strong>If you are using the broiler:</strong></p><p class="line">Preheat the broiler to high. Line baking sheets with aluminum foil.</p><p class="line">In a food processor (or a high-powered blender), purée drained tofu, lemon juice, and red wine vinegar until smooth and creamy. Season with salt to taste. Chill in the refrigerator until ready to serve.</p><p class="line"><strong>If you are using the grill:</strong></p><p class="line">On a covered grill over direct medium heat, place onion, bell pepper, plum tomatoes, and jalapeño, cut sides down. Grill, turning once, until vegetables are almost tender and grill marks have formed, 6 to 8 minutes.</p><p class="line"><strong>If you are using the broiler:</strong></p><p class="line">On prepared baking sheets, place onion, bell pepper, plum tomatoes, and jalapeño, cut sides up. Broil 4 inches from heat, turning once, until vegetables are just tender and browned in places, 6 to 8 minutes.</p><p class="line"><strong>If you are using the grill:</strong></p><p class="line">On the grill over direct medium heat, grill tortillas until crisp and browned, turning once, 2 to 3 minutes. Let cool for 2 to 3 minutes.</p><p class="line"><strong>If you are using the broiler:</strong></p><p class="line">Place tortillas directly on the rack and broil, turning once, until crisp and browned, 1 to 2 minutes.</p><p class="line">Roughly chop vegetables and 6 tortillas.</p><p class="line">In a stockpot over high heat, bring vegetable broth, grilled vegetables, chopped tortillas, chili powder, and cumin to a boil. Reduce heat to medium-low and simmer, stirring occasionally, until vegetables are very tender, 5 minutes.</p><p class="line">Using an immersion blender, purée soup until smooth (or purée in batches in a high-powered blender or food processor until nearly smooth then return to stockpot; see tip).</p><p class="line">Add corn kernels, pinto beans, and 1/2 cup cilantro to soup. Simmer until corn is tender, 3 to 4 minutes. Season with salt and pepper to taste.</p><p class="line">Chop or break remaining tortillas into thin strips or small pieces. Sprinkle over soup with remaining 3 tablespoons cilantro. Top with tofu sour cream, if desired, and serve with lime wedges for squeezing.</p>
+            <p class="line" itemprop="recipeInstructions"><strong>If you are using the grill:</strong></p><p class="line" itemprop="recipeInstructions">Preheat the grill to medium.</p><p class="line" itemprop="recipeInstructions"><strong>If you are using the broiler:</strong></p><p class="line" itemprop="recipeInstructions">Preheat the broiler to high. Line baking sheets with aluminum foil.</p><p class="line" itemprop="recipeInstructions">In a food processor (or a high-powered blender), purée drained tofu, lemon juice, and red wine vinegar until smooth and creamy. Season with salt to taste. Chill in the refrigerator until ready to serve.</p><p class="line" itemprop="recipeInstructions"><strong>If you are using the grill:</strong></p><p class="line" itemprop="recipeInstructions">On a covered grill over direct medium heat, place onion, bell pepper, plum tomatoes, and jalapeño, cut sides down. Grill, turning once, until vegetables are almost tender and grill marks have formed, 6 to 8 minutes.</p><p class="line" itemprop="recipeInstructions"><strong>If you are using the broiler:</strong></p><p class="line" itemprop="recipeInstructions">On prepared baking sheets, place onion, bell pepper, plum tomatoes, and jalapeño, cut sides up. Broil 4 inches from heat, turning once, until vegetables are just tender and browned in places, 6 to 8 minutes.</p><p class="line" itemprop="recipeInstructions"><strong>If you are using the grill:</strong></p><p class="line" itemprop="recipeInstructions">On the grill over direct medium heat, grill tortillas until crisp and browned, turning once, 2 to 3 minutes. Let cool for 2 to 3 minutes.</p><p class="line" itemprop="recipeInstructions"><strong>If you are using the broiler:</strong></p><p class="line" itemprop="recipeInstructions">Place tortillas directly on the rack and broil, turning once, until crisp and browned, 1 to 2 minutes.</p><p class="line" itemprop="recipeInstructions">Roughly chop vegetables and 6 tortillas.</p><p class="line" itemprop="recipeInstructions">In a stockpot over high heat, bring vegetable broth, grilled vegetables, chopped tortillas, chili powder, and cumin to a boil. Reduce heat to medium-low and simmer, stirring occasionally, until vegetables are very tender, 5 minutes.</p><p class="line" itemprop="recipeInstructions">Using an immersion blender, purée soup until smooth (or purée in batches in a high-powered blender or food processor until nearly smooth then return to stockpot; see tip).</p><p class="line" itemprop="recipeInstructions">Add corn kernels, pinto beans, and 1/2 cup cilantro to soup. Simmer until corn is tender, 3 to 4 minutes. Season with salt and pepper to taste.</p><p class="line" itemprop="recipeInstructions">Chop or break remaining tortillas into thin strips or small pieces. Sprinkle over soup with remaining 3 tablespoons cilantro. Top with tofu sour cream, if desired, and serve with lime wedges for squeezing.</p>
         </div>
     </div>
     
@@ -200,7 +259,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

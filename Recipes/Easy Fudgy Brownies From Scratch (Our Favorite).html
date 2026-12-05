@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">PREPARE BATTER</p><p class="line">Position an oven rack in the lower third of the oven and heat to 325 degrees F. Line the bottom and sides of an 8-inch square baking pan with parchment paper or aluminum foil, leaving an overhang on two opposite sides. (This helps when removing the baked brownies from the pan, once cooled).</p><p class="line">Add enough water to a medium saucepan so that it is 1 to 2 inches deep. Heat water until barely simmering.</p><p class="line">Combine butter, sugar, cocoa powder, and the salt in a medium heat-safe bowl. Rest the bowl over simmering water (if the bottom of the bowl touches the water, remove a little water). Stir mixture occasionally until the butter has melted and the mixture is quite warm. Don’t worry if it looks gritty; it will become smooth once you add the eggs and flour.</p><p class="line">Remove the bowl from heat and set aside for 3 to 5 minutes until it is only warm, not hot. Stir in the vanilla with a spoon. Then add the eggs, one at a time, stirring vigorously after each one.</p><p class="line">When the batter looks thick, shiny and well blended, add the flour and stir until fully incorporated, then beat with the wooden spoon or spatula for 40 to 50 strokes. (The batter will be thick). Beat vigorously here. You want to see the brownie batter pulling away from the sides of the bowl (if you do not have the strength to do this by hand, use a hand mixer). Stir in nuts, if using. Spread evenly in lined pan.</p><p class="line">BAKE BROWNIES</p><p class="line">Bake the brownies for or until a toothpick can be inserted into the center and come out with a few moist crumbs. As a visual test, brownies are done when the edges will look dry and the middle still looks slightly underbaked.<br/>[<strong>Note: these go long, 27-29mins]</strong></p><p class="line">Some readers have found they need to bake an extra 5 to 10 minutes. Brownies are easy to overbake so keep an eye on the doneness of the brownies and use the visual and toothpick test as your guide.</p><p class="line">Cool completely then remove from pan. For the cleanest lines when cutting, place into the freezer for 20 to 30 minutes to firm up. Cut into 16 squares.</p>
+            <p class="line" itemprop="recipeInstructions">PREPARE BATTER</p><p class="line" itemprop="recipeInstructions">Position an oven rack in the lower third of the oven and heat to 325 degrees F. Line the bottom and sides of an 8-inch square baking pan with parchment paper or aluminum foil, leaving an overhang on two opposite sides. (This helps when removing the baked brownies from the pan, once cooled).</p><p class="line" itemprop="recipeInstructions">Add enough water to a medium saucepan so that it is 1 to 2 inches deep. Heat water until barely simmering.</p><p class="line" itemprop="recipeInstructions">Combine butter, sugar, cocoa powder, and the salt in a medium heat-safe bowl. Rest the bowl over simmering water (if the bottom of the bowl touches the water, remove a little water). Stir mixture occasionally until the butter has melted and the mixture is quite warm. Don’t worry if it looks gritty; it will become smooth once you add the eggs and flour.</p><p class="line" itemprop="recipeInstructions">Remove the bowl from heat and set aside for 3 to 5 minutes until it is only warm, not hot. Stir in the vanilla with a spoon. Then add the eggs, one at a time, stirring vigorously after each one.</p><p class="line" itemprop="recipeInstructions">When the batter looks thick, shiny and well blended, add the flour and stir until fully incorporated, then beat with the wooden spoon or spatula for 40 to 50 strokes. (The batter will be thick). Beat vigorously here. You want to see the brownie batter pulling away from the sides of the bowl (if you do not have the strength to do this by hand, use a hand mixer). Stir in nuts, if using. Spread evenly in lined pan.</p><p class="line" itemprop="recipeInstructions">BAKE BROWNIES</p><p class="line" itemprop="recipeInstructions">Bake the brownies for or until a toothpick can be inserted into the center and come out with a few moist crumbs. As a visual test, brownies are done when the edges will look dry and the middle still looks slightly underbaked.<br/>[<strong>Note: these go long, 27-29mins]</strong></p><p class="line" itemprop="recipeInstructions">Some readers have found they need to bake an extra 5 to 10 minutes. Brownies are easy to overbake so keep an eye on the doneness of the brownies and use the visual and toothpick test as your guide.</p><p class="line" itemprop="recipeInstructions">Cool completely then remove from pan. For the cleanest lines when cutting, place into the freezer for 20 to 30 minutes to firm up. Cut into 16 squares.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>PER SERVING: Serving Size 1 brownie / Calories 158 / Protein 2 g / Carbohydrate 21 g / Dietary Fiber 2 g / Total Sugars 16 g / Total Fat 8 g / Saturated Fat 5 g / Cholesterol 42 mg</p>
     </div>
 </div>
+
 
 
 

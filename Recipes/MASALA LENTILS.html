@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -192,7 +251,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Combine the lentils with 2 cups of water in a saucepan. Partially cover and cook over medium heat until the lentils are tender, 25-30 minutes.</p><p class="line">While the lentils are cooking, make the tempering. Heat the oil in a skillet over medium heat. Add the onion and cook until golden brown, 5 to 6 minutes.</p><p class="line">In a blender, combine the garlic, cumin, coriander, cardamom, cinnamon, fenugreek, paprika, nutmeg, black pepper, sriracha, and 2 tablespoons of water. Blend to combine well. Add this paste to the onions in the skillet. Cook until fragrant, about 2 minutes. Stir in the tomatoes and salt, and cook until the tomatoes are tender, about 8 minutes. Mash the larger tomato pieces.</p><p class="line">Add the tempering to the lentils. Bring to a boil over medium heat. Reduce heat and simmer for another 5 minutes. Taste and adjust salt and spice. Garnish with cilantro and vegan butter, if using, and serve hot.</p>
+            <p class="line" itemprop="recipeInstructions">Combine the lentils with 2 cups of water in a saucepan. Partially cover and cook over medium heat until the lentils are tender, 25-30 minutes.</p><p class="line" itemprop="recipeInstructions">While the lentils are cooking, make the tempering. Heat the oil in a skillet over medium heat. Add the onion and cook until golden brown, 5 to 6 minutes.</p><p class="line" itemprop="recipeInstructions">In a blender, combine the garlic, cumin, coriander, cardamom, cinnamon, fenugreek, paprika, nutmeg, black pepper, sriracha, and 2 tablespoons of water. Blend to combine well. Add this paste to the onions in the skillet. Cook until fragrant, about 2 minutes. Stir in the tomatoes and salt, and cook until the tomatoes are tender, about 8 minutes. Mash the larger tomato pieces.</p><p class="line" itemprop="recipeInstructions">Add the tempering to the lentils. Bring to a boil over medium heat. Reduce heat and simmer for another 5 minutes. Taste and adjust salt and spice. Garnish with cilantro and vegan butter, if using, and serve hot.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p>Calories: 156 kcal<br/>Saturated Fat 1g<br/>Sodium 541mg<br/>Potassium 419mg<br/>Carbohydrates 17g<br/>Fiber 6g<br/>Protein 6g<br/>Calcium 20mg<br/>Iron 0.5mg</p>
     </div>
 </div>
+
 
 
 

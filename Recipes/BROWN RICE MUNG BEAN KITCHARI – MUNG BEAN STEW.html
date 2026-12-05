@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -190,7 +249,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">I used an Instant Pot IP-DUO60 7-in-1</p><p class="line">Pressure Cooker (IP) for this recipe. See notes for cooking in stove top pressure cooker or in a saucepan.</p><p class="line">Soak the beans and rice for atleast 15 minutes. Blend the onions, tomato, garlic, ginger, spices with a few tbsp of water until puree and keep aside.</p><p class="line">Start the IP on saute at normal heat.</p><p class="line">When hot, add oil to the IP insert, let the oil heat up for a few seconds, then add cumin seeds. Roast the seeds for half a minute or until fragrant.</p><p class="line">Add the tomato onion puree carefully, stir and cook until the puree thickens and smells roasted. 15 to 17 minutes.</p><p class="line">Switch the saute to off.</p><p class="line">Drain the beans and rice and add to the IP. Add water, salt, lemon juice. Mix.</p><p class="line">Close the lid. Press Manual and adjust time for 10 minutes.</p><p class="line">The IP will start, and show “On” and then count down from 10 minutes when the pressure has reached.</p><p class="line">Once done, let the pressure release naturally. Or if you are in a hurry. Try the quick release after 5 to 7 minutes. Taste and adjust salt and spice. The kitchari is soupy when just done and it continues to thicken as it cools. If you end up with soupier kitchari everytime, use less water (3.5 cups)and the grains and beans can absorb liquid differently for several reasons.</p><p class="line">Serve hot with crackers or toasted bread.</p><p class="line">Soak the beans and rice for atleast 15 minutes. Soak at this step as the next few steps take 15 to 20 minutes</p><p class="line">Blend the onions, tomato, garlic, ginger, spices with a few tbsp of water to a smooth puree and keep aside.</p><p class="line">Start the Instant Pot (IP) on saute at normal heat.</p><p class="line">When hot, add oil, let the oil heat up for a few seconds, then add cumin seeds. Roast the seeds for half a minute or until fragrant.</p><p class="line">Add the puree carefully, stir and cook until the puree thickens and smells roasted. 15 to 17 minutes. Switch the saute to off.</p><p class="line">Drain the beans and rice and add to the IP. Add water, salt, lemon juice. Mix. Add chopped veggies if you like.</p><p class="line">Close the lid. Press Manual and adjust time for 10 minutes. (or pressure cook for 10 minutes after the pressure has released). * Brown Basmati Rice soaked for 15 minutes will cook in the 10 minute time. You might need to cook longer depending on the rice used (15 to 20 mins).</p><p class="line">The IP will start heating, and show &quot;On&quot; and then count down the minutes when the pressure has reached.</p><p class="line">Once done, let the pressure release naturally. Or if you are are in a hurry. Try the quick release after 5 to 7 minutes. * If the rice or beans are not cooked to preference, you can cook them on saute until they are tender.</p><p class="line">Taste and adjust salt and spice. Serve hot with crackers or toasted bread.</p>
+            <p class="line" itemprop="recipeInstructions">I used an Instant Pot IP-DUO60 7-in-1</p><p class="line" itemprop="recipeInstructions">Pressure Cooker (IP) for this recipe. See notes for cooking in stove top pressure cooker or in a saucepan.</p><p class="line" itemprop="recipeInstructions">Soak the beans and rice for atleast 15 minutes. Blend the onions, tomato, garlic, ginger, spices with a few tbsp of water until puree and keep aside.</p><p class="line" itemprop="recipeInstructions">Start the IP on saute at normal heat.</p><p class="line" itemprop="recipeInstructions">When hot, add oil to the IP insert, let the oil heat up for a few seconds, then add cumin seeds. Roast the seeds for half a minute or until fragrant.</p><p class="line" itemprop="recipeInstructions">Add the tomato onion puree carefully, stir and cook until the puree thickens and smells roasted. 15 to 17 minutes.</p><p class="line" itemprop="recipeInstructions">Switch the saute to off.</p><p class="line" itemprop="recipeInstructions">Drain the beans and rice and add to the IP. Add water, salt, lemon juice. Mix.</p><p class="line" itemprop="recipeInstructions">Close the lid. Press Manual and adjust time for 10 minutes.</p><p class="line" itemprop="recipeInstructions">The IP will start, and show “On” and then count down from 10 minutes when the pressure has reached.</p><p class="line" itemprop="recipeInstructions">Once done, let the pressure release naturally. Or if you are in a hurry. Try the quick release after 5 to 7 minutes. Taste and adjust salt and spice. The kitchari is soupy when just done and it continues to thicken as it cools. If you end up with soupier kitchari everytime, use less water (3.5 cups)and the grains and beans can absorb liquid differently for several reasons.</p><p class="line" itemprop="recipeInstructions">Serve hot with crackers or toasted bread.</p><p class="line" itemprop="recipeInstructions">Soak the beans and rice for atleast 15 minutes. Soak at this step as the next few steps take 15 to 20 minutes</p><p class="line" itemprop="recipeInstructions">Blend the onions, tomato, garlic, ginger, spices with a few tbsp of water to a smooth puree and keep aside.</p><p class="line" itemprop="recipeInstructions">Start the Instant Pot (IP) on saute at normal heat.</p><p class="line" itemprop="recipeInstructions">When hot, add oil, let the oil heat up for a few seconds, then add cumin seeds. Roast the seeds for half a minute or until fragrant.</p><p class="line" itemprop="recipeInstructions">Add the puree carefully, stir and cook until the puree thickens and smells roasted. 15 to 17 minutes. Switch the saute to off.</p><p class="line" itemprop="recipeInstructions">Drain the beans and rice and add to the IP. Add water, salt, lemon juice. Mix. Add chopped veggies if you like.</p><p class="line" itemprop="recipeInstructions">Close the lid. Press Manual and adjust time for 10 minutes. (or pressure cook for 10 minutes after the pressure has released). * Brown Basmati Rice soaked for 15 minutes will cook in the 10 minute time. You might need to cook longer depending on the rice used (15 to 20 mins).</p><p class="line" itemprop="recipeInstructions">The IP will start heating, and show &quot;On&quot; and then count down the minutes when the pressure has reached.</p><p class="line" itemprop="recipeInstructions">Once done, let the pressure release naturally. Or if you are are in a hurry. Try the quick release after 5 to 7 minutes. * If the rice or beans are not cooked to preference, you can cook them on saute until they are tender.</p><p class="line" itemprop="recipeInstructions">Taste and adjust salt and spice. Serve hot with crackers or toasted bread.</p>
         </div>
     </div>
     
@@ -209,7 +268,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -218,6 +281,7 @@
         <p>Sodium 187mg<br/>Potassium 761mg<br/>Carbohydrates 66g<br/>Fiber 7g<br/>Protein 12g<br/>Calcium 95mg<br/>Iron 3.6mg</p>
     </div>
 </div>
+
 
 
 
