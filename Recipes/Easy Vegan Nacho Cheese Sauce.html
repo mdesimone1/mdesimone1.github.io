@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Soak the cashews: You can either do a quick soak, or soak the cashews for several hours or overnight. To quick soak, simply boil water in a tea kettle or on the stovetop, cover the cashews with the boiling water and set aside for 10 minutes. Drain.</p><p class="line">Blend: In a high powered blender, add the cashews, lemon juice, 3 cups of the water, nutritional yeast, smoked paprika, garlic powder, onion powder, chili powder, and the salt. Add optional turmeric to make the cheese more yellow/orange.</p><p class="line">Warm: In a medium saucepan, add the cheese sauce from the blender. Using a whisk, warm over medium heat, whisking constantly, until it begins to bubble and thicken. Add the last cup of water, depending on how thick or thin you want the sauce to be.</p><p class="line">Add more salt to taste, and Sriracha if using, depending on your spice preference. If the cheese sauce sits for a while, or you refrigerate the leftovers, it will thicken. Simply warm it again on the stove, adding water as needed to thin. Serve over tortilla chips, steamed broccoli, baked potatoes and more.</p>
+            <p class="line" itemprop="recipeInstructions">Soak the cashews: You can either do a quick soak, or soak the cashews for several hours or overnight. To quick soak, simply boil water in a tea kettle or on the stovetop, cover the cashews with the boiling water and set aside for 10 minutes. Drain.</p><p class="line" itemprop="recipeInstructions">Blend: In a high powered blender, add the cashews, lemon juice, 3 cups of the water, nutritional yeast, smoked paprika, garlic powder, onion powder, chili powder, and the salt. Add optional turmeric to make the cheese more yellow/orange.</p><p class="line" itemprop="recipeInstructions">Warm: In a medium saucepan, add the cheese sauce from the blender. Using a whisk, warm over medium heat, whisking constantly, until it begins to bubble and thicken. Add the last cup of water, depending on how thick or thin you want the sauce to be.</p><p class="line" itemprop="recipeInstructions">Add more salt to taste, and Sriracha if using, depending on your spice preference. If the cheese sauce sits for a while, or you refrigerate the leftovers, it will thicken. Simply warm it again on the stove, adding water as needed to thin. Serve over tortilla chips, steamed broccoli, baked potatoes and more.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>serving: 1serving, calories: 128kcal, carbohydrates: 8g, protein: 5g, fat: 10g, saturated fat: 2g, sodium: 405mg, potassium: 185mg, fiber: 1g, sugar: 1g, vitamin a: 66iu, vitamin c: 2mg, calcium: 10mg, iron: 2mg</p>
     </div>
 </div>
+
 
 
 

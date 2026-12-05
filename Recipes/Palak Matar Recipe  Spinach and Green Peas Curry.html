@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Step By Step Instructions With Photos for Palak Matar</p><p class="line">Wash the Spinach Leaves thoroughly and drain the water in a colander.</p><p class="line">Boil Spinach Leaves in 2-3 cups of water. Let it heat for 4-5 minutes. You can also microwave them instead of boiling.</p><p class="line">Let the Spinach cool down. Then transfer it to a blender and make a fine puree.</p><p class="line">Heat Ghee or Oil in a pan or kadai (wok). Add Cumin Seeds and fry till they start to splutter. Also add a pinch of Asafoetida (Heeng). Add finely chopped Green Chillies, Garlic and Ginger to the oil. Stir the mixture and fry them for a few seconds.</p><p class="line">Now add pureed or finely chopped Tomatoes. Fry the gravy till the Tomatoes are cooked and start leaving oil on the sides.</p><p class="line">Add turmeric powder, red chilli powder, garam masala and salt to the gravy along with spinach puree and green peas. Close the lid and let it cook for 5-6 minutes till the peas become soft.</p><p class="line">Palak matar is ready. Serve it hot along with any Indian Bread or Rice.</p>
+            <p class="line" itemprop="recipeInstructions">Step By Step Instructions With Photos for Palak Matar</p><p class="line" itemprop="recipeInstructions">Wash the Spinach Leaves thoroughly and drain the water in a colander.</p><p class="line" itemprop="recipeInstructions">Boil Spinach Leaves in 2-3 cups of water. Let it heat for 4-5 minutes. You can also microwave them instead of boiling.</p><p class="line" itemprop="recipeInstructions">Let the Spinach cool down. Then transfer it to a blender and make a fine puree.</p><p class="line" itemprop="recipeInstructions">Heat Ghee or Oil in a pan or kadai (wok). Add Cumin Seeds and fry till they start to splutter. Also add a pinch of Asafoetida (Heeng). Add finely chopped Green Chillies, Garlic and Ginger to the oil. Stir the mixture and fry them for a few seconds.</p><p class="line" itemprop="recipeInstructions">Now add pureed or finely chopped Tomatoes. Fry the gravy till the Tomatoes are cooked and start leaving oil on the sides.</p><p class="line" itemprop="recipeInstructions">Add turmeric powder, red chilli powder, garam masala and salt to the gravy along with spinach puree and green peas. Close the lid and let it cook for 5-6 minutes till the peas become soft.</p><p class="line" itemprop="recipeInstructions">Palak matar is ready. Serve it hot along with any Indian Bread or Rice.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>Calories: 93<br/>Total Carbohydrates: 11g<br/>Total Fat: 4g<br/>Protein: 5g</p>
     </div>
 </div>
+
 
 
 

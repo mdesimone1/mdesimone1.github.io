@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -110,7 +169,7 @@
         
         <div class="photobox">
             
-            <a href="https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fimages.media-allrecipes.com%2Fuserphotos%2F6610108.jpg&w=382&h=382&c=sc&poi=face&q=85">
+            <a href="https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fimages.media-allrecipes.com%2Fuserphotos%2F6610108.jpg&amp;w=382&amp;h=382&amp;c=sc&amp;poi=face&amp;q=85">
                 <img src="Images/E78DC7FD-5194-479A-8881-6E3AAFCF052A-3592-000002F48590BB34/975577BB-403B-4AD9-A35D-117309C73D1F-3592-000002F49EC3CBA6.jpg" itemprop="image" class="photo photoswipe"/>
             </a>
             
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Instructions Checklist</p><p class="line">Preheat grill to medium-high.</p><p class="line">Brush both sides of zucchini with 1 tablespoon oil and sprinkle the cut side with 1/4 teaspoon pepper and 1/8 teaspoon salt. Grill, turning once halfway, until tender, 6 to 8 minutes.</p><p class="line">Meanwhile, combine tomatoes, mint, vinegar, and the remaining 1 teaspoon oil, 1/4 teaspoon pepper and 1/8 teaspoon salt in a small bowl.</p><p class="line">Serve the zucchini topped with the tomato-mint relish.</p>
+            <p class="line" itemprop="recipeInstructions">Instructions Checklist</p><p class="line" itemprop="recipeInstructions">Preheat grill to medium-high.</p><p class="line" itemprop="recipeInstructions">Brush both sides of zucchini with 1 tablespoon oil and sprinkle the cut side with 1/4 teaspoon pepper and 1/8 teaspoon salt. Grill, turning once halfway, until tender, 6 to 8 minutes.</p><p class="line" itemprop="recipeInstructions">Meanwhile, combine tomatoes, mint, vinegar, and the remaining 1 teaspoon oil, 1/4 teaspoon pepper and 1/8 teaspoon salt in a small bowl.</p><p class="line" itemprop="recipeInstructions">Serve the zucchini topped with the tomato-mint relish.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>71 calories; total fat 5.1g 8% DV; saturated fat 0.8g; cholesterolmg; sodium 157mg 6% DV; potassium 413mg 12% DV; carbohydrates 5.6g 2% DV; fiber 1.7g 7% DV; sugar 4g; protein 1.9g 4% DV; exchange other carbs 1; vitamin a iu 661IU; vitamin c 27mg; folate 36mcg; calcium 27mg; iron 1mg; magnesium 27mg.</p>
     </div>
 </div>
+
 
 
 

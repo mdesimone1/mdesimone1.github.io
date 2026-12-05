@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">1. This recipe needs about 4 cups loosely measured or 2 cups tightly packed (100 to 120 grams) palak leaves. Use only young and fresh spinach. Avoid using large stems or stalks, especially from mature spinach/ palak as they make the gravy bitter. If using baby spinach keep the tender stalks.</p><p class="line">Rinse cleaned palak thoroughly in a large pot filled with water. I also spray some vinegar and salt to remove the pesticide residue first. Rinse a few times more. Drain off the water completely. If you are on a low oxalate diet then you can blanch the spinach by following the steps mentioned in the recipe card.</p><p class="line">2. Add half tablespoon oil to a pan. then add 1 to 2 chopped green chilies. There is no red chilli powder used in this recipe. So use enough green chilies to give that heat. Adjust accordingly.</p><p class="line">3. Add palak and 8 to 10 cashew nuts. Saute on a medium heat until the palak wilts off completely. This takes only 2 to 3 minutes. Do not overcook, spinach takes only 2 to 3 mins to cook.</p><p class="line">4. Ensure the raw flavor from the leaves has gone. If there is any stock (moisture) of spinach left, you can use up to blend. You need not evaporate it.</p><p class="line">5. Cool it completely. Transfer these to a blender jar. Pour ¼ cup clean water to the blender.</p><p class="line">6. Blend this to a smooth puree. It has to be thick and smooth. Keep this aside.</p><p class="line">Making gravy</p><p class="line">7. Heat the same pan with 1 tablespoon butter and half tablespoon oil . Add 2 whole cardamoms, one inch cinnamon piece, 2 cloves and 1/8th teaspoon cumin seeds. If you do not have whole spices you may skip them. But we are not going to use much garam masala in powder form so I use them.</p><p class="line">8. Add ¾ cup fine chopped onions or boiled onion paste. Fry until the onions turn golden. Then add ¾ teaspoon ginger garlic paste. Saute for 1 minute or until the aroma of ginger garlic comes out.</p><p class="line">9. Then add deseeded fine chopped half cup tomatoes or tomato puree and half teaspoon salt. Saute them well.</p><p class="line">10. When the tomatoes turn fully mushy, add ½ to ¾ teaspoon garam masala. Please use a good flavorful garam masala. Saute until the masala smells good for 2 to 3 mins. (Optional if you don’t like chunky curry, remove the cinnamon, cloves, cardamoms and add back to the pan. Blend the onion tomato masala as well separately with ½ to ¾ cup water.)</p><p class="line">12. Pour ¾ cup water and cook covered on a medium heat until the onions are completely soft cooked. After cooking, onion tomato masala has to be thick yet should have some water. (check video for consistency) Take half teaspoon kasuri methi in your palm and crush it. Add it here.</p><p class="line">Making palak paneer</p><p class="line">14. When the gravy thickens, lower the flame completely. Next add the palak puree. Mix it well and cook until it begins to bubble just for about 2 mins. I do not suggest cooking for long at this stage as it discolors the gravy. If you prefer your curry slightly thin, then you may stir in a few tablespoons of hot water at this stage. Taste test and add more salt.</p><p class="line">15. Add cubed paneer – (150 grams (5.5 ounces, 1¼ cups))</p><p class="line">16. Give a good stir. Switch off the stove. If using cream pour it now. You can skip cream is you have used cashews while pureeing the spinach. Honestly this recipe does not need cream &amp; I don’t use on a regular basis. I only used for garnishing in the pictures below.</p><p class="line">To make palak paneer, always spinach is blanched prior to making a puree. But if you are trying to make the best palak paneer, give it a try without blanching.</p><p class="line">I am sure you will wonder how good this tastes and completely different from the one made with blanched spinach.</p><p class="line">2. Preserving the color of palak: To get the best color, keep garam masala to minimum in this recipe and also prevent overcooking spinach which darkens the dish.</p><p class="line">3. Smooth creamy texture: I have used few cashews to give a slightly creamy texture to the palak paneer gravy. However you can just skip them and use about 3 to 4 tbsps cream. You can also use blanched almonds.</p><p class="line">4. Paneer: Do choose good quality paneer as it is the key ingredient in this palak paneer recipe. I use this homemade paneer which is soft with a melt-in-the-mouth texture.</p><p class="line">If using frozen store bought paneer then soak it in slightly hot water for 15 to 20 mins. Drain and use. This helps to keep it soft.</p><p class="line">Can you freeze palak paneer?</p><p class="line">Yes you can freeze palak paneer for a month. Once the onion tomato masala is ready, turn off the heat and cool it completely &amp; immediately. Later mix the spinach puree and transfer to air tight glass freezer safe container. When required, thaw it and heat on a low heat until bubbling and hot. You can also heat it in an instant pot.</p><p class="line">Pluck only the young &amp; tender spinach leaves and discard the stems as they may leave a bitter taste. If using baby spinach you can use the stems as well.</p><p class="line">Add them to a large pot of water. Rinse them well few times &amp; drain to a colander.</p><p class="line">Allow the water to drain completely otherwise it will let out lot of moisture while cooking.</p><p class="line">Heat half tablespoon oil in a pan. Saute green chilies, cashews and spinach for 3 to 4 mins until the leaves wilt off thoroughly &amp; raw smell of spinach has gone away. [OR another option is to blanch the palak in 4 cups of hot water with ¼ tsp salt for 2 mins. Then immerse in ice cold water. Drain completely.]</p><p class="line">Cool this completely. Blend this along with water to a smooth puree. The puree should be smooth and thick. You may add 1 to 2 tbsps more water to help in blending.</p><p class="line">How to make Palak Paneer</p><p class="line">Heat 1 tablespoon butter and half tablespoon oil to the same pan, Once they melt, add cinnamon, cardamoms, cloves &amp; cumin seeds.</p><p class="line">When the spices begin to sizzle, add onions and fry till they turn transparent to golden.</p><p class="line">Next saute ginger garlic paste for 1 to 2 minutes or until you begin to smell it nice.</p><p class="line">Then add tomatoes with salt. Saute until they break down and turn mushy.</p><p class="line">Add garam masala &amp; saute until the masala smells good. This may take 2 mins. (for a smoother curry refer notes)</p><p class="line">Pour water and cook covered until onions are completely soft. There should be some water left in the pan. (for consistency check video)</p><p class="line">Lower the flame, add kasuri methi and pureed spinach. Mix well and cook until it begins to bubble for about 2 to 3 mins. If the curry is too thick you may add a few tbsps of hot water.</p><p class="line">Avoid overcooking. Add paneer &amp; mix well. Turn off and remove to a serving bowl. Optionally garnish with cream.</p><p class="line">Serve palak paneer with naan, roti, Basmati rice or Jeera rice.</p>
+            <ol><li class="line" itemprop="recipeInstructions">This recipe needs about 4 cups loosely measured or 2 cups tightly packed (100 to 120 grams) palak leaves. Use only young and fresh spinach. Avoid using large stems or stalks, especially from mature spinach/ palak as they make the gravy bitter. If using baby spinach keep the tender stalks.</li></ol><p class="line" itemprop="recipeInstructions">Rinse cleaned palak thoroughly in a large pot filled with water. I also spray some vinegar and salt to remove the pesticide residue first. Rinse a few times more. Drain off the water completely. If you are on a low oxalate diet then you can blanch the spinach by following the steps mentioned in the recipe card.</p><ol start="2" style="counter-reset: md-item 1"><li class="line" itemprop="recipeInstructions">Add half tablespoon oil to a pan. then add 1 to 2 chopped green chilies. There is no red chilli powder used in this recipe. So use enough green chilies to give that heat. Adjust accordingly.</li><li class="line" itemprop="recipeInstructions">Add palak and 8 to 10 cashew nuts. Saute on a medium heat until the palak wilts off completely. This takes only 2 to 3 minutes. Do not overcook, spinach takes only 2 to 3 mins to cook.</li><li class="line" itemprop="recipeInstructions">Ensure the raw flavor from the leaves has gone. If there is any stock (moisture) of spinach left, you can use up to blend. You need not evaporate it.</li><li class="line" itemprop="recipeInstructions">Cool it completely. Transfer these to a blender jar. Pour ¼ cup clean water to the blender.</li><li class="line" itemprop="recipeInstructions">Blend this to a smooth puree. It has to be thick and smooth. Keep this aside.</li></ol><p class="line" itemprop="recipeInstructions">Making gravy</p><ol start="7" style="counter-reset: md-item 6"><li class="line" itemprop="recipeInstructions">Heat the same pan with 1 tablespoon butter and half tablespoon oil . Add 2 whole cardamoms, one inch cinnamon piece, 2 cloves and 1/8th teaspoon cumin seeds. If you do not have whole spices you may skip them. But we are not going to use much garam masala in powder form so I use them.</li><li class="line" itemprop="recipeInstructions">Add ¾ cup fine chopped onions or boiled onion paste. Fry until the onions turn golden. Then add ¾ teaspoon ginger garlic paste. Saute for 1 minute or until the aroma of ginger garlic comes out.</li><li class="line" itemprop="recipeInstructions">Then add deseeded fine chopped half cup tomatoes or tomato puree and half teaspoon salt. Saute them well.</li><li class="line" itemprop="recipeInstructions">When the tomatoes turn fully mushy, add ½ to ¾ teaspoon garam masala. Please use a good flavorful garam masala. Saute until the masala smells good for 2 to 3 mins. (Optional if you don’t like chunky curry, remove the cinnamon, cloves, cardamoms and add back to the pan. Blend the onion tomato masala as well separately with ½ to ¾ cup water.)</li><li class="line" itemprop="recipeInstructions">Pour ¾ cup water and cook covered on a medium heat until the onions are completely soft cooked. After cooking, onion tomato masala has to be thick yet should have some water. (check video for consistency) Take half teaspoon kasuri methi in your palm and crush it. Add it here.</li></ol><p class="line" itemprop="recipeInstructions">Making palak paneer</p><ol start="14" style="counter-reset: md-item 13"><li class="line" itemprop="recipeInstructions">When the gravy thickens, lower the flame completely. Next add the palak puree. Mix it well and cook until it begins to bubble just for about 2 mins. I do not suggest cooking for long at this stage as it discolors the gravy. If you prefer your curry slightly thin, then you may stir in a few tablespoons of hot water at this stage. Taste test and add more salt.</li><li class="line" itemprop="recipeInstructions">Add cubed paneer – (150 grams (5.5 ounces, 1¼ cups))</li><li class="line" itemprop="recipeInstructions">Give a good stir. Switch off the stove. If using cream pour it now. You can skip cream is you have used cashews while pureeing the spinach. Honestly this recipe does not need cream &amp; I don’t use on a regular basis. I only used for garnishing in the pictures below.</li></ol><p class="line" itemprop="recipeInstructions">To make palak paneer, always spinach is blanched prior to making a puree. But if you are trying to make the best palak paneer, give it a try without blanching.</p><p class="line" itemprop="recipeInstructions">I am sure you will wonder how good this tastes and completely different from the one made with blanched spinach.</p><ol start="2" style="counter-reset: md-item 1"><li class="line" itemprop="recipeInstructions">Preserving the color of palak: To get the best color, keep garam masala to minimum in this recipe and also prevent overcooking spinach which darkens the dish.</li><li class="line" itemprop="recipeInstructions">Smooth creamy texture: I have used few cashews to give a slightly creamy texture to the palak paneer gravy. However you can just skip them and use about 3 to 4 tbsps cream. You can also use blanched almonds.</li><li class="line" itemprop="recipeInstructions">Paneer: Do choose good quality paneer as it is the key ingredient in this palak paneer recipe. I use this homemade paneer which is soft with a melt-in-the-mouth texture.</li></ol><p class="line" itemprop="recipeInstructions">If using frozen store bought paneer then soak it in slightly hot water for 15 to 20 mins. Drain and use. This helps to keep it soft.</p><p class="line" itemprop="recipeInstructions">Can you freeze palak paneer?</p><p class="line" itemprop="recipeInstructions">Yes you can freeze palak paneer for a month. Once the onion tomato masala is ready, turn off the heat and cool it completely &amp; immediately. Later mix the spinach puree and transfer to air tight glass freezer safe container. When required, thaw it and heat on a low heat until bubbling and hot. You can also heat it in an instant pot.</p><p class="line" itemprop="recipeInstructions">Pluck only the young &amp; tender spinach leaves and discard the stems as they may leave a bitter taste. If using baby spinach you can use the stems as well.</p><p class="line" itemprop="recipeInstructions">Add them to a large pot of water. Rinse them well few times &amp; drain to a colander.</p><p class="line" itemprop="recipeInstructions">Allow the water to drain completely otherwise it will let out lot of moisture while cooking.</p><p class="line" itemprop="recipeInstructions">Heat half tablespoon oil in a pan. Saute green chilies, cashews and spinach for 3 to 4 mins until the leaves wilt off thoroughly &amp; raw smell of spinach has gone away. [OR another option is to blanch the palak in 4 cups of hot water with ¼ tsp salt for 2 mins. Then immerse in ice cold water. Drain completely.]</p><p class="line" itemprop="recipeInstructions">Cool this completely. Blend this along with water to a smooth puree. The puree should be smooth and thick. You may add 1 to 2 tbsps more water to help in blending.</p><p class="line" itemprop="recipeInstructions">How to make Palak Paneer</p><p class="line" itemprop="recipeInstructions">Heat 1 tablespoon butter and half tablespoon oil to the same pan, Once they melt, add cinnamon, cardamoms, cloves &amp; cumin seeds.</p><p class="line" itemprop="recipeInstructions">When the spices begin to sizzle, add onions and fry till they turn transparent to golden.</p><p class="line" itemprop="recipeInstructions">Next saute ginger garlic paste for 1 to 2 minutes or until you begin to smell it nice.</p><p class="line" itemprop="recipeInstructions">Then add tomatoes with salt. Saute until they break down and turn mushy.</p><p class="line" itemprop="recipeInstructions">Add garam masala &amp; saute until the masala smells good. This may take 2 mins. (for a smoother curry refer notes)</p><p class="line" itemprop="recipeInstructions">Pour water and cook covered until onions are completely soft. There should be some water left in the pan. (for consistency check video)</p><p class="line" itemprop="recipeInstructions">Lower the flame, add kasuri methi and pureed spinach. Mix well and cook until it begins to bubble for about 2 to 3 mins. If the curry is too thick you may add a few tbsps of hot water.</p><p class="line" itemprop="recipeInstructions">Avoid overcooking. Add paneer &amp; mix well. Turn off and remove to a serving bowl. Optionally garnish with cream.</p><p class="line" itemprop="recipeInstructions">Serve palak paneer with naan, roti, Basmati rice or Jeera rice.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p>Saturated Fat 12g<br/>Cholesterol 54mg<br/>Sodium 739mg<br/>Potassium 388mg<br/>Carbohydrates 13g<br/>Fiber 4g<br/>Protein 10g<br/>Vitamin C 22mg<br/>Calcium 303mg<br/>Iron 2mg</p>
     </div>
 </div>
+
 
 
 

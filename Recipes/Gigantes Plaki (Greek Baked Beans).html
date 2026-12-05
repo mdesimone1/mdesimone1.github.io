@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">This simple baked beans recipe begins with the chunky tomato sauce in a big cast iron skillet or oven-safe pan. You&apos;ll toss the onions, carrots, celery and garlic in a bit of extra virgin olive oil until softened, then you&apos;ll add the diced tomatoes from a can (with their juices) and season.</p><p class="line">From there, just add the drained and well-rinsed can of beans (I used butter beans)to the sauce. Transfer the pan to the oven and bake at 350°F for about 20 to 30 minutes or until the mixture thickens and the beans are super tender.</p><p class="line">When the gigates are ready, top them with a good drizzle of olive oil and finish with some crumbled feta cheese.</p><p class="line">Gigantes Plaki: Light Dinner or Snack</p><p class="line">I&apos;m a big fan of gigantes beans as a simple vegetarian dinner with nothing more than a side of crusty bread and maybe a big Greek salad. This white bean recipe also makes a great side next to other things like keftedes or baked chicken drumsticks.</p><p class="line">But gigantes plaki are also often served as mezze or an appetizer at room temperature over some bread. Simple and delicious!</p><p class="line">Preheat oven: Position a rack in the center of the oven and preheat the oven to 375°F.</p><p class="line">Saute the vegetables: In a large oven-safe skillet set over medium-high heat, add ⅛ cup olive oil. Once the oil shimmers, add the onion, carrot, celery, and garlic. Season with a pinch of salt (about ¼ teaspoon). Cook, stirring frequently, until the vegetables soften, 5-7 minutes.</p><p class="line">Add the tomatoes and spices: Add the tomatoes with their juices and the water. Season with another pinch of salt (about ¼ teaspoon). Add the parsley, thyme, oregano, red pepper flakes, black pepper, cinnamon, and bay leaf.</p><p class="line">Add the beans: Stir in the beans and cook for 5 minutes over high heat. At this point, taste and adjust the seasoning to your liking, then transfer the mixture to the oven and bake until thickened and the top layer turns a light golden brown, 20 to 30 minutes.</p><p class="line">Finish and serve: Remove and discard the bay leaf. Finish the dish with a drizzle of olive oil, a pinch of parsley, and a good sprinkle of feta. Serve with rustic bread.</p>
+            <p class="line" itemprop="recipeInstructions">This simple baked beans recipe begins with the chunky tomato sauce in a big cast iron skillet or oven-safe pan. You&apos;ll toss the onions, carrots, celery and garlic in a bit of extra virgin olive oil until softened, then you&apos;ll add the diced tomatoes from a can (with their juices) and season.</p><p class="line" itemprop="recipeInstructions">From there, just add the drained and well-rinsed can of beans (I used butter beans)to the sauce. Transfer the pan to the oven and bake at 350°F for about 20 to 30 minutes or until the mixture thickens and the beans are super tender.</p><p class="line" itemprop="recipeInstructions">When the gigates are ready, top them with a good drizzle of olive oil and finish with some crumbled feta cheese.</p><p class="line" itemprop="recipeInstructions">Gigantes Plaki: Light Dinner or Snack</p><p class="line" itemprop="recipeInstructions">I&apos;m a big fan of gigantes beans as a simple vegetarian dinner with nothing more than a side of crusty bread and maybe a big Greek salad. This white bean recipe also makes a great side next to other things like keftedes or baked chicken drumsticks.</p><p class="line" itemprop="recipeInstructions">But gigantes plaki are also often served as mezze or an appetizer at room temperature over some bread. Simple and delicious!</p><p class="line" itemprop="recipeInstructions">Preheat oven: Position a rack in the center of the oven and preheat the oven to 375°F.</p><p class="line" itemprop="recipeInstructions">Saute the vegetables: In a large oven-safe skillet set over medium-high heat, add ⅛ cup olive oil. Once the oil shimmers, add the onion, carrot, celery, and garlic. Season with a pinch of salt (about ¼ teaspoon). Cook, stirring frequently, until the vegetables soften, 5-7 minutes.</p><p class="line" itemprop="recipeInstructions">Add the tomatoes and spices: Add the tomatoes with their juices and the water. Season with another pinch of salt (about ¼ teaspoon). Add the parsley, thyme, oregano, red pepper flakes, black pepper, cinnamon, and bay leaf.</p><p class="line" itemprop="recipeInstructions">Add the beans: Stir in the beans and cook for 5 minutes over high heat. At this point, taste and adjust the seasoning to your liking, then transfer the mixture to the oven and bake until thickened and the top layer turns a light golden brown, 20 to 30 minutes.</p><p class="line" itemprop="recipeInstructions">Finish and serve: Remove and discard the bay leaf. Finish the dish with a drizzle of olive oil, a pinch of parsley, and a good sprinkle of feta. Serve with rustic bread.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Calories: 182.4kcal Carbohydrates: 24.3g<br/>Protein: 6.7g Fat: 7.5g<br/>Saturated Fat: 1.1g Polyunsaturated Fat: 0.9g<br/>Monounsaturated Fat: 5.2g Sodium: 527mg<br/>Potassium: 546.6mg Fiber: 7.4g<br/>Sugar: 3.9g Vitamin A: 3080.3IU<br/>Vitamin C: 18.7mg Calcium: 83.8mg<br/>Iron: 3.7mg</p>
     </div>
 </div>
+
 
 
 

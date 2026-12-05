@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Preheat oven to 350 degrees F (174 C) and lightly grease a standard size muffin tin (will make 9-10 muffins as original recipe is written // adjust if altering batch size). Dust with gluten free flour and shake out excess.</p><p class="line">Prepare flax egg in a large mixing bowl. Let set for 5 minutes.</p><p class="line">Add banana and mash, leaving just a bit of texture.</p><p class="line">Add pumpkin purée, muscovado sugar, maple syrup, olive oil, and vanilla extract and whisk for one minute.</p><p class="line">Stir in baking soda, salt, cinnamon, and pumpkin pie spice, and mix. Add water and whisk once more.</p><p class="line">Add almond meal, gluten-free oats, and gluten-free flour blend and stir until just combined. The batter should be thick and scoopable.</p><p class="line">Divide batter evenly among 9-10 muffin tins (amount as original recipe is written // adjust if altering batch size), filling all the way full (I like big muffins!).</p><p class="line">Quickly rinse your mixing bowl and then add crumble ingredients. Mash ingredients together with a fork or your hands until crumbly like wet sand. Generously top muffins with streusel.</p><p class="line">Bake for 27-32 minutes or until tops are golden brown and a toothpick or knife comes out completely clean. It’s better to slightly over-bake these than under-bake because the gluten-free flour blend takes longer to cook all the way through.</p><p class="line">Let cool for 5 minutes in the muffin tin, then gently remove and cool completely on a cooling rack. Enjoy warm or at room temperature.</p><p class="line">Once completely cooled, store in a covered container at room temp for 3-4 days, though best when fresh. Freeze for longer term storage.</p>
+            <p class="line" itemprop="recipeInstructions">Preheat oven to 350 degrees F (174 C) and lightly grease a standard size muffin tin (will make 9-10 muffins as original recipe is written // adjust if altering batch size). Dust with gluten free flour and shake out excess.</p><p class="line" itemprop="recipeInstructions">Prepare flax egg in a large mixing bowl. Let set for 5 minutes.</p><p class="line" itemprop="recipeInstructions">Add banana and mash, leaving just a bit of texture.</p><p class="line" itemprop="recipeInstructions">Add pumpkin purée, muscovado sugar, maple syrup, olive oil, and vanilla extract and whisk for one minute.</p><p class="line" itemprop="recipeInstructions">Stir in baking soda, salt, cinnamon, and pumpkin pie spice, and mix. Add water and whisk once more.</p><p class="line" itemprop="recipeInstructions">Add almond meal, gluten-free oats, and gluten-free flour blend and stir until just combined. The batter should be thick and scoopable.</p><p class="line" itemprop="recipeInstructions">Divide batter evenly among 9-10 muffin tins (amount as original recipe is written // adjust if altering batch size), filling all the way full (I like big muffins!).</p><p class="line" itemprop="recipeInstructions">Quickly rinse your mixing bowl and then add crumble ingredients. Mash ingredients together with a fork or your hands until crumbly like wet sand. Generously top muffins with streusel.</p><p class="line" itemprop="recipeInstructions">Bake for 27-32 minutes or until tops are golden brown and a toothpick or knife comes out completely clean. It’s better to slightly over-bake these than under-bake because the gluten-free flour blend takes longer to cook all the way through.</p><p class="line" itemprop="recipeInstructions">Let cool for 5 minutes in the muffin tin, then gently remove and cool completely on a cooling rack. Enjoy warm or at room temperature.</p><p class="line" itemprop="recipeInstructions">Once completely cooled, store in a covered container at room temp for 3-4 days, though best when fresh. Freeze for longer term storage.</p>
         </div>
     </div>
     
@@ -193,7 +252,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -202,6 +265,7 @@
         <p>Calories: 329 Fat: 12.7g Saturated fat: 3.1g Sodium: 341mg Carbohydrates: 52.6g Fiber: 4.9g Sugar: 27g Protein: 4.6g</p>
     </div>
 </div>
+
 
 
 

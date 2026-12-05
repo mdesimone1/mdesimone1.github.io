@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">If cooking black lentils and basmati rice, start them first (see notes)</p><p class="line">Make the Spinach Sauce: Sautee the onion in ghee, in a large pan, over medium heat for 3-4 minutes, then add garlic, ginger and chilies. Saute until fragrant and golden. Add the fennel seeds, mustard seeds, cumin seeds and garam masala and stir two minutes. Lower heat to low. Add the fresh spinach, fresh mint, fenugreek and 2 tablespoons water. Cover pan, 2-3 minutes, letting spinach wilt. Give a few stirs. Don’t overcook!</p><p class="line">Blend Spinach Sauce: Place the wilted spinach mixture in a blender and add the 3/4 cups of water. Pulse and few times (hold the lid down tight). If you want a smooth sauce, blend until smooth. I left a little texture here. Pour it back into the pan, set on low heat. Don’t overheat or you will lose the pretty color.</p><p class="line">Combine: Stir in the yogurt, lentils and salt. Taste. Adjust salt to your liking, adding more if necessary! You want this slightly more salty because you are serving over rice which will mellow it out a lot. For more heat add a pinch of cayenne or chili flakes. To “up” the flavor even more, add a bit more garam masala spice to taste. If you want a little acidity a tiny squeeze of lemon is nice.</p><p class="line">Serve with the basmati rice and naan bread!</p><p class="line">Emerald Dal will keep up to 4 days in the fridge.</p><p class="line">Feel free to bump up the spices and heat (add more chilies and spices).</p>
+            <p class="line" itemprop="recipeInstructions">If cooking black lentils and basmati rice, start them first (see notes)</p><p class="line" itemprop="recipeInstructions">Make the Spinach Sauce: Sautee the onion in ghee, in a large pan, over medium heat for 3-4 minutes, then add garlic, ginger and chilies. Saute until fragrant and golden. Add the fennel seeds, mustard seeds, cumin seeds and garam masala and stir two minutes. Lower heat to low. Add the fresh spinach, fresh mint, fenugreek and 2 tablespoons water. Cover pan, 2-3 minutes, letting spinach wilt. Give a few stirs. Don’t overcook!</p><p class="line" itemprop="recipeInstructions">Blend Spinach Sauce: Place the wilted spinach mixture in a blender and add the 3/4 cups of water. Pulse and few times (hold the lid down tight). If you want a smooth sauce, blend until smooth. I left a little texture here. Pour it back into the pan, set on low heat. Don’t overheat or you will lose the pretty color.</p><p class="line" itemprop="recipeInstructions">Combine: Stir in the yogurt, lentils and salt. Taste. Adjust salt to your liking, adding more if necessary! You want this slightly more salty because you are serving over rice which will mellow it out a lot. For more heat add a pinch of cayenne or chili flakes. To “up” the flavor even more, add a bit more garam masala spice to taste. If you want a little acidity a tiny squeeze of lemon is nice.</p><p class="line" itemprop="recipeInstructions">Serve with the basmati rice and naan bread!</p><p class="line" itemprop="recipeInstructions">Emerald Dal will keep up to 4 days in the fridge.</p><p class="line" itemprop="recipeInstructions">Feel free to bump up the spices and heat (add more chilies and spices).</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Serving Size: 1 ¼ cup<br/>Calories: 360<br/>Sugar: 5.1 g<br/>Sodium: 694.7 mg<br/>Fat: 9.1 g<br/>Saturated Fat: 4.7 g<br/>Carbohydrates: 49.7 g<br/>Fiber: 10 g<br/>Protein: 22.3 g<br/>Cholesterol: 19.9 mg</p>
     </div>
 </div>
+
 
 
 

@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -110,7 +169,7 @@
         
         <div class="photobox">
             
-            <a href="https://www.washingtonpost.com/wp-apps/imrs.php?src=https://arc-anglerfish-washpost-prod-washpost.s3.amazonaws.com/public/XWVGO6WVAEI6ZPQXFBQWJF2MKQ.jpg&w=1200">
+            <a href="https://www.washingtonpost.com/wp-apps/imrs.php?src=https://arc-anglerfish-washpost-prod-washpost.s3.amazonaws.com/public/XWVGO6WVAEI6ZPQXFBQWJF2MKQ.jpg&amp;w=1200">
                 <img src="Images/1C31F01E-4F7A-421A-A09D-B1A5E68A5E79/BC0C1853-7DB0-4667-80CC-DDE7A99D693A.jpg" itemprop="image" class="photo photoswipe"/>
             </a>
             
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">In a large, shallow skillet over medium-high heat, heat the olive oil until it shimmers. Add the onion and a pinch of salt. Cook, stirring occasionally, until the onion begins to take on color, about 5 minutes. Add the garlic, bell peppers, zucchini or eggplant, and oregano or thyme. Cook, stirring occasionally, until the vegetables soften, using the edge of your spoon to help break them up a bit, about 8 minutes.</p><p class="line">Meanwhile, using the large holes of a box grater, grate the tomatoes into a bowl; discard any leftover skins. You should have about 1 3/4 cup of grated tomato. Stir the grated tomato and wine or water into the vegetables. Decrease the heat to medium-low and simmer until the sauce thickens, about 5 minutes. Fish out the herb stems and discard. Taste, and season with salt, pepper, and honey or sugar, if desired. The final pisto can be as saucy or chunky as you like. Add additional wine for a saucier pisto; cook it longer to evaporate more of the liquid for a thicker, spreadable pisto.</p><p class="line">Divide the pisto among shallow bowls or plates.</p><p class="line">In a large, nonstick skillet over medium heat, heat 1 to 2 teaspoons of olive oil until it shimmers. Spread it around with a spatula or brush so that the pan is lightly greased. Starting on one side of the pan, sprinkle about 3 tablespoons of the cheese in a 4-inch-wide circle, leaving the center open. Repeat, making 3 more cheese circles. (Cook the eggs two at a time, if your skillet is too small.) Increase the heat to medium-high and crack an egg into the center of each circle. Season the eggs lightly with salt and pepper, if desired. Cover and cook just until the whites are opaque and the cheese has browned, about 1 minute — or until the egg is done to your liking. Uncover, and, using a spatula, slide each egg onto one of the pisto bowls. Serve warm, garnished with fresh oregano or thyme leaves, if desired.</p>
+            <p class="line" itemprop="recipeInstructions">In a large, shallow skillet over medium-high heat, heat the olive oil until it shimmers. Add the onion and a pinch of salt. Cook, stirring occasionally, until the onion begins to take on color, about 5 minutes. Add the garlic, bell peppers, zucchini or eggplant, and oregano or thyme. Cook, stirring occasionally, until the vegetables soften, using the edge of your spoon to help break them up a bit, about 8 minutes.</p><p class="line" itemprop="recipeInstructions">Meanwhile, using the large holes of a box grater, grate the tomatoes into a bowl; discard any leftover skins. You should have about 1 3/4 cup of grated tomato. Stir the grated tomato and wine or water into the vegetables. Decrease the heat to medium-low and simmer until the sauce thickens, about 5 minutes. Fish out the herb stems and discard. Taste, and season with salt, pepper, and honey or sugar, if desired. The final pisto can be as saucy or chunky as you like. Add additional wine for a saucier pisto; cook it longer to evaporate more of the liquid for a thicker, spreadable pisto.</p><p class="line" itemprop="recipeInstructions">Divide the pisto among shallow bowls or plates.</p><p class="line" itemprop="recipeInstructions">In a large, nonstick skillet over medium heat, heat 1 to 2 teaspoons of olive oil until it shimmers. Spread it around with a spatula or brush so that the pan is lightly greased. Starting on one side of the pan, sprinkle about 3 tablespoons of the cheese in a 4-inch-wide circle, leaving the center open. Repeat, making 3 more cheese circles. (Cook the eggs two at a time, if your skillet is too small.) Increase the heat to medium-high and crack an egg into the center of each circle. Season the eggs lightly with salt and pepper, if desired. Cover and cook just until the whites are opaque and the cheese has browned, about 1 minute — or until the egg is done to your liking. Uncover, and, using a spatula, slide each egg onto one of the pisto bowls. Serve warm, garnished with fresh oregano or thyme leaves, if desired.</p>
         </div>
     </div>
     
@@ -193,7 +252,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -202,6 +265,7 @@
         <p>Calories: 406; Total Fat: 19 g; Saturated Fat: 10 g; Cholesterol: 211 mg; Sodium: 332 mg; Carbohydrates: 19 g; Dietary Fiber: 5 g; Sugar: 11 g; Protein: 17 g.</p>
     </div>
 </div>
+
 
 
 

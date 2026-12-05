@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Preheat oven to 450 degrees. Line a baking sheet with parchment paper.</p><p class="line">Cut the cauliflower into medium sized florets. Wash and set aside to drain out the water.</p><p class="line">In a large bowl, combine non-dairy milk (soy milk), flour, and 2 teasp garlic powder, and some freshly ground pepper. Whisk and set aside.</p><p class="line">Take all the cauliflower florets and add them to the large bowl with the milk/flour mixture. Toss with a large spoon or hands until they&apos;re all coated.</p><p class="line">In another smaller bowl, add a small amount of the breadcrumbs to start, replenishing as needed. This way, the breadcrumbs stay as dry as possible instead of clumping as you coat the cauliflower.</p><p class="line">One at a time, take each individual cauliflower floret coated in the milk/flour mixture (allow any excess liquid to drip off in the large bowl), and place in the breadcrumb bowl. Roll the cauliflower in the breadcrumbs until completely coated on all sides. Place on the parchment lined baking sheet and repeat with the remaining cauliflower florets. Replenish the breadcrumb bowl as needed to minimize clumping of the dry breadcrumbs.</p><p class="line">Once all the cauliflower florets are breaded, place in the oven and bake for 15-18 minutes until crispy and slightly golden brown on the outside.</p><p class="line">In the meantime, make the sauce. Heat a sauce pan on low-medium heat. Whisk all the sauce ingredients above just until the butter is completely melted and the ingredients are combined. Turn the heat off and set aside.</p><p class="line">Once the cauliflower is crispy and slightly golden, remove from the heat and toss a few at a time to completely coat in the sauce and place it back onto the same parchment paper.</p><p class="line">If there is extra sauce remaining, drizzle it over the cauliflower with a spoon.</p><p class="line">Place the cauliflower back in the oven for about 5-8 minutes.</p><p class="line">Remove from the oven and serve with Vegan Cucumber Ranch! Store any leftovers in an airtight container in the fridge and re-heat at 375 degrees the following day!</p>
+            <p class="line" itemprop="recipeInstructions">Preheat oven to 450 degrees. Line a baking sheet with parchment paper.</p><p class="line" itemprop="recipeInstructions">Cut the cauliflower into medium sized florets. Wash and set aside to drain out the water.</p><p class="line" itemprop="recipeInstructions">In a large bowl, combine non-dairy milk (soy milk), flour, and 2 teasp garlic powder, and some freshly ground pepper. Whisk and set aside.</p><p class="line" itemprop="recipeInstructions">Take all the cauliflower florets and add them to the large bowl with the milk/flour mixture. Toss with a large spoon or hands until they&apos;re all coated.</p><p class="line" itemprop="recipeInstructions">In another smaller bowl, add a small amount of the breadcrumbs to start, replenishing as needed. This way, the breadcrumbs stay as dry as possible instead of clumping as you coat the cauliflower.</p><p class="line" itemprop="recipeInstructions">One at a time, take each individual cauliflower floret coated in the milk/flour mixture (allow any excess liquid to drip off in the large bowl), and place in the breadcrumb bowl. Roll the cauliflower in the breadcrumbs until completely coated on all sides. Place on the parchment lined baking sheet and repeat with the remaining cauliflower florets. Replenish the breadcrumb bowl as needed to minimize clumping of the dry breadcrumbs.</p><p class="line" itemprop="recipeInstructions">Once all the cauliflower florets are breaded, place in the oven and bake for 15-18 minutes until crispy and slightly golden brown on the outside.</p><p class="line" itemprop="recipeInstructions">In the meantime, make the sauce. Heat a sauce pan on low-medium heat. Whisk all the sauce ingredients above just until the butter is completely melted and the ingredients are combined. Turn the heat off and set aside.</p><p class="line" itemprop="recipeInstructions">Once the cauliflower is crispy and slightly golden, remove from the heat and toss a few at a time to completely coat in the sauce and place it back onto the same parchment paper.</p><p class="line" itemprop="recipeInstructions">If there is extra sauce remaining, drizzle it over the cauliflower with a spoon.</p><p class="line" itemprop="recipeInstructions">Place the cauliflower back in the oven for about 5-8 minutes.</p><p class="line" itemprop="recipeInstructions">Remove from the oven and serve with Vegan Cucumber Ranch! Store any leftovers in an airtight container in the fridge and re-heat at 375 degrees the following day!</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Calories: 94kcal<br/>Calories: 94kcal | Carbohydrates: 15g | Protein: 2g | Fat: 2g | Sodium: 376mg | Potassium: 62mg | Vitamin A: 105IU | Vitamin C: 9.7mg | Calcium: 44mg | Iron: 1mg</p>
     </div>
 </div>
+
 
 
 

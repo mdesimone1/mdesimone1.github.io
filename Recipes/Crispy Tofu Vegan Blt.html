@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Preheat the oven to 425 degrees(F).</p><p class="line">Start the aioli first. Put the grape tomatoes, onions and garlic on a sheet pan. Drizzle with the olive oil and sprinkle with a pinch of salt and pepper. Toss to coat.</p><p class="line">Spread out the veggies evenly. Then roast for 15-20 minutes or until the tomatoes burst and are starting to brown. Remove from the oven when they are done, but leave the oven on for the tofu.</p><p class="line">While the veggies roast, make the tofu. Slice the block of tofu into 4 even slices. Set aside.</p><p class="line">Then whisk together the non-dairy milk and red wine vinegar. Set aside while you mix the rest of the batter ingredients.</p><p class="line">In a large mixing bowl, whisk together the flour, cornstarch, salt and red pepper flakes. Then pour in the non-dairy milk and vinegar mixture and whisk until your wet batter is smooth.</p><p class="line">In a separate medium sized mixing bowl, add the panko and a pinch of salt and pepper.</p><p class="line">Take a slice of tofu, dip into the wet batter coating completely. Then put into the panko and coat all the sides completely.</p><p class="line">Place the tofu on a sheet pan lined with parchment paper. Repeat with all the tofu and place on the sheet pan. I like to spray the tofu with non-stick spray or drizzle with a little olive oil to help brown the tofu.</p><p class="line">Once the veggies are roasted and removed from the oven. Put the tofu into the oven. Bake for 15 minutes, flip the tofu and bake for another 15-20 minutes or until the tofu is brown and crispy.</p><p class="line">While the tofu bakes, let the veggies cool for a few minutes. Once they are room temperature, add the roasted veggies to a food processor with the remaining aioli ingredients and blend in the food processor until smooth. Taste and adjust seasonings. Chill in the fridge until ready to make the sandwiches.</p><p class="line">Now, you can prep the rest, warm your bread if you want and sauté the vegan bacon until crispy.</p><p class="line">Once the tofu is done, make the sandwiches. Spread the aioli on the top and bottom of the bread, then lay two slices of vegan bacon on the bottom, then a slice of tofu, more aioli, then lettuce. This recipe will make 4 sandwiches.</p><p class="line">Serve immediately.</p>
+            <p class="line" itemprop="recipeInstructions">Preheat the oven to 425 degrees(F).</p><p class="line" itemprop="recipeInstructions">Start the aioli first. Put the grape tomatoes, onions and garlic on a sheet pan. Drizzle with the olive oil and sprinkle with a pinch of salt and pepper. Toss to coat.</p><p class="line" itemprop="recipeInstructions">Spread out the veggies evenly. Then roast for 15-20 minutes or until the tomatoes burst and are starting to brown. Remove from the oven when they are done, but leave the oven on for the tofu.</p><p class="line" itemprop="recipeInstructions">While the veggies roast, make the tofu. Slice the block of tofu into 4 even slices. Set aside.</p><p class="line" itemprop="recipeInstructions">Then whisk together the non-dairy milk and red wine vinegar. Set aside while you mix the rest of the batter ingredients.</p><p class="line" itemprop="recipeInstructions">In a large mixing bowl, whisk together the flour, cornstarch, salt and red pepper flakes. Then pour in the non-dairy milk and vinegar mixture and whisk until your wet batter is smooth.</p><p class="line" itemprop="recipeInstructions">In a separate medium sized mixing bowl, add the panko and a pinch of salt and pepper.</p><p class="line" itemprop="recipeInstructions">Take a slice of tofu, dip into the wet batter coating completely. Then put into the panko and coat all the sides completely.</p><p class="line" itemprop="recipeInstructions">Place the tofu on a sheet pan lined with parchment paper. Repeat with all the tofu and place on the sheet pan. I like to spray the tofu with non-stick spray or drizzle with a little olive oil to help brown the tofu.</p><p class="line" itemprop="recipeInstructions">Once the veggies are roasted and removed from the oven. Put the tofu into the oven. Bake for 15 minutes, flip the tofu and bake for another 15-20 minutes or until the tofu is brown and crispy.</p><p class="line" itemprop="recipeInstructions">While the tofu bakes, let the veggies cool for a few minutes. Once they are room temperature, add the roasted veggies to a food processor with the remaining aioli ingredients and blend in the food processor until smooth. Taste and adjust seasonings. Chill in the fridge until ready to make the sandwiches.</p><p class="line" itemprop="recipeInstructions">Now, you can prep the rest, warm your bread if you want and sauté the vegan bacon until crispy.</p><p class="line" itemprop="recipeInstructions">Once the tofu is done, make the sandwiches. Spread the aioli on the top and bottom of the bread, then lay two slices of vegan bacon on the bottom, then a slice of tofu, more aioli, then lettuce. This recipe will make 4 sandwiches.</p><p class="line" itemprop="recipeInstructions">Serve immediately.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Calories: 582kcal | Carbohydrates: 62g | Protein: 18g | Fat: 42g | Saturated Fat: 5g | Polyunsaturated Fat: 2g | Monounsaturated Fat: 3g | Sodium: 1208mg | Potassium: 239mg | Fiber: 3g | Sugar: 4g | Vitamin A: 473IU | Vitamin C: 9mg | Calcium: 148mg | Iron: 3mg</p>
     </div>
 </div>
+
 
 
 

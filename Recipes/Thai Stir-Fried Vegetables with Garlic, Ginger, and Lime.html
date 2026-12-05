@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Gather the ingredients.</p><p class="line">In a large cup or small bowl, combine coconut milk, fish sauce, lime juice, chili flakes, and brown sugar, stirring well to dissolve the sugar. Taste-test, keeping in mind that the first taste should be spicy-salty, followed by sweetness and the rich taste of the coconut milk.</p><p class="line">Adjust these flavors to suit your taste, adding more lime juice if too sweet or salty (note that it will be less salty when combined with the vegetables).</p><p class="line">Warm a wok or large frying pan over medium-high heat.</p><p class="line">Add 2 tablespoons oil and swirl around, then add the shallots, garlic, galangal, and chili.</p><p class="line">Stir-fry 1 to 2 minutes, then add the carrot, mushrooms, optional cauliflower, and 1/4 of the stir-fry sauce. Continue stir-frying 2 to 3 minutes.</p><p class="line">Add the broccoli and red pepper plus enough stir-fry sauce to gently simmer vegetables (about 2 minutes). This is meant to be a &quot;saucy&quot; stir-fry that is never dry so the sauce can flavor the rice or noodles it is served with.</p><p class="line">Finally, add the bok choy or Chinese cabbage. Add more of the stir-fry sauce as needed, almost enough to just cover vegetables in sauce. Simmer until bok choy or cabbage is cooked but still bright green with some crispness (2 to 3 minutes more).</p><p class="line">Remove from heat and taste-test. If not salty enough, add a little more fish or soy sauce. If too salty or sweet, add a squeeze of lime juice. Add more sugar or chili if desired.</p><p class="line">Top with fresh basil and serve over Thai jasmine rice or Thai coconut rice.</p>
+            <p class="line" itemprop="recipeInstructions">Gather the ingredients.</p><p class="line" itemprop="recipeInstructions">In a large cup or small bowl, combine coconut milk, fish sauce, lime juice, chili flakes, and brown sugar, stirring well to dissolve the sugar. Taste-test, keeping in mind that the first taste should be spicy-salty, followed by sweetness and the rich taste of the coconut milk.</p><p class="line" itemprop="recipeInstructions">Adjust these flavors to suit your taste, adding more lime juice if too sweet or salty (note that it will be less salty when combined with the vegetables).</p><p class="line" itemprop="recipeInstructions">Warm a wok or large frying pan over medium-high heat.</p><p class="line" itemprop="recipeInstructions">Add 2 tablespoons oil and swirl around, then add the shallots, garlic, galangal, and chili.</p><p class="line" itemprop="recipeInstructions">Stir-fry 1 to 2 minutes, then add the carrot, mushrooms, optional cauliflower, and 1/4 of the stir-fry sauce. Continue stir-frying 2 to 3 minutes.</p><p class="line" itemprop="recipeInstructions">Add the broccoli and red pepper plus enough stir-fry sauce to gently simmer vegetables (about 2 minutes). This is meant to be a &quot;saucy&quot; stir-fry that is never dry so the sauce can flavor the rice or noodles it is served with.</p><p class="line" itemprop="recipeInstructions">Finally, add the bok choy or Chinese cabbage. Add more of the stir-fry sauce as needed, almost enough to just cover vegetables in sauce. Simmer until bok choy or cabbage is cooked but still bright green with some crispness (2 to 3 minutes more).</p><p class="line" itemprop="recipeInstructions">Remove from heat and taste-test. If not salty enough, add a little more fish or soy sauce. If too salty or sweet, add a squeeze of lime juice. Add more sugar or chili if desired.</p><p class="line" itemprop="recipeInstructions">Top with fresh basil and serve over Thai jasmine rice or Thai coconut rice.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Guidelines (per serving)<br/>295 Calories 12g Fat 44g Carbs 11g Protein<br/>Nutrition Facts<br/>Servings: 4 to 6 servings<br/>Amount per serving<br/>Calories 295<br/>% Daily Value*<br/>Total Fat 12g 16%<br/>Saturated Fat 6g 32%<br/>Cholesterol 0mg 0%<br/>Sodium 741mg 32%<br/>Total Carbohydrate 44g 16%<br/>Dietary Fiber 11g 38%<br/>Protein 11g<br/>Calcium 219mg 17%<br/>*The % Daily Value (DV) tells you how much a nutrient in a food serving contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.</p>
     </div>
 </div>
+
 
 
 

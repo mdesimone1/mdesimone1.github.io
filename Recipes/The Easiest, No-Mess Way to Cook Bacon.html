@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -179,7 +238,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Baking rack (Optional: Cooking the bacon on a rack makes the bacon crisper, and lets the grease drip off the bacon as it cooks. If you go the rack route, you should still line your baking pan with foil to make cleanup easy.)</p><p class="line">Line a large baking sheet with aluminum foil, making sure the pan is completely covered. Check that the foil extends up the sides of the pan so it captures all the bacon grease and cleanup is easier.</p><p class="line">Arrange the bacon strips on the prepared baking sheet, or on the rack if you&apos;re using one. It&apos;s okay to overlap slices slightly because the bacon will shrink as it bakes. Place the pan in the cold oven.</p><p class="line">Heat the oven to 425 degrees F (220 degrees C). Cook the bacon, as the oven comes up to temperature, for 14 minutes, or until it&apos;s cooked to your liking. No need to flip the bacon over during cooking.</p><p class="line">Transfer cooked bacon to paper towel-lined plates. Let it cool for 5 minutes for the bacon to crisp.</p><p class="line">Method 2: Preheat Your Oven</p><p class="line">Prepare your baking pan as above, but turn your oven on to 400 degrees F (205 degrees C) first, while you&apos;re prepping. When the oven is heated, put the pan in and bake for 10 to 20 minutes, or until the bacon is cooked the way you like it. Remove it from the oven and let the bacon drain on paper towels before serving.</p><p class="line">Notes From Home Cooks</p><p class="line">No baking rack? No problem. Line the baking sheet, then crumple up some more foil and lay the bacon on that to hold it up out of the grease. If you can spare a minute or two, you can make neat accordion folds in the foil instead.</p><p class="line">Your baking time may differ. How long does the bacon cook in the oven? Well, that depends. No two ovens bake at exactly the same temperature. You&apos;ll probably need to test this method a couple of times to find the right time/temperature that works for you.</p><p class="line">Prevent oven splatters. This from Cindy Capps Lepp: Lay a layer of foil over the bacon; this will keep grease from spitting all over the oven. Remove the foil for the last few minutes of cooking for &quot;final crisping.&quot;</p><p class="line">Cleanup is a snap. As if we need another reason for making bacon in the oven. Just let the bacon grease cool in the pan, then roll up the aluminum foil and toss it.</p><p class="line">Check out our Bacon Recipes and our collection of Breakfast Bacon Recipes.</p>
+            <p class="line" itemprop="recipeInstructions">Baking rack (Optional: Cooking the bacon on a rack makes the bacon crisper, and lets the grease drip off the bacon as it cooks. If you go the rack route, you should still line your baking pan with foil to make cleanup easy.)</p><p class="line" itemprop="recipeInstructions">Line a large baking sheet with aluminum foil, making sure the pan is completely covered. Check that the foil extends up the sides of the pan so it captures all the bacon grease and cleanup is easier.</p><p class="line" itemprop="recipeInstructions">Arrange the bacon strips on the prepared baking sheet, or on the rack if you&apos;re using one. It&apos;s okay to overlap slices slightly because the bacon will shrink as it bakes. Place the pan in the cold oven.</p><p class="line" itemprop="recipeInstructions">Heat the oven to 425 degrees F (220 degrees C). Cook the bacon, as the oven comes up to temperature, for 14 minutes, or until it&apos;s cooked to your liking. No need to flip the bacon over during cooking.</p><p class="line" itemprop="recipeInstructions">Transfer cooked bacon to paper towel-lined plates. Let it cool for 5 minutes for the bacon to crisp.</p><p class="line" itemprop="recipeInstructions">Method 2: Preheat Your Oven</p><p class="line" itemprop="recipeInstructions">Prepare your baking pan as above, but turn your oven on to 400 degrees F (205 degrees C) first, while you&apos;re prepping. When the oven is heated, put the pan in and bake for 10 to 20 minutes, or until the bacon is cooked the way you like it. Remove it from the oven and let the bacon drain on paper towels before serving.</p><p class="line" itemprop="recipeInstructions">Notes From Home Cooks</p><p class="line" itemprop="recipeInstructions">No baking rack? No problem. Line the baking sheet, then crumple up some more foil and lay the bacon on that to hold it up out of the grease. If you can spare a minute or two, you can make neat accordion folds in the foil instead.</p><p class="line" itemprop="recipeInstructions">Your baking time may differ. How long does the bacon cook in the oven? Well, that depends. No two ovens bake at exactly the same temperature. You&apos;ll probably need to test this method a couple of times to find the right time/temperature that works for you.</p><p class="line" itemprop="recipeInstructions">Prevent oven splatters. This from Cindy Capps Lepp: Lay a layer of foil over the bacon; this will keep grease from spitting all over the oven. Remove the foil for the last few minutes of cooking for &quot;final crisping.&quot;</p><p class="line" itemprop="recipeInstructions">Cleanup is a snap. As if we need another reason for making bacon in the oven. Just let the bacon grease cool in the pan, then roll up the aluminum foil and toss it.</p><p class="line" itemprop="recipeInstructions">Check out our Bacon Recipes and our collection of Breakfast Bacon Recipes.</p>
         </div>
     </div>
     
@@ -189,7 +248,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

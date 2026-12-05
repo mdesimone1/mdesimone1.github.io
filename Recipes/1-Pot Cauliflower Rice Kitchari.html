@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Add moong dal (or chana dal) to a large pot or skillet and cover with cool water. Soak overnight (or for 6 hours). Once soaked, rinse and drain. Set aside in strainer.</p><p class="line">Heat the same large pot or rimmed skillet over medium heat. Once hot, add oil (or water), cumin seed, mustard seed, ginger, serrano peppers, asafoetida*, and tomatoes. Sauté for a few minutes, stirring occasionally (see photo).</p><p class="line">Next, add moong dal and sauté for a few minutes, stirring occasionally. Then add water, clove (optional), and cardamom (optional). Increase heat and bring to a low boil. Then reduce heat to a simmer, cover, and cook until moong dal is tender – about 15-20 minutes.</p><p class="line">Add cauliflower rice, garam masala, cumin, turmeric, coconut aminos, and sea salt and stir to combine (see photo). Cover and cook until cauliflower rice is tender, about 10-15 minutes, stirring occasionally. If the mixture becomes too dry, add more water (you’re going for the texture in the photo).</p><p class="line">Add coconut milk at this time for creamier texture (optional). Taste and adjust flavor as needed, adding more salt for saltiness, coconut aminos for depth of flavor, cumin for smokiness, or garam masala for warming/clove flavor.</p><p class="line">Serve as is or over rice, greens, or roasted vegetables. We love this kitchari with roasted beets, sweet potatoes, cilantro, and this Tahini-Curry Paste Dressing.</p><p class="line">Store leftovers in the refrigerator up to 5 days or in the freezer up to 1 month. Reheat in the microwave or on the stovetop. Add more water or coconut milk if dry.</p>
+            <p class="line" itemprop="recipeInstructions">Add moong dal (or chana dal) to a large pot or skillet and cover with cool water. Soak overnight (or for 6 hours). Once soaked, rinse and drain. Set aside in strainer.</p><p class="line" itemprop="recipeInstructions">Heat the same large pot or rimmed skillet over medium heat. Once hot, add oil (or water), cumin seed, mustard seed, ginger, serrano peppers, asafoetida*, and tomatoes. Sauté for a few minutes, stirring occasionally (see photo).</p><p class="line" itemprop="recipeInstructions">Next, add moong dal and sauté for a few minutes, stirring occasionally. Then add water, clove (optional), and cardamom (optional). Increase heat and bring to a low boil. Then reduce heat to a simmer, cover, and cook until moong dal is tender – about 15-20 minutes.</p><p class="line" itemprop="recipeInstructions">Add cauliflower rice, garam masala, cumin, turmeric, coconut aminos, and sea salt and stir to combine (see photo). Cover and cook until cauliflower rice is tender, about 10-15 minutes, stirring occasionally. If the mixture becomes too dry, add more water (you’re going for the texture in the photo).</p><p class="line" itemprop="recipeInstructions">Add coconut milk at this time for creamier texture (optional). Taste and adjust flavor as needed, adding more salt for saltiness, coconut aminos for depth of flavor, cumin for smokiness, or garam masala for warming/clove flavor.</p><p class="line" itemprop="recipeInstructions">Serve as is or over rice, greens, or roasted vegetables. We love this kitchari with roasted beets, sweet potatoes, cilantro, and this Tahini-Curry Paste Dressing.</p><p class="line" itemprop="recipeInstructions">Store leftovers in the refrigerator up to 5 days or in the freezer up to 1 month. Reheat in the microwave or on the stovetop. Add more water or coconut milk if dry.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>Calories: 222<br/>Carbohydrates: 31.5 g<br/>Protein: 11.6 g<br/>Fat: 5.9 g<br/>Saturated Fat: 4.3 g<br/>Polyunsaturated Fat: 0.19 g<br/>Monounsaturated Fat: 0.54 g<br/>Trans Fat: 0 g<br/>Cholesterol: 0 mg<br/>Sodium: 311 mg<br/>Potassium: 188 mg<br/>Fiber: 5.9 g<br/>Sugar: 4.6 g<br/>Vitamin A: 460 IU<br/>Vitamin C: 28.13 mg<br/>Calcium: 45.26 mg<br/>Iron: 3.01 mg</p>
     </div>
 </div>
+
 
 
 

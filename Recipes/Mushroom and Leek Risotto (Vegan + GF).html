@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">In a small saucepan, heat vegetable broth over medium heat. Once simmering, reduce heat to low to keep warm.</p><p class="line">In the meantime, heat a large saucepan over medium heat. Once hot, add half the olive oil (1 Tbsp as original recipe is written // adjust if altering number of servings) and mushrooms. Season with a pinch each salt and pepper and sauté until tender and slightly browned – 3-4 minutes – stirring frequently. Remove from pan and set aside in a small dish.</p><p class="line">Heat the same large saucepan over medium heat once more. Once hot, add remaining olive oil (1 Tbsp as original recipe is written // adjust if altering number of servings) and leeks. Sauté for 1-2 minutes, or until softened and very slightly browned.</p><p class="line">Add arborio rice, and cook for 1 minute, stirring occasionally to coat.</p><p class="line">Add dry white wine and stir gently. Cook for 1-2 minutes, or until the liquid is absorbed.</p><p class="line">Using a ladle, add warmed vegetable stock 1/2 cup (120 ml) at a time, stirring almost constantly, giving the risotto little breaks to come back to a simmer. The heat should be medium, and there should always be a slight simmer. You want the mixture to be cooking but not boiling, or it will get gummy and cook too fast.</p><p class="line">Continue to add vegetable stock, stirring to incorporate, until the rice is &apos;al dente&apos; – cooked through but still has a slight bite. This whole process should only take 15-20 minutes (time based on original recipe // adjust if altering number of servings).</p><p class="line">Once the rice is cooked through and al dente, remove from heat and add vegan butter (optional), vegan parmesan cheese, and most of the cooked mushrooms from earlier, reserving a few for serving. Stir to coat.</p><p class="line">Taste and adjust flavor as needed, adding a pinch of salt and pepper to taste or more vegan parmesan to enhance the cheesiness.</p><p class="line">To serve, divide between serving bowls and top with remaining mushrooms, additional vegan parmesan cheese, and a sprinkle of parsley (optional).</p><p class="line">Best when fresh, though leftovers will keep covered in the refrigerator for 2-3 days.</p>
+            <p class="line" itemprop="recipeInstructions">In a small saucepan, heat vegetable broth over medium heat. Once simmering, reduce heat to low to keep warm.</p><p class="line" itemprop="recipeInstructions">In the meantime, heat a large saucepan over medium heat. Once hot, add half the olive oil (1 Tbsp as original recipe is written // adjust if altering number of servings) and mushrooms. Season with a pinch each salt and pepper and sauté until tender and slightly browned – 3-4 minutes – stirring frequently. Remove from pan and set aside in a small dish.</p><p class="line" itemprop="recipeInstructions">Heat the same large saucepan over medium heat once more. Once hot, add remaining olive oil (1 Tbsp as original recipe is written // adjust if altering number of servings) and leeks. Sauté for 1-2 minutes, or until softened and very slightly browned.</p><p class="line" itemprop="recipeInstructions">Add arborio rice, and cook for 1 minute, stirring occasionally to coat.</p><p class="line" itemprop="recipeInstructions">Add dry white wine and stir gently. Cook for 1-2 minutes, or until the liquid is absorbed.</p><p class="line" itemprop="recipeInstructions">Using a ladle, add warmed vegetable stock 1/2 cup (120 ml) at a time, stirring almost constantly, giving the risotto little breaks to come back to a simmer. The heat should be medium, and there should always be a slight simmer. You want the mixture to be cooking but not boiling, or it will get gummy and cook too fast.</p><p class="line" itemprop="recipeInstructions">Continue to add vegetable stock, stirring to incorporate, until the rice is &apos;al dente&apos; – cooked through but still has a slight bite. This whole process should only take 15-20 minutes (time based on original recipe // adjust if altering number of servings).</p><p class="line" itemprop="recipeInstructions">Once the rice is cooked through and al dente, remove from heat and add vegan butter (optional), vegan parmesan cheese, and most of the cooked mushrooms from earlier, reserving a few for serving. Stir to coat.</p><p class="line" itemprop="recipeInstructions">Taste and adjust flavor as needed, adding a pinch of salt and pepper to taste or more vegan parmesan to enhance the cheesiness.</p><p class="line" itemprop="recipeInstructions">To serve, divide between serving bowls and top with remaining mushrooms, additional vegan parmesan cheese, and a sprinkle of parsley (optional).</p><p class="line" itemprop="recipeInstructions">Best when fresh, though leftovers will keep covered in the refrigerator for 2-3 days.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>Calories: 373<br/>Carbohydrates: 47.3 g<br/>Protein: 11.1 g<br/>Fat: 14.4 g<br/>Saturated Fat: 2.9 g<br/>Trans Fat: 0 g<br/>Cholesterol: 0 mg<br/>Sodium: 836 mg<br/>Fiber: 2.9 g<br/>Sugar: 2.8 g</p>
     </div>
 </div>
+
 
 
 

@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Heat a large saucepan over medium heat. Once hot, add oil (or water), onion, red pepper, garlic, and a large pinch of salt. Cook for 3-5 minutes, stirring frequently or until peppers and onions are softened.</p><p class="line">Add the tomatoes (with their juices), tomato paste, chili garlic sauce, peanut butter, coconut milk, and (rinsed, drained) chickpeas. Stir to combine. Add water to desired thickness — about 2 cups (480 ml // as original recipe is written).</p><p class="line">Bring to a simmer, then lower heat, cover, and continue cooking until slightly thickened and fragrant — about 15-20 minutes. Turn the heat down if it&apos;s boiling — you&apos;re looking for a low simmer.</p><p class="line">Taste and adjust seasonings as needed, adding salt to taste, additional peanut butter for depth of flavor and creaminess, chili garlic sauce for heat, or tomato paste for tomato flavor.</p><p class="line">Serve as a stew, over rice, or with naan or pita. For a lighter option, serve over cauliflower rice or a bed of raw or steamed broccoli (which happens to be our favorite). Basil and cilantro are delicious finishing touches.</p><p class="line">Store cooled leftovers covered in the refrigerator up to 3-4 days, or in the freezer up to 1 month. Reheat in the microwave or on the stovetop, adding more water or coconut milk to thin as needed.</p>
+            <p class="line" itemprop="recipeInstructions">Heat a large saucepan over medium heat. Once hot, add oil (or water), onion, red pepper, garlic, and a large pinch of salt. Cook for 3-5 minutes, stirring frequently or until peppers and onions are softened.</p><p class="line" itemprop="recipeInstructions">Add the tomatoes (with their juices), tomato paste, chili garlic sauce, peanut butter, coconut milk, and (rinsed, drained) chickpeas. Stir to combine. Add water to desired thickness — about 2 cups (480 ml // as original recipe is written).</p><p class="line" itemprop="recipeInstructions">Bring to a simmer, then lower heat, cover, and continue cooking until slightly thickened and fragrant — about 15-20 minutes. Turn the heat down if it&apos;s boiling — you&apos;re looking for a low simmer.</p><p class="line" itemprop="recipeInstructions">Taste and adjust seasonings as needed, adding salt to taste, additional peanut butter for depth of flavor and creaminess, chili garlic sauce for heat, or tomato paste for tomato flavor.</p><p class="line" itemprop="recipeInstructions">Serve as a stew, over rice, or with naan or pita. For a lighter option, serve over cauliflower rice or a bed of raw or steamed broccoli (which happens to be our favorite). Basil and cilantro are delicious finishing touches.</p><p class="line" itemprop="recipeInstructions">Store cooled leftovers covered in the refrigerator up to 3-4 days, or in the freezer up to 1 month. Reheat in the microwave or on the stovetop, adding more water or coconut milk to thin as needed.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p>Calories: 495 Fat: 31.7g Saturated fat: 10.2g Sodium: 363mg Potassium: 917mg Carbohydrates: 41.3g Fiber: 11g Sugar: 14.5g Protein: 16.5g Calcium: 100mg Iron: 2.2mg</p>
     </div>
 </div>
+
 
 
 

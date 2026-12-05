@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -165,7 +224,7 @@
         <div class="ingredientsbox">
             <h3 class="subhead">Ingredients</h3>
             <div class="ingredients text">
-                <p class="line" itemprop="recipeIngredient"><strong>2</strong> sheets frozen puff pastry</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> eggs, at room temperature</p><p class="line" itemprop="recipeIngredient"><strong>8</strong> ounces herbed goat cheese, at room temperature</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> ounce (about 3/4 cup grated) Pecorino Romano cheese</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> pound asparagus, trimmed and peeled as needed</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon vegetable oil</p><p class="line" itemprop="recipeIngredient"><strong>1/4</strong> teaspoon kosher salt</p><p class="line" itemprop="recipeIngredient">Zest of 1 lemon</p>
+                <p class="line" itemprop="recipeIngredient"><strong>2</strong> sheets frozen puff pastry</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> eggs, at room temperature</p><p class="line" itemprop="recipeIngredient"><strong>8</strong> ounces herbed goat cheese, at room temperature</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> ounce (about 3/4 cup grated) Pecorino Romano cheese</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> pound asparagus, trimmed and peeled as needed</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon vegetable oil</p><p class="line" itemprop="recipeIngredient"><strong>1/4</strong> teaspoon kosher salt</p><p class="line" itemprop="recipeIngredient">Zest of 1 lemon</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> Tablespoon lemon juice</p>
             </div>
         </div>
         
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line"><strong>Preheat the oven and thaw the pastry:</strong></p><p class="line">Place a cookie sheet on a rack in the center of the oven. Heat oven to 400˚F or according to puff pastry package instructions. Remove puff pastry from freezer and let stand at room temperature while you make the filling.</p><p class="line"><strong>Make the filling:</strong></p><p class="line">Zest the lemon into a small bowl and set the zest aside. You will use it later. In a medium bowl, beat 1 egg with the goat cheese, Pecorino Romano cheese, and 1 tablespoon freshly squeezed lemon juice.</p><p class="line"><strong>Create the tart shell:</strong></p><p class="line">When the pastry is pliable enough to work with, generally after 20 to 30 minutes, unfold both sheets on a sheet of parchment paper. Overlap ends by 1 inch, forming 1 long rectangle (about 17 inches x 9 inches); press together to seal.</p><p class="line">Beat the remaining egg with 1 teaspoon water, then brush a 1-inch rim of egg wash around the pastry rectangle.</p><p class="line">Fold edges inward and press to create a 1-inch border. This acts as a “glue” and creates a picture frame effect. Use additional egg wash to seal corners where they overlap. Brush top of folded rim with egg wash.</p><p class="line"><strong>Top the tart:</strong></p><p class="line">Spread the goat cheese mixture inside the pastry border. Toss the asparagus with the oil and salt, then arrange in a single layer on top of the cheese. If you want to get fancy, feel free to play with the arrangement of your asparagus.</p><p class="line">Remove the hot cookie sheet from the oven and add the parchment with the tart; return the cookie sheet to the oven. Bake the tart until golden brown and flaky, 30 to 35 minutes.</p><p class="line"><strong>Serve:</strong></p><p class="line">Sprinkle the lemon zest over the asparagus and then cut the tart into triangles or squares. Serve immediately or let cool on a rack and serve at room temperature.</p>
+            <p class="line" itemprop="recipeInstructions"><strong>Preheat the oven and thaw the pastry:</strong></p><p class="line" itemprop="recipeInstructions">Place a cookie sheet on a rack in the center of the oven. Heat oven to 400˚F or according to puff pastry package instructions. Remove puff pastry from freezer and let stand at room temperature while you make the filling.</p><p class="line" itemprop="recipeInstructions"><strong>Make the filling:</strong></p><p class="line" itemprop="recipeInstructions">Zest the lemon into a small bowl and set the zest aside. You will use it later. In a medium bowl, beat 1 egg with the goat cheese, Pecorino Romano cheese, and 1 tablespoon freshly squeezed lemon juice.</p><p class="line" itemprop="recipeInstructions"><strong>Create the tart shell:</strong></p><p class="line" itemprop="recipeInstructions">When the pastry is pliable enough to work with, generally after 20 to 30 minutes, unfold both sheets on a sheet of parchment paper. Overlap ends by 1 inch, forming 1 long rectangle (about 17 inches x 9 inches); press together to seal.</p><p class="line" itemprop="recipeInstructions">Beat the remaining egg with 1 teaspoon water, then brush a 1-inch rim of egg wash around the pastry rectangle.</p><p class="line" itemprop="recipeInstructions">Fold edges inward and press to create a 1-inch border. This acts as a “glue” and creates a picture frame effect. Use additional egg wash to seal corners where they overlap. Brush top of folded rim with egg wash.</p><p class="line" itemprop="recipeInstructions"><strong>Top the tart:</strong></p><p class="line" itemprop="recipeInstructions">Spread the goat cheese mixture inside the pastry border. Toss the asparagus with the oil and salt, then arrange in a single layer on top of the cheese. If you want to get fancy, feel free to play with the arrangement of your asparagus.</p><p class="line" itemprop="recipeInstructions">Remove the hot cookie sheet from the oven and add the parchment with the tart; return the cookie sheet to the oven. Bake the tart until golden brown and flaky, 30 to 35 minutes.</p><p class="line" itemprop="recipeInstructions"><strong>Serve:</strong></p><p class="line" itemprop="recipeInstructions">Sprinkle the lemon zest over the asparagus and then cut the tart into triangles or squares. Serve immediately or let cool on a rack and serve at room temperature.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>(per serving)<br/>218 Calories 15g Fat 8g Carbs 13g Protein<br/>Nutrition Facts<br/>Servings: 6<br/>Amount per serving<br/>Calories 218<br/>% Daily Value*<br/>Total Fat 15g 20%<br/>Saturated Fat 7g 37%<br/>Cholesterol 84mg 28%<br/>Sodium 352mg 15%<br/>Total Carbohydrate 8g 3%<br/>Dietary Fiber 2g 6%<br/>Total Sugars 1g<br/>Protein 13g<br/>Vitamin C 7mg 36%<br/>Calcium 132mg 10%<br/>Iron 2mg 11%<br/>Potassium 214mg 5%<br/>*The % Daily Value (DV) tells you how much a nutrient in a food serving contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.</p>
     </div>
 </div>
+
 
 
 

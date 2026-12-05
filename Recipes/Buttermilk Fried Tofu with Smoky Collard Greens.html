@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -110,7 +169,7 @@
         
         <div class="photobox">
             
-            <a href="https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fimagesvc.meredithcorp.io%2Fv3%2Fmm%2Fimage%3Furl%3Dhttps%253A%252F%252Fstatic.onecms.io%252Fwp-content%252Fuploads%252Fsites%252F44%252F2019%252F09%252F06%252F7010612.jpg&q=85">
+            <a href="https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fimagesvc.meredithcorp.io%2Fv3%2Fmm%2Fimage%3Furl%3Dhttps%253A%252F%252Fstatic.onecms.io%252Fwp-content%252Fuploads%252Fsites%252F44%252F2019%252F09%252F06%252F7010612.jpg&amp;q=85">
                 <img src="Images/FB3D6618-CBE3-4523-A0BD-B072ECD572B8/013C6BC0-1B31-4CDB-8118-74A6C0987DFC.jpg" itemprop="image" class="photo photoswipe"/>
             </a>
             
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Heat 1 tablespoon oil in a large pot over medium heat. Add collards and water; cover and cook, stirring occasionally, until soft and wilted, about 8 minutes. Remove from heat and stir in vinegar, paprika and 1/2 teaspoon salt. Cover to keep warm.</p><p class="line">Meanwhile, cut tofu crosswise into 8 equal pieces. Blot with paper towels to remove excess water. Whisk buttermilk, garlic powder, onion powder and cayenne in a 7-by-11-inch baking dish. Add the tofu and turn to coat. Let stand, turning once, for 5 minutes.</p><p class="line">Place panko on a plate. Dredge the tofu in the panko, coating both sides.</p><p class="line">Heat 3 tablespoons oil in a large nonstick skillet over medium-high heat. Add the tofu and cook until brown and crispy on one side, 4 to 5 minutes. Turn the tofu over and drizzle in the remaining 2 tablespoons oil. Cook until browned on the other side, about 4 minutes more.</p><p class="line">Sprinkle the tofu with the remaining 1/4 teaspoon salt and serve with the collards and hot honey, if desired.</p>
+            <p class="line" itemprop="recipeInstructions">Heat 1 tablespoon oil in a large pot over medium heat. Add collards and water; cover and cook, stirring occasionally, until soft and wilted, about 8 minutes. Remove from heat and stir in vinegar, paprika and 1/2 teaspoon salt. Cover to keep warm.</p><p class="line" itemprop="recipeInstructions">Meanwhile, cut tofu crosswise into 8 equal pieces. Blot with paper towels to remove excess water. Whisk buttermilk, garlic powder, onion powder and cayenne in a 7-by-11-inch baking dish. Add the tofu and turn to coat. Let stand, turning once, for 5 minutes.</p><p class="line" itemprop="recipeInstructions">Place panko on a plate. Dredge the tofu in the panko, coating both sides.</p><p class="line" itemprop="recipeInstructions">Heat 3 tablespoons oil in a large nonstick skillet over medium-high heat. Add the tofu and cook until brown and crispy on one side, 4 to 5 minutes. Turn the tofu over and drizzle in the remaining 2 tablespoons oil. Cook until browned on the other side, about 4 minutes more.</p><p class="line" itemprop="recipeInstructions">Sprinkle the tofu with the remaining 1/4 teaspoon salt and serve with the collards and hot honey, if desired.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>Per Serving: 366 calories; protein 16.5g; carbohydrates 20g; dietary fiber 7g; sugars 2.4g; fat 26.9g; saturated fat 3g; cholesterol 0.8mg; vitamin a iu 5858IU; vitamin c 40.3mg; folate 156.5mcg; calcium 569mg; iron 3.2mg; magnesium 68.8mg; potassium 414mg; sodium 517.8mg.</p>
     </div>
 </div>
+
 
 
 

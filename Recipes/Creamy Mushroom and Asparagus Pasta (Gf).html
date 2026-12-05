@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Heat a large skillet over medium-high heat. Once hot, add olive oil (1 Tbsp as original recipe is written), garlic (4 cloves as original recipe is written), mushrooms, and asparagus. Season with a healthy pinch each salt and pepper and stir.</p><p class="line">Sauté for 3-4 minutes, stirring frequently, until the mushrooms are slightly browned and the asparagus is tender. Remove from skillet and set aside. (If you prefer more tender asparagus, cook longer. If you prefer it with more bite, cook 2-3 minutes.)</p><p class="line">At this time, bring a large pot of water to a boil and season generously with sea salt. Add pasta and cook according to package instructions, then drain and set aside.</p><p class="line">Lower heat on the skillet to low and add olive oil (2 Tbsp as original recipe is written) and minced garlic (4 cloves as original recipe is written). Sauté for 2-3 minutes, then remove from heat and set aside.</p><p class="line">To a blender add remaining raw minced garlic (2 cloves as original recipe is written), sautéed garlic (4 cloves as original recipe is written), vegan cream cheese, almond milk, vegan parmesan cheese, nutritional yeast, lemon juice, red pepper flake, and another healthy pinch sea salt and black pepper.</p><p class="line">Blend until creamy and smooth, scraping down sides as needed. Taste and adjust flavor as needed, adding more vegan parmesan cheese or nutritional yeast for cheesiness, raw garlic for zing, red pepper flake for heat, lemon juice for acidity/brightness, or salt for saltiness. Mix once more and add back to skillet.</p><p class="line">Heat the sauce over medium heat to warm until slightly bubbly, then reduce heat to low to keep warm. Stir occasionally.</p><p class="line">Add cooked drained pasta directly to the sauce along with sautéed asparagus and mushrooms. Toss to coat and enjoy immediately with additional vegan parmesan cheese. Fresh parsley would also make a fresh, colorful garnish.</p><p class="line">Best when fresh, though leftovers keep in the refrigerator up to 3 days. Reheat in the microwave or on the stovetop, adding a bit of almond milk if it’s dried out.</p>
+            <p class="line" itemprop="recipeInstructions">Heat a large skillet over medium-high heat. Once hot, add olive oil (1 Tbsp as original recipe is written), garlic (4 cloves as original recipe is written), mushrooms, and asparagus. Season with a healthy pinch each salt and pepper and stir.</p><p class="line" itemprop="recipeInstructions">Sauté for 3-4 minutes, stirring frequently, until the mushrooms are slightly browned and the asparagus is tender. Remove from skillet and set aside. (If you prefer more tender asparagus, cook longer. If you prefer it with more bite, cook 2-3 minutes.)</p><p class="line" itemprop="recipeInstructions">At this time, bring a large pot of water to a boil and season generously with sea salt. Add pasta and cook according to package instructions, then drain and set aside.</p><p class="line" itemprop="recipeInstructions">Lower heat on the skillet to low and add olive oil (2 Tbsp as original recipe is written) and minced garlic (4 cloves as original recipe is written). Sauté for 2-3 minutes, then remove from heat and set aside.</p><p class="line" itemprop="recipeInstructions">To a blender add remaining raw minced garlic (2 cloves as original recipe is written), sautéed garlic (4 cloves as original recipe is written), vegan cream cheese, almond milk, vegan parmesan cheese, nutritional yeast, lemon juice, red pepper flake, and another healthy pinch sea salt and black pepper.</p><p class="line" itemprop="recipeInstructions">Blend until creamy and smooth, scraping down sides as needed. Taste and adjust flavor as needed, adding more vegan parmesan cheese or nutritional yeast for cheesiness, raw garlic for zing, red pepper flake for heat, lemon juice for acidity/brightness, or salt for saltiness. Mix once more and add back to skillet.</p><p class="line" itemprop="recipeInstructions">Heat the sauce over medium heat to warm until slightly bubbly, then reduce heat to low to keep warm. Stir occasionally.</p><p class="line" itemprop="recipeInstructions">Add cooked drained pasta directly to the sauce along with sautéed asparagus and mushrooms. Toss to coat and enjoy immediately with additional vegan parmesan cheese. Fresh parsley would also make a fresh, colorful garnish.</p><p class="line" itemprop="recipeInstructions">Best when fresh, though leftovers keep in the refrigerator up to 3 days. Reheat in the microwave or on the stovetop, adding a bit of almond milk if it’s dried out.</p>
         </div>
     </div>
     
@@ -193,7 +252,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -202,6 +265,7 @@
         <p>Calories: 549<br/>Fat: 26.3g<br/>Saturated fat: 6.7g<br/>Sodium: 390mg<br/>Carbohydrates: 64g<br/>Fiber: 8.8g<br/>Sugar: 3.2g<br/>Protein: 14.6g</p>
     </div>
 </div>
+
 
 
 

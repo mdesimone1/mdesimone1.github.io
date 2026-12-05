@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Preheat oven to 325 degrees F (162 C) and line a baking sheet with parchment paper, ensuring it covers the entire surface and all the edges (to prevent spill over).</p><p class="line">Add quinoa, pecans, oats, chia seeds, coconut sugar, and salt (optional) to a mixing bowl – stir to combine.</p><p class="line">To a small saucepan, add coconut oil and maple syrup. Warm over medium-low heat for 2-3 minutes, stirring occasionally until the two are totally combined and there is no visible separation.</p><p class="line">Pour over the dry ingredients and stir to thoroughly combine and coat. Arrange on parchment-lined baking sheet and spread into an even layer with a metal spoon. Try to get it as even as possible, or the edges will burn and the center won’t crisp up (see photo).</p><p class="line">Bake for 15 minutes, then turn the pan around to ensure even browning. Bake 5-10 minutes more and watch carefully as to not burn. You’ll know it’s done when uniformly deep golden brown in color and very fragrant. The edges may appear to be getting too brown, but they’re just getting crisp and caramelized, so don’t be afraid of that!</p><p class="line">Let cool completely before breaking into bite-size pieces with a sharp knife or your fingers.</p><p class="line">Once completely cooled, store leftovers in a sealed bag or container at room temperature for 1 week or in the freezer for up to 1 month. This makes an excellent holiday dessert or gift!</p>
+            <p class="line" itemprop="recipeInstructions">Preheat oven to 325 degrees F (162 C) and line a baking sheet with parchment paper, ensuring it covers the entire surface and all the edges (to prevent spill over).</p><p class="line" itemprop="recipeInstructions">Add quinoa, pecans, oats, chia seeds, coconut sugar, and salt (optional) to a mixing bowl – stir to combine.</p><p class="line" itemprop="recipeInstructions">To a small saucepan, add coconut oil and maple syrup. Warm over medium-low heat for 2-3 minutes, stirring occasionally until the two are totally combined and there is no visible separation.</p><p class="line" itemprop="recipeInstructions">Pour over the dry ingredients and stir to thoroughly combine and coat. Arrange on parchment-lined baking sheet and spread into an even layer with a metal spoon. Try to get it as even as possible, or the edges will burn and the center won’t crisp up (see photo).</p><p class="line" itemprop="recipeInstructions">Bake for 15 minutes, then turn the pan around to ensure even browning. Bake 5-10 minutes more and watch carefully as to not burn. You’ll know it’s done when uniformly deep golden brown in color and very fragrant. The edges may appear to be getting too brown, but they’re just getting crisp and caramelized, so don’t be afraid of that!</p><p class="line" itemprop="recipeInstructions">Let cool completely before breaking into bite-size pieces with a sharp knife or your fingers.</p><p class="line" itemprop="recipeInstructions">Once completely cooled, store leftovers in a sealed bag or container at room temperature for 1 week or in the freezer for up to 1 month. This makes an excellent holiday dessert or gift!</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Calories: 157<br/>Carbohydrates: 17.2 g<br/>Protein: 2.9 g<br/>Fat: 9.6 g<br/>Saturated Fat: 3.1 g<br/>Trans Fat: 0 g<br/>Cholesterol: 0 mg<br/>Sodium: 25 mg<br/>Fiber: 2.4 g<br/>Sugar: 7.5 g</p>
     </div>
 </div>
+
 
 
 

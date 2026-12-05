@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Place the farro in a pot with the water and broth base. Stir well, cover, and bring to a boil over medium-high heat. Reduce the heat to medium, cook for 35 to 40 minutes, and drain any leftover liquid.</p><p class="line">Place the cannellini beans in a mixing bowl and mash slightly with a potato masher, until thick and lumpy. Mix in the cooked farro, onions, mushrooms, carrots, walnuts, oregano, chives, oats, bread crumbs, herbal seasoning, black pepper, turmeric, and sea salt, if desired. Combine the ingredients using clean hands, then add 2 to 3 tablespoons of the reserved bean liquid to make a thick yet moistened mixture that sticks together. Chill for about 1 hour.</p><p class="line">In a large skillet, heat 1 tablespoon of the olive oil over medium heat. Form patties out of ½ cup of the bean mixture with your hands, mashing the ingredients together so that they do not crumble. Carefully place 3 to 4 patties at a time into the hot oil and cook for 6 minutes on each side, turning carefully. Repeat, adding 1 tablespoon of olive oil to the skillet with each batch of patties, until all the patties are done.</p><p class="line">Serve each patty with 1 bun, 1 lettuce leaf, 2 tomato slices, and 2 avocado slices.</p>
+            <p class="line" itemprop="recipeInstructions">Place the farro in a pot with the water and broth base. Stir well, cover, and bring to a boil over medium-high heat. Reduce the heat to medium, cook for 35 to 40 minutes, and drain any leftover liquid.</p><p class="line" itemprop="recipeInstructions">Place the cannellini beans in a mixing bowl and mash slightly with a potato masher, until thick and lumpy. Mix in the cooked farro, onions, mushrooms, carrots, walnuts, oregano, chives, oats, bread crumbs, herbal seasoning, black pepper, turmeric, and sea salt, if desired. Combine the ingredients using clean hands, then add 2 to 3 tablespoons of the reserved bean liquid to make a thick yet moistened mixture that sticks together. Chill for about 1 hour.</p><p class="line" itemprop="recipeInstructions">In a large skillet, heat 1 tablespoon of the olive oil over medium heat. Form patties out of ½ cup of the bean mixture with your hands, mashing the ingredients together so that they do not crumble. Carefully place 3 to 4 patties at a time into the hot oil and cook for 6 minutes on each side, turning carefully. Repeat, adding 1 tablespoon of olive oil to the skillet with each batch of patties, until all the patties are done.</p><p class="line" itemprop="recipeInstructions">Serve each patty with 1 bun, 1 lettuce leaf, 2 tomato slices, and 2 avocado slices.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Per Serving: 354 calories, 11 g protein, 50 g carbohydrate, 15 g fat, 2 g saturated fat,<br/>11 g fiber, 6 g sugar, 378 mg sodium</p>
     </div>
 </div>
+
 
 
 

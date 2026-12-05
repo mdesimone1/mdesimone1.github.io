@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Remove and discard the first couple leaves of cabbage. Wash in cold water. Cut approx 1/4″ off the bottom of the head and place the whole head of cabbage in boiling water. Boil about 2 minutes. Peel off the softened leaves, using a pair of tongs. Continue the same process, peeling off the blanched layers of cabbage leaves as they soften. Set aside to cool briefly.</p><p class="line">Once cooled, cut each cabbage leaf into halves or thirds, removing any thick veins.</p><p class="line">Now prepare the rice stuffing mixture. In a large mixing bowl, combine the rice, shredded onions, chopped tomato, herbs, salt and pepper, spices, oil, 1/2 can of tomato sauce and 1/4 cup water. Mix together with a spoon.</p><p class="line">Lightly oil a large Dutch oven or heavy cooking pot. Line the bottom with the sliced onions and sliced tomatoes.</p><p class="line">Take a piece of cabbage and place on a flat surface, coarse side up. Add 1 tsp (more if leaves are larger) of the rice stuffing mixture at the end of the leaf closest to you (see photo). Roll up the leaf to completely enclose the stuffing. Repeat with the remaining cabbage.</p><p class="line">Layer the cabbage rolls, seam-side down, in the prepared Dutch oven/pot. Top with the remaining 1/2 can of tomato sauce, and about 1 1/2 to 1 3/4 cups of water (water should barely reach the top layer of cabbage rolls). Add a pinch more ground cumin.</p><p class="line">Top the cabbage rolls with a small plate. Cook on high heat for 5-7 minutes until the liquid reduces to half. Reduce the heat to low. Leaving the small plate in, and cover the pot with its own lid. Cook for 30 minutes, then remove the plate but cover with the lid only. Cook for another 15 minutes or until the liquid has been completely absorbed and the rice stuffing mixture is cooked through.</p><p class="line">If you’re not in a hurry, leave the cabbage rolls undisturbed before transferring to a serving platter or individual plates. Enjoy!</p>
+            <p class="line" itemprop="recipeInstructions">Remove and discard the first couple leaves of cabbage. Wash in cold water. Cut approx 1/4″ off the bottom of the head and place the whole head of cabbage in boiling water. Boil about 2 minutes. Peel off the softened leaves, using a pair of tongs. Continue the same process, peeling off the blanched layers of cabbage leaves as they soften. Set aside to cool briefly.</p><p class="line" itemprop="recipeInstructions">Once cooled, cut each cabbage leaf into halves or thirds, removing any thick veins.</p><p class="line" itemprop="recipeInstructions">Now prepare the rice stuffing mixture. In a large mixing bowl, combine the rice, shredded onions, chopped tomato, herbs, salt and pepper, spices, oil, 1/2 can of tomato sauce and 1/4 cup water. Mix together with a spoon.</p><p class="line" itemprop="recipeInstructions">Lightly oil a large Dutch oven or heavy cooking pot. Line the bottom with the sliced onions and sliced tomatoes.</p><p class="line" itemprop="recipeInstructions">Take a piece of cabbage and place on a flat surface, coarse side up. Add 1 tsp (more if leaves are larger) of the rice stuffing mixture at the end of the leaf closest to you (see photo). Roll up the leaf to completely enclose the stuffing. Repeat with the remaining cabbage.</p><p class="line" itemprop="recipeInstructions">Layer the cabbage rolls, seam-side down, in the prepared Dutch oven/pot. Top with the remaining 1/2 can of tomato sauce, and about 1 1/2 to 1 3/4 cups of water (water should barely reach the top layer of cabbage rolls). Add a pinch more ground cumin.</p><p class="line" itemprop="recipeInstructions">Top the cabbage rolls with a small plate. Cook on high heat for 5-7 minutes until the liquid reduces to half. Reduce the heat to low. Leaving the small plate in, and cover the pot with its own lid. Cook for 30 minutes, then remove the plate but cover with the lid only. Cook for another 15 minutes or until the liquid has been completely absorbed and the rice stuffing mixture is cooked through.</p><p class="line" itemprop="recipeInstructions">If you’re not in a hurry, leave the cabbage rolls undisturbed before transferring to a serving platter or individual plates. Enjoy!</p>
         </div>
     </div>
     
@@ -204,7 +263,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

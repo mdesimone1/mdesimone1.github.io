@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -181,7 +240,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Pierce several holes in skin of sweet potato with a fork. Microwave sweet potato on high power about 8 minutes or until tender. Plunge potato into a bowl of cold water (or, if you microwaved an extra sweet potato from the previous night’s dinner, simply use it as is).</p><p class="line">Meanwhile, cook frozen pasta in a large pot of rapidly boiling water according to package directions. Drain well and return to the pot.</p><p class="line">In small skillet, melt butter over medium heat. Add garlic and cook, stirring often, for 1 minute. Remove from heat.</p><p class="line">Peel sweet potato and mash it well in a medium bowl. Stir in garlic and enough milk to achieve the consistency of a thick sauce. Season with salt and pepper.</p><p class="line">Add sauce to cooked pasta in the pot. Stir in green peas and heat through. Garnish with parsley and serve right away.</p>
+            <p class="line" itemprop="recipeInstructions">Pierce several holes in skin of sweet potato with a fork. Microwave sweet potato on high power about 8 minutes or until tender. Plunge potato into a bowl of cold water (or, if you microwaved an extra sweet potato from the previous night’s dinner, simply use it as is).</p><p class="line" itemprop="recipeInstructions">Meanwhile, cook frozen pasta in a large pot of rapidly boiling water according to package directions. Drain well and return to the pot.</p><p class="line" itemprop="recipeInstructions">In small skillet, melt butter over medium heat. Add garlic and cook, stirring often, for 1 minute. Remove from heat.</p><p class="line" itemprop="recipeInstructions">Peel sweet potato and mash it well in a medium bowl. Stir in garlic and enough milk to achieve the consistency of a thick sauce. Season with salt and pepper.</p><p class="line" itemprop="recipeInstructions">Add sauce to cooked pasta in the pot. Stir in green peas and heat through. Garnish with parsley and serve right away.</p>
         </div>
     </div>
     
@@ -191,7 +250,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -200,6 +263,7 @@
         <p>Calories: 269<br/>Carbohydrate Content: 36 g<br/>Cholesterol Content: 17 mg<br/>Fat Content: 9 g<br/>Fiber Content: 5 g<br/>Protein Content: 12 g<br/>Saturated Fat Content: 3 g<br/>Sodium Content: 501 mg</p>
     </div>
 </div>
+
 
 
 

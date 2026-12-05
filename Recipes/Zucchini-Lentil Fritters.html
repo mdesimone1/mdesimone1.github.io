@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style type="text/css">
+            /* Shared styles */
+            body {
+                font-family: Helvetica, sans-serif;
+                font-size: 16.0px;
+                color: #34302e;
+                margin: 0.25in;
+            }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
+            .name {
+                font-size: 18.0px;
+                font-family: Helvetica, sans-serif;
+                font-weight: normal;
+                margin: 0 0 10px 0;
+            }
+            .categories {
+                color: #605D5D;
+                font-size: 14.0px;
+                font-family: Helvetica, sans-serif;
+                font-style: italic;
+            }
+            .rating {
+                color: #d10505;
+                font-size: 14.0px;
+            }
+            .metadata {
+                font-size: 14.0px;
+            }
+            .infobox p {
+                margin: 0;
+                line-height: 150%;
+            }
+            .subhead {
+                color: #d10505;
+                font-weight: bold;
+                font-size: 14.0px;
+                text-transform: uppercase;
+                margin: 10px 0;
+            }
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
+            .ingredients p {
+                margin: 4px 0;
+            }
+            /* To prevent nutrition/directions from getting too close
+               to ingredients */
+            .ingredients {
+                padding-bottom: 10px;
+            }
+            .clear {
+                clear:both;
+            }
+            a {
+                color: #4990E2;
+                text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
+            }
+            /* Full page specific styles */
+            .text {
+                line-height: 130%;
+            }
+            .photobox {
+                
+                float: left;
+                margin-right: 14px;
+                
+                
+            }
+            .photo {
+                max-width: 140.0px;
+                max-height: 140.0px;
+                width: auto;
+                height: auto;
+            }
+            
+            .inline-image {
+                max-width: 25%;
+                max-height: 25%;
+                width: auto;
+                height: auto;
+            }
+            .photoswipe {
+                border: 1px #dddddd solid;
+                cursor: pointer;
+            }
+            .pswp__caption__center {
+                text-align: center !important;
+            }
+            .recipe {
+                
+                page-break-after: always;
+                
+                
+            }
+            .recipe:first-child {
+                border-top: 0 none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Recipe -->
+<div class="recipe" itemscope itemtype="http://schema.org/Recipe" >
+    
+    <div class="infobox">
+
+        <!-- Image -->
+        
+        <div class="photobox">
+            
+            <a href="https://assets.bonappetit.com/photos/5d78570a1ea7810008b0af1d/16:9/w_5206,h_2928,c_limit/0919_HLY_Zucchini_Bhaji-16x9.jpg">
+                <img src="Images/AD52044C-408B-4390-99DE-E431F7193BC9/1DAE74B0-9300-42DA-AA87-1CFAE53E195A.jpg" itemprop="image" class="photo photoswipe"/>
+            </a>
+            
+            
+        </div>
+        
+
+        <!-- Name -->
+        <h1 itemprop="name" class="name">Zucchini-Lentil Fritters</h1>
+        
+        <!-- Info -->
+        
+        
+        <!-- Rating, categories -->
+        <p itemprop="aggregateRating" class="rating" value="0"></p>
+        
+        
+        <p class="metadata">
+        
+            <!-- Cook time, prep time, servings, difficulty -->
+            
+            <b>Servings: </b><span itemprop="recipeYield">4 servings</span>
+            
+
+            <!-- Source -->
+            
+                <b>Source: </b>
+                
+                    <a itemprop="url" href="https://www.bonappetit.com/recipe/zucchini-lentil-fritters-with-lemony-yogurt">
+                        <span itemprop="author">bonappetit.com</span>
+                    </a>
+                
+                
+            
+        </p>
+        
+        
+        
+        <div class="clear"></div>
+        
+
+    </div>
+    
+    <div class="left-column">
+
+        <!-- Ingredients -->
+        
+        <div class="ingredientsbox">
+            <h3 class="subhead">Ingredients</h3>
+            <div class="ingredients text">
+                <p class="line" itemprop="recipeIngredient"><strong>¾</strong> cup whole-milk yogurt</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> Tbsp. fresh lemon juice</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> tsp. sugar</p><p class="line" itemprop="recipeIngredient">Kosher salt</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> cup red lentils (masoor dal)</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> medium zucchini (about 5 oz.)</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> medium onion, thinly sliced</p><p class="line" itemprop="recipeIngredient"><strong>1¾</strong> tsp. kosher salt, divided, plus more</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> tsp. Kashmiri chile powder or ¼ tsp. cayenne pepper</p><p class="line" itemprop="recipeIngredient"><strong>¼</strong> tsp. ground turmeric</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> cup parsley leaves with tender stems</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> Tbsp. finely grated lemon zest</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> cup ghee or neutral vegetable oil</p>
+            </div>
+        </div>
+        
+        
+        <!-- Nutrition (in two-column mode it goes below the ingredients) -->
+        
+
+    </div>
+    
+    <div class="right-column">
+    
+    <!-- Description -->
+    
+
+    <!-- Directions -->
+    
+    <div class="directionsbox">
+        <h3 class="subhead">Directions</h3>
+        <div itemprop="recipeInstructions" class="directions text">
+            <p class="line" itemprop="recipeInstructions"><strong>Lemony Yogurt:</strong></p><p class="line" itemprop="recipeInstructions">Whisk yogurt, lemon juice, and sugar in a small bowl to combine. Season with salt and whisk again to combine.</p><p class="line" itemprop="recipeInstructions">Do Ahead: Yogurt can be made 1 day ahead. Cover and chill.</p><p class="line" itemprop="recipeInstructions"><strong>Fritters:</strong></p><p class="line" itemprop="recipeInstructions">Rinse lentils, then soak in 2 cups water at room temperature at least 1 hour and up to 12. Soaking the lentils for this long will make them super-plump and tender, which in turn makes them a lot easier to blend.</p><p class="line" itemprop="recipeInstructions">Meanwhile, trim ends of zucchini and cut crosswise into 3 pieces about 2&quot; long. Cut each piece lengthwise into ¼&quot;-thick planks. Stack a few planks and slice lengthwise into ¼&quot;-thick matchsticks (about the size of a skinny french fry). Transfer zucchini to a colander set in a medium bowl. Add onion and 1 tsp. salt to colander and toss to combine. Let zucchini and onion sit until about 1 Tbsp. liquid has released and the vegetables look wilted and soft, 30 minutes–2 hours (to maximize your downtime, do this while the lentils are soaking). Gently pat dry with paper towels to remove any excess moisture. The less moisture in the veggies, the less soggy your fritters will be, so be sure not to skip this step.</p><p class="line" itemprop="recipeInstructions">Drain lentils and transfer to a food processor. Add chile powder, turmeric, and ¾ tsp. salt. Pulse, scraping down sides, until a purée forms. Transfer to a medium bowl and add zucchini and onion mixture, parsley, and lemon zest. Toss well with a rubber spatula to combine (it will look like too much vegetables for the lentils, but that’s just what you want).</p><p class="line" itemprop="recipeInstructions">Heat ghee in a 10&quot; cast-iron skillet over medium-high until a small amount of batter added to the fat excitedly sizzles and sputters. Carefully drop ¼ cup batter into ghee, then flatten to a pancake with the back of a large metal spoon dipped into the hot ghee to prevent sticking. Repeat 3 times for a total of 4 fritters. Fry until deep golden brown on one side (look for the color of a well-fried falafel), about 3 minutes. Turn with a slotted spatula or large spoon and continue to fry until deep golden brown on the second side, about 3 minutes more. Transfer fritters to a wire rack set in a paper towel-lined baking sheet to drain. Season immediately with salt. Repeat with remaining batter (you should have 8–10 fritters).</p><p class="line" itemprop="recipeInstructions">Transfer fritters to a platter. Serve hot with lemony yogurt alongside.</p>
+        </div>
+    </div>
+    
+
+    <!-- Notes -->
+    
+
+    <!-- Nutrition (in regular mode it goes below the notes) -->
+    
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
+
+
+    
+    
+    </div>
+    
+    <div class="clear"></div>
+
+</div>
+
+
+
+
+
+    </body>
+</html>

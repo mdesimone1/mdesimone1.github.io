@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style type="text/css">
+            /* Shared styles */
+            body {
+                font-family: Helvetica, sans-serif;
+                font-size: 16.0px;
+                color: #34302e;
+                margin: 0.25in;
+            }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
+            .name {
+                font-size: 18.0px;
+                font-family: Helvetica, sans-serif;
+                font-weight: normal;
+                margin: 0 0 10px 0;
+            }
+            .categories {
+                color: #605D5D;
+                font-size: 14.0px;
+                font-family: Helvetica, sans-serif;
+                font-style: italic;
+            }
+            .rating {
+                color: #d10505;
+                font-size: 14.0px;
+            }
+            .metadata {
+                font-size: 14.0px;
+            }
+            .infobox p {
+                margin: 0;
+                line-height: 150%;
+            }
+            .subhead {
+                color: #d10505;
+                font-weight: bold;
+                font-size: 14.0px;
+                text-transform: uppercase;
+                margin: 10px 0;
+            }
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
+            .ingredients p {
+                margin: 4px 0;
+            }
+            /* To prevent nutrition/directions from getting too close
+               to ingredients */
+            .ingredients {
+                padding-bottom: 10px;
+            }
+            .clear {
+                clear:both;
+            }
+            a {
+                color: #4990E2;
+                text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
+            }
+            /* Full page specific styles */
+            .text {
+                line-height: 130%;
+            }
+            .photobox {
+                
+                float: left;
+                margin-right: 14px;
+                
+                
+            }
+            .photo {
+                max-width: 140.0px;
+                max-height: 140.0px;
+                width: auto;
+                height: auto;
+            }
+            
+            .inline-image {
+                max-width: 25%;
+                max-height: 25%;
+                width: auto;
+                height: auto;
+            }
+            .photoswipe {
+                border: 1px #dddddd solid;
+                cursor: pointer;
+            }
+            .pswp__caption__center {
+                text-align: center !important;
+            }
+            .recipe {
+                
+                page-break-after: always;
+                
+                
+            }
+            .recipe:first-child {
+                border-top: 0 none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Recipe -->
+<div class="recipe" itemscope itemtype="http://schema.org/Recipe" >
+    
+    <div class="infobox">
+
+        <!-- Image -->
+        
+        <div class="photobox">
+            
+            <a href="https://www.eatingwell.com/thmb/4wb2hoR21GaeuqD1MothHg3b2lE=/750x0/filters:no_upscale():max_bytes(150000):strip_icc()/EggplantBowlswithChickpeasTahiniRoastedRedPepperSauce-Hero-01-7e8016b16be148abbd61a528ab912cd1.jpg">
+                <img src="Images/ADDCD356-BCF1-40C9-8430-C4E6C358C729/FFDAC625-A1EC-4CDA-B3E7-77C605DBFC63.jpg" itemprop="image" class="photo photoswipe"/>
+            </a>
+            
+            
+        </div>
+        
+
+        <!-- Name -->
+        <h1 itemprop="name" class="name">Chickpea-Eggplant Bowls with Tahini</h1>
+        
+        <!-- Info -->
+        
+        
+        <!-- Rating, categories -->
+        <p itemprop="aggregateRating" class="rating" value="0"></p>
+        
+        
+        <p class="metadata">
+        
+            <!-- Cook time, prep time, servings, difficulty -->
+            
+            <b>Prep Time: </b><span itemprop="prepTime">45 mins</span>
+            
+            <b>Cook Time: </b><span itemprop="cookTime">50 mins</span>
+            
+            <b>Servings: </b><span itemprop="recipeYield">4</span>
+            
+
+            <!-- Source -->
+            
+                <b>Source: </b>
+                
+                    <a itemprop="url" href="https://www.eatingwell.com/chickpea-eggplant-bowls-with-tahini-11903639">
+                        <span itemprop="author">eatingwell.com</span>
+                    </a>
+                
+                
+            
+        </p>
+        
+        
+        
+        <div class="clear"></div>
+        
+
+    </div>
+    
+    <div class="left-column">
+
+        <!-- Ingredients -->
+        
+        <div class="ingredientsbox">
+            <h3 class="subhead">Ingredients</h3>
+            <div class="ingredients text">
+                <p class="line" itemprop="recipeIngredient"><strong>1</strong> (16.3-ounce) jar roasted red peppers, drained</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> cup chopped toasted walnuts, divided</p><p class="line" itemprop="recipeIngredient"><strong>5</strong> tablespoons extra-virgin olive oil, divided</p><p class="line" itemprop="recipeIngredient"><strong>3</strong> tablespoons lemon juice, divided</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> tablespoon no-salt-added tomato paste</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon Sriracha</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> medium cloves garlic, grated, divided</p><p class="line" itemprop="recipeIngredient"><strong>¾</strong> teaspoon smoked paprika, divided</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> teaspoon salt plus ⅛ teaspoon, divided</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> small eggplants (about 12 ounces each), unpeeled, cubed (1-inch)</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> teaspoon ground coriander</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> teaspoon ground pepper</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon Dijon mustard</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> (15-ounce) can no-salt-added chickpeas, rinsed</p><p class="line" itemprop="recipeIngredient"><strong>3</strong> cups loosely packed arugula</p><p class="line" itemprop="recipeIngredient"><strong>3</strong> tablespoons tahini</p><p class="line" itemprop="recipeIngredient"><strong>3</strong> tablespoons warm water</p><p class="line" itemprop="recipeIngredient"><strong>¼</strong> cup drained pickled red onions</p>
+            </div>
+        </div>
+        
+        
+        <!-- Nutrition (in two-column mode it goes below the ingredients) -->
+        
+
+    </div>
+    
+    <div class="right-column">
+    
+    <!-- Description -->
+    
+
+    <!-- Directions -->
+    
+    <div class="directionsbox">
+        <h3 class="subhead">Directions</h3>
+        <div itemprop="recipeInstructions" class="directions text">
+            <p class="line" itemprop="recipeInstructions">Place a large rimmed baking sheet on center oven rack; preheat to 475°F. Combine drained roasted peppers, ¾ cup walnuts, 1 tablespoon oil, 1 tablespoon lemon juice, 1 tablespoon tomato paste, 1 teaspoon Sriracha, half the grated garlic, ¼ teaspoon smoked paprika and ¼ teaspoon salt in a food processor. Process until smooth, about 1 minute, stopping to scrape down the sides as needed. Transfer to a medium bowl, cover and refrigerate.</p><p class="line" itemprop="recipeInstructions">Toss cubed eggplant with ½ teaspoon coriander, ½ teaspoon pepper, 3 tablespoons olive oil, ¼ teaspoon salt and the remaining ½ teaspoon smoked paprika in a large bowl. Spread in an even layer on the preheated baking sheet. (Reserve the bowl for later use; do not wipe clean.) Roast until tender and browned, about 15 minutes, flipping once. Without removing the pan, switch oven to broil; broil until lightly charred in spots, 4 to 5 minutes. Remove from oven.</p><p class="line" itemprop="recipeInstructions">Meanwhile, whisk 1 teaspoon mustard, 1 tablespoon lemon juice and the remaining 1 tablespoon oil in the reserved large bowl. Add rinsed chickpeas and 3 cups arugula; toss gently to coat.</p><p class="line" itemprop="recipeInstructions">In a small bowl, combine 3 tablespoons tahini, 3 tablespoons warm water and the remaining 1 tablespoon lemon juice, grated garlic and ⅛ teaspoon salt; whisk until smooth.</p><p class="line" itemprop="recipeInstructions">Photographer: Greg Dupree, Prop Stylist: Julia Bayless, Food Stylist: Chelsea Zimmer</p><p class="line" itemprop="recipeInstructions">To assemble, spoon about ⅓ cup red pepper sauce into each of 4 shallow bowls; spread with the back of a spoon. Top with the roasted eggplant and the chickpea-arugula mixture. Drizzle with tahini sauce (about 1½ tablespoons each) and top with ¼ cup pickled red onions and the remaining ¼ cup walnuts.</p>
+        </div>
+    </div>
+    
+
+    <!-- Notes -->
+    
+
+    <!-- Nutrition (in regular mode it goes below the notes) -->
+    
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
+
+
+    
+    
+    </div>
+    
+    <div class="clear"></div>
+
+</div>
+
+
+
+
+
+    </body>
+</html>

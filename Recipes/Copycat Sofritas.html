@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style type="text/css">
+            /* Shared styles */
+            body {
+                font-family: Helvetica, sans-serif;
+                font-size: 16.0px;
+                color: #34302e;
+                margin: 0.25in;
+            }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
+            .name {
+                font-size: 18.0px;
+                font-family: Helvetica, sans-serif;
+                font-weight: normal;
+                margin: 0 0 10px 0;
+            }
+            .categories {
+                color: #605D5D;
+                font-size: 14.0px;
+                font-family: Helvetica, sans-serif;
+                font-style: italic;
+            }
+            .rating {
+                color: #d10505;
+                font-size: 14.0px;
+            }
+            .metadata {
+                font-size: 14.0px;
+            }
+            .infobox p {
+                margin: 0;
+                line-height: 150%;
+            }
+            .subhead {
+                color: #d10505;
+                font-weight: bold;
+                font-size: 14.0px;
+                text-transform: uppercase;
+                margin: 10px 0;
+            }
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
+            .ingredients p {
+                margin: 4px 0;
+            }
+            /* To prevent nutrition/directions from getting too close
+               to ingredients */
+            .ingredients {
+                padding-bottom: 10px;
+            }
+            .clear {
+                clear:both;
+            }
+            a {
+                color: #4990E2;
+                text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
+            }
+            /* Full page specific styles */
+            .text {
+                line-height: 130%;
+            }
+            .photobox {
+                
+                float: left;
+                margin-right: 14px;
+                
+                
+            }
+            .photo {
+                max-width: 140.0px;
+                max-height: 140.0px;
+                width: auto;
+                height: auto;
+            }
+            
+            .inline-image {
+                max-width: 25%;
+                max-height: 25%;
+                width: auto;
+                height: auto;
+            }
+            .photoswipe {
+                border: 1px #dddddd solid;
+                cursor: pointer;
+            }
+            .pswp__caption__center {
+                text-align: center !important;
+            }
+            .recipe {
+                
+                page-break-after: always;
+                
+                
+            }
+            .recipe:first-child {
+                border-top: 0 none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Recipe -->
+<div class="recipe" itemscope itemtype="http://schema.org/Recipe" >
+    
+    <div class="infobox">
+
+        <!-- Image -->
+        
+        <div class="photobox">
+            
+            <a href="https://www.simplyrecipes.com/thmb/WmhdbI-TxekLyoLezA57h5lN4LA=/750x0/filters:no_upscale():max_bytes(150000):strip_icc()/Simply-Recipes-Copycat-Sofritas-LEAD-01-8652c6834185460a9ae40d2d5b2a839e.jpg">
+                <img src="Images/CC5CEF52-3FB3-420A-948A-580726C2BBFD/2EFD90D9-1ED3-4809-8221-76F0536225FB.jpg" itemprop="image" class="photo photoswipe"/>
+            </a>
+            
+            
+        </div>
+        
+
+        <!-- Name -->
+        <h1 itemprop="name" class="name">Copycat Sofritas</h1>
+        
+        <!-- Info -->
+        
+        
+        <!-- Rating, categories -->
+        <p itemprop="aggregateRating" class="rating" value="0"></p>
+        
+        
+        <p class="metadata">
+        
+            <!-- Cook time, prep time, servings, difficulty -->
+            
+            <b>Prep Time: </b><span itemprop="prepTime">15 mins</span>
+            
+            <b>Cook Time: </b><span itemprop="cookTime">12 mins</span>
+            
+            <b>Servings: </b><span itemprop="recipeYield">Servings 3 to 4 servings</span>
+            
+
+            <!-- Source -->
+            
+                <b>Source: </b>
+                
+                    <a itemprop="url" href="https://www.simplyrecipes.com/copycat-sofritas-recipe-7089673">
+                        <span itemprop="author">simplyrecipes.com</span>
+                    </a>
+                
+                
+            
+        </p>
+        
+        
+        
+        <div class="clear"></div>
+        
+
+    </div>
+    
+    <div class="left-column">
+
+        <!-- Ingredients -->
+        
+        <div class="ingredientsbox">
+            <h3 class="subhead">Ingredients</h3>
+            <div class="ingredients text">
+                <p class="line" itemprop="recipeIngredient"><strong>1</strong> (14-ounce) container extra firm or firm tofu</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> teaspoons canola or olive oil</p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> medium yellow onion, diced</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> small poblano pepper or 1 large jalapeño pepper, seeded and diced</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> cloves garlic, minced</p><p class="line" itemprop="recipeIngredient"><strong>1/4</strong> cup water, and more as needed</p><p class="line" itemprop="recipeIngredient"><strong>1 to 3</strong> chipotle peppers in adobo, finely chopped</p><p class="line" itemprop="recipeIngredient"><strong>3</strong> tablespoons adobo sauce (from the can)</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons tomato paste</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon ground cumin</p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> teaspoon salt, or to taste</p><p class="line" itemprop="recipeIngredient">Juice of 1/2 lime, or to taste</p>
+            </div>
+        </div>
+        
+        
+        <!-- Nutrition (in two-column mode it goes below the ingredients) -->
+        
+
+    </div>
+    
+    <div class="right-column">
+    
+    <!-- Description -->
+    
+
+    <!-- Directions -->
+    
+    <div class="directionsbox">
+        <h3 class="subhead">Directions</h3>
+        <div itemprop="recipeInstructions" class="directions text">
+            <p class="line" itemprop="recipeInstructions"><strong>Freeze the tofu and defrost:</strong></p><p class="line" itemprop="recipeInstructions">Drain the package of tofu and wrap the container in plastic wrap or transfer the tofu to an airtight container. Freeze for at least 4 hours. About an hour before cooking, set the tofu on the counter to thaw.</p><p class="line" itemprop="recipeInstructions">Cut the tofu into 4 equal squares and squeeze each square, one at a time, over the sink. Squeeze as much water out as you can; it’s okay if the tofu breaks up a bit.</p><p class="line" itemprop="recipeInstructions">Heat a large, nonstick skillet over medium heat. Once hot, crumble the tofu into the pan and spread out into an even layer. Brown the tofu without moving it for 2 to 3 minutes. Toss and continue to cook until the tofu is crumbly and golden brown on at least one side, another 2 minutes or so.</p><p class="line" itemprop="recipeInstructions"><strong>Sauté the vegetables:</strong></p><p class="line" itemprop="recipeInstructions">Heat the oil in a large skillet over medium heat. Once hot, add the onion and sauté until translucent, about 2 minutes. Add the poblano or jalapeño and garlic and sauté until softened, 2 to 3 more minutes.</p><p class="line" itemprop="recipeInstructions">Simply Recipes / Ciara Kehoe</p><p class="line" itemprop="recipeInstructions"><strong>Add the tofu and remaining ingredients:</strong></p><p class="line" itemprop="recipeInstructions">Add the tofu, water, chipotle peppers and sauce, tomato paste, and cumin and stir thoroughly to combine. Cook until the liquid has absorbed but the tofu is moist, 2 to 3 minutes. If the mixture becomes too dry, add more water a tablespoon at a time.</p><p class="line" itemprop="recipeInstructions">Season with salt and lime juice to taste.</p><p class="line" itemprop="recipeInstructions">Store leftover sofritas in an airtight container in the fridge for up to 4 days. Reheat in the microwave or in a nonstick skillet on the stovetop, adding a sprinkle of water if it is too dry.</p><p class="line" itemprop="recipeInstructions">Love the recipe? Leave us stars below!</p>
+        </div>
+    </div>
+    
+
+    <!-- Notes -->
+    
+    
+    <div class="notesbox">
+        <h3 class="subhead">Notes</h3>
+        <div itemprop="comment" class="notes text">
+            <p>You can thaw the tofu up to 24 hours beforehand. Simply transfer the frozen block from the freezer to the fridge.</p><p>Simply Recipes / Ciara Kehoe</p><p>Starting with fresh tofu? You can still make sofritas using this modified method. Drain the tofu; cut into 1/2-inch slices. Space out on 2 layers of paper towels and top with more paper towels. Use a baking sheet to gently press the tofu from the top, extracting most of the water.</p><p>Heat a nonstick skillet over medium heat and add a batch of tofu in a single layer. Cook until browned, about 5 minutes, then flip and brown the other side. Repeat with the remaining tofu. Let cool a few minutes, then crumble and proceed as written.</p><p>Remove the tofu to a plate and wipe out the skillet. Set it back over medium heat.</p>
+        </div>
+    </div>
+    
+    
+
+    <!-- Nutrition (in regular mode it goes below the notes) -->
+    
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+<div class="nutritionbox textbox">
+    <h3 class="subhead">Nutrition</h3>
+    <div itemprop="nutrition" class="nutrition text">
+        <p>(per serving)<br/>144 Calories 9g Fat 9g Carbs 11g Protein<br/>Nutrition Facts<br/>Servings: 3 to 4<br/>Amount per serving<br/>Calories 144<br/>% Daily Value*<br/>Total Fat 9g 11%<br/>Saturated Fat 1g 7%<br/>Cholesterol 0mg 0%<br/>Sodium 360mg 16%<br/>Total Carbohydrate 9g 3%<br/>Dietary Fiber 3g 10%<br/>Total Sugars 3g<br/>Protein 11g<br/>Vitamin C 19mg 93%<br/>Calcium 308mg 24%<br/>Iron 3mg 18%<br/>Potassium 367mg 8%<br/>*The % Daily Value (DV) tells you how much a nutrient in a food serving contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.</p>
+    </div>
+</div>
+
+
+
+
+    
+    
+    </div>
+    
+    <div class="clear"></div>
+
+</div>
+
+
+
+
+
+    </body>
+</html>

@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Add coconut oil to a large pot and place over medium high heat. Add in garlic, ginger, jalapeno, sweet potato, cauliflower, bell pepper, and carrots. Saute for 10 minutes, stirring frequently, until carrots start to soften.</p><p class="line">Next stir in curry powder, turmeric, cumin, cinnamon and salt.</p><p class="line">Add in coconut milk, tomato sauce, vegetarian broth and ground cashews. Stir until smooth.</p><p class="line">Gently add in tofu and stir. Simmer on low heat for 20 minutes or until sweet potatoes and carrots are fork tender. Serve immediately with cilantro.</p>
+            <p class="line" itemprop="recipeInstructions">Add coconut oil to a large pot and place over medium high heat. Add in garlic, ginger, jalapeno, sweet potato, cauliflower, bell pepper, and carrots. Saute for 10 minutes, stirring frequently, until carrots start to soften.</p><p class="line" itemprop="recipeInstructions">Next stir in curry powder, turmeric, cumin, cinnamon and salt.</p><p class="line" itemprop="recipeInstructions">Add in coconut milk, tomato sauce, vegetarian broth and ground cashews. Stir until smooth.</p><p class="line" itemprop="recipeInstructions">Gently add in tofu and stir. Simmer on low heat for 20 minutes or until sweet potatoes and carrots are fork tender. Serve immediately with cilantro.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>Calories: 342kcal<br/>Fat: 20.4g<br/>Saturated fat: 10.3g<br/>Carbohydrates: 26.2g<br/>Fiber: 6.8g<br/>Sugar: 8.6g<br/>Protein: 14.1g</p>
     </div>
 </div>
+
 
 
 

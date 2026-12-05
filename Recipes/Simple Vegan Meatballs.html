@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Preheat oven to 375 degrees F (190 C) and prepare flax egg in a small dish.</p><p class="line">In a large, deep skillet, sauté onion and garlic in 1/2 Tbsp olive oil (as original recipe is written // adjust if altering batch size) over medium heat until soft and translucent - about 3 minutes. Set aside.</p><p class="line">Add tempeh to food processor and pulse to break down. Then add sautéed garlic, onion, and remaining ingredients (except olive oil) and mix, scraping down sides as needed. You want it to form into a moldable “dough.”</p><p class="line">Taste and adjust seasonings as needed. The tempeh will come across as a little bitter, but once coated, baked and served with marinara it&apos;s not nearly as apparent.</p><p class="line">NOTE: Depending on how salty your vegan parmesan cheese is, you may need to add a little salt and pepper at this point. However, I didn’t find it necessary.</p><p class="line">Scoop out 1 Tbsp amounts of dough and roll into balls. At this time, heat the same skillet you used earlier to medium heat.</p><p class="line">Mix remaining bread crumbs and parmesan cheese together in a shallow dish. Add tempeh balls one or two at a time and roll to coat.</p><p class="line">Add enough olive oil to form a thin layer on the bottom of your hot skillet, then add your coated tempeh balls in two batches, as to not crowd the pan. Brown for about 5 minutes total, shaking the pan to roll them around to brown all sides.</p><p class="line">Add browned meatballs to a baking sheet and add to the oven to bake for about 15 minutes, or longer if desired for a crispier result.</p><p class="line">At this time, prep any pasta your want to serve with your meatballs, as well as your favorite marinara sauce (I love this pizza sauce).</p><p class="line">Once meatballs are deep golden brown and fairly firm to the touch, remove from oven.</p><p class="line">To serve, top cooked pasta with meatballs and pour over marinara sauce. Top with another sprinkle of vegan parmesan cheese and fresh parsley. Leftovers will keep in the fridge for up to a few days, though best when fresh.</p>
+            <p class="line" itemprop="recipeInstructions">Preheat oven to 375 degrees F (190 C) and prepare flax egg in a small dish.</p><p class="line" itemprop="recipeInstructions">In a large, deep skillet, sauté onion and garlic in 1/2 Tbsp olive oil (as original recipe is written // adjust if altering batch size) over medium heat until soft and translucent - about 3 minutes. Set aside.</p><p class="line" itemprop="recipeInstructions">Add tempeh to food processor and pulse to break down. Then add sautéed garlic, onion, and remaining ingredients (except olive oil) and mix, scraping down sides as needed. You want it to form into a moldable “dough.”</p><p class="line" itemprop="recipeInstructions">Taste and adjust seasonings as needed. The tempeh will come across as a little bitter, but once coated, baked and served with marinara it&apos;s not nearly as apparent.</p><p class="line" itemprop="recipeInstructions">NOTE: Depending on how salty your vegan parmesan cheese is, you may need to add a little salt and pepper at this point. However, I didn’t find it necessary.</p><p class="line" itemprop="recipeInstructions">Scoop out 1 Tbsp amounts of dough and roll into balls. At this time, heat the same skillet you used earlier to medium heat.</p><p class="line" itemprop="recipeInstructions">Mix remaining bread crumbs and parmesan cheese together in a shallow dish. Add tempeh balls one or two at a time and roll to coat.</p><p class="line" itemprop="recipeInstructions">Add enough olive oil to form a thin layer on the bottom of your hot skillet, then add your coated tempeh balls in two batches, as to not crowd the pan. Brown for about 5 minutes total, shaking the pan to roll them around to brown all sides.</p><p class="line" itemprop="recipeInstructions">Add browned meatballs to a baking sheet and add to the oven to bake for about 15 minutes, or longer if desired for a crispier result.</p><p class="line" itemprop="recipeInstructions">At this time, prep any pasta your want to serve with your meatballs, as well as your favorite marinara sauce (I love this pizza sauce).</p><p class="line" itemprop="recipeInstructions">Once meatballs are deep golden brown and fairly firm to the touch, remove from oven.</p><p class="line" itemprop="recipeInstructions">To serve, top cooked pasta with meatballs and pour over marinara sauce. Top with another sprinkle of vegan parmesan cheese and fresh parsley. Leftovers will keep in the fridge for up to a few days, though best when fresh.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p>Calories: 66 Fat: 3.5g Saturated fat: 0.7g Sodium: 45mg Carbohydrates: 6.1g Sugar: 0.6g Protein: 3.2g</p>
     </div>
 </div>
+
 
 
 

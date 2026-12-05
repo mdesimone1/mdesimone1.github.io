@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Remove the root end and dark green part of the leek and discard (or reserve greens for making vegetable broth). Slice the white and light green part of the leek in half lengthwise and clean by running cold water over each half, getting in between the leaves to remove any dirt. Then slice into 1/4-inch slices.</p><p class="line">In a large pot or Dutch oven, heat the oil over medium-low heat. Once hot, add the leek and cook until softened and translucent — about 2 minutes. Add the carrots, celery, garlic, salt, and pepper, and cook until softened and fragrant, stirring occasionally — about 4-5 minutes.</p><p class="line">Add the Italian herbs and stir to combine. Then add the potatoes, tomatoes, drained and rinsed beans, lentils, and vegetable broth. Stir well, making sure nothing is stuck to the bottom, and bring to a boil. Once boiling, reduce the heat to low, cover, and simmer for 15-20 minutes or until the potatoes are fork-tender and the flavors have melded.</p><p class="line">Stir in the kale/greens (optional), then cover and simmer until the greens are tender — about 5 minutes. Serve warm garnished with parsley, vegan parmesan cheese, and croutons (all optional). Delicious on its own or served alongside grilled “cheese” or garlic bread!</p><p class="line">Leftovers keep in the refrigerator for 3-4 days or in the freezer for up to 1 month. Flavors get better with time!</p>
+            <p class="line" itemprop="recipeInstructions">Remove the root end and dark green part of the leek and discard (or reserve greens for making vegetable broth). Slice the white and light green part of the leek in half lengthwise and clean by running cold water over each half, getting in between the leaves to remove any dirt. Then slice into 1/4-inch slices.</p><p class="line" itemprop="recipeInstructions">In a large pot or Dutch oven, heat the oil over medium-low heat. Once hot, add the leek and cook until softened and translucent — about 2 minutes. Add the carrots, celery, garlic, salt, and pepper, and cook until softened and fragrant, stirring occasionally — about 4-5 minutes.</p><p class="line" itemprop="recipeInstructions">Add the Italian herbs and stir to combine. Then add the potatoes, tomatoes, drained and rinsed beans, lentils, and vegetable broth. Stir well, making sure nothing is stuck to the bottom, and bring to a boil. Once boiling, reduce the heat to low, cover, and simmer for 15-20 minutes or until the potatoes are fork-tender and the flavors have melded.</p><p class="line" itemprop="recipeInstructions">Stir in the kale/greens (optional), then cover and simmer until the greens are tender — about 5 minutes. Serve warm garnished with parsley, vegan parmesan cheese, and croutons (all optional). Delicious on its own or served alongside grilled “cheese” or garlic bread!</p><p class="line" itemprop="recipeInstructions">Leftovers keep in the refrigerator for 3-4 days or in the freezer for up to 1 month. Flavors get better with time!</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Calories: 258<br/>Carbohydrates: 41.8 g<br/>Protein: 10.6 g<br/>Fat: 5.8 g<br/>Saturated Fat: 0.7 g<br/>Polyunsaturated Fat: 0.9 g<br/>Monounsaturated Fat: 3.3 g<br/>Trans Fat: 0 g<br/>Cholesterol: 0 mg<br/>Sodium: 1087 mg<br/>Potassium: 910 mg<br/>Fiber: 11.2 g<br/>Sugar: 8.1 g<br/>Vitamin A: 766 IU<br/>Vitamin C: 37 mg<br/>Calcium: 165 mg<br/>Iron: 4.9 mg</p>
     </div>
 </div>
+
 
 
 

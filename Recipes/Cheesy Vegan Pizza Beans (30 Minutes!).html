@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">CHEESE SAUCE: Add cashews to a heatproof bowl and cover with hot water by at least 1-2 inches. Let them soak while you get started on the beans.</p><p class="line">BEANS: Heat a large stainless steel or enameled cast iron skillet (or other oven-safe skillet) over medium-low heat. Once hot, add olive oil and garlic and sauté until fragrant — about 1 minute. Add red pepper flakes (optional) and stir to infuse flavor. Turn down heat if cooking too quickly.</p><p class="line">Add the crushed tomatoes, 1/4 cup (60 ml) water, Italian herbs, maple syrup (optional), and salt. Stir to combine, then add the white beans and mix to evenly distribute. Bring to a simmer over medium heat, cover, and let cook for 15-20 minutes until the beans are tender and the sauce is bubbly.</p><p class="line">CHEESE SAUCE: While the beans simmer, make your cheese sauce. Drain the cashews and add them to a high-speed blender along with 2/3 cup (160 ml) water, lemon juice, nutritional yeast, tapioca starch, and salt. Blend on high until very smooth and milky in texture, about 1 minute. Set aside.</p><p class="line">Once the beans are tender, reduce the heat to low and carefully pour the cheese sauce over the beans in an even layer. Cover and steam for 2-3 minutes to encourage the cheese to firm up, then transfer to the oven to broil (optional) for another 2-3 minutes, or until the cheese is darkened in spots and dry to the touch. Optionally, garnish with fresh basil.</p><p class="line">Serve warm with vegan garlic bread, sautéed greens, roasted vegetables, or alongside a salad. Leftovers keep for 3-4 days in the refrigerator or 1 month in the freezer.</p><p class="line">Reheat leftovers in oven or microwave until warmed through.</p>
+            <p class="line" itemprop="recipeInstructions">CHEESE SAUCE: Add cashews to a heatproof bowl and cover with hot water by at least 1-2 inches. Let them soak while you get started on the beans.</p><p class="line" itemprop="recipeInstructions">BEANS: Heat a large stainless steel or enameled cast iron skillet (or other oven-safe skillet) over medium-low heat. Once hot, add olive oil and garlic and sauté until fragrant — about 1 minute. Add red pepper flakes (optional) and stir to infuse flavor. Turn down heat if cooking too quickly.</p><p class="line" itemprop="recipeInstructions">Add the crushed tomatoes, 1/4 cup (60 ml) water, Italian herbs, maple syrup (optional), and salt. Stir to combine, then add the white beans and mix to evenly distribute. Bring to a simmer over medium heat, cover, and let cook for 15-20 minutes until the beans are tender and the sauce is bubbly.</p><p class="line" itemprop="recipeInstructions">CHEESE SAUCE: While the beans simmer, make your cheese sauce. Drain the cashews and add them to a high-speed blender along with 2/3 cup (160 ml) water, lemon juice, nutritional yeast, tapioca starch, and salt. Blend on high until very smooth and milky in texture, about 1 minute. Set aside.</p><p class="line" itemprop="recipeInstructions">Once the beans are tender, reduce the heat to low and carefully pour the cheese sauce over the beans in an even layer. Cover and steam for 2-3 minutes to encourage the cheese to firm up, then transfer to the oven to broil (optional) for another 2-3 minutes, or until the cheese is darkened in spots and dry to the touch. Optionally, garnish with fresh basil.</p><p class="line" itemprop="recipeInstructions">Serve warm with vegan garlic bread, sautéed greens, roasted vegetables, or alongside a salad. Leftovers keep for 3-4 days in the refrigerator or 1 month in the freezer.</p><p class="line" itemprop="recipeInstructions">Reheat leftovers in oven or microwave until warmed through.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Calories: 387<br/>Carbohydrates: 47.5 g<br/>Protein: 17.5 g<br/>Fat: 16.1 g<br/>Saturated Fat: 2.3 g<br/>Polyunsaturated Fat: 2.1 g<br/>Monounsaturated Fat: 8.9 g<br/>Trans Fat: 0 g<br/>Cholesterol: 0 mg<br/>Sodium: 853 mg<br/>Potassium: 958 mg<br/>Fiber: 12.3 g<br/>Sugar: 7.5 g<br/>Vitamin A: 307 IU<br/>Vitamin C: 12 mg<br/>Calcium: 131 mg<br/>Iron: 6 mg</p>
     </div>
 </div>
+
 
 
 

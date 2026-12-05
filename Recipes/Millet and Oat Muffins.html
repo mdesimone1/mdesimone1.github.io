@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -110,7 +169,7 @@
         
         <div class="photobox">
             
-            <a href="https://i2.wp.com/www.infinebalance.com/wp-content/uploads/2014/02/2014-02-Millet-Muffins-5.jpg?fit=600%2C600&ssl=1">
+            <a href="https://i2.wp.com/www.infinebalance.com/wp-content/uploads/2014/02/2014-02-Millet-Muffins-5.jpg?fit=600%2C600&amp;ssl=1">
                 <img src="Images/E1B92179-0B8F-46C6-9D5F-273DA50299EF/C3533E83-BC0A-4AC6-9327-A029571C8C04.jpg" itemprop="image" class="photo photoswipe"/>
             </a>
             
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Preheat oven to 400 F and line a 12-cup muffin pan with paper liners (muffins are easier to freeze if you bake them in liners)</p><p class="line">In a small bowl mix together ground flax with non-dairy milk and vanilla. Set aside.</p><p class="line">In a medium bowl mix together millet, oats, flour, salt and baking soda.</p><p class="line">To the flaxseed and milk mixture, stir in brown rice syrup, brown sugar and sunflower oil. Whisk well to combine. Add wet ingredients to dry and gently fold to just combine.</p><p class="line">Spoon batter into prepared muffin cups and bake about 15 minutes, or until a toothpick inserted in the center of a muffin comes out clean. Remove from oven and let cool for 5 minutes in the muffin time. Then remove muffins and allow to rest on a wire rack until completely cool.</p><p class="line">For freezing, wrap completely cooled muffins individually in plastic wrap and then store n an airtight container or large freezer bag for up to 6 weeks</p>
+            <p class="line" itemprop="recipeInstructions">Preheat oven to 400 F and line a 12-cup muffin pan with paper liners (muffins are easier to freeze if you bake them in liners)</p><p class="line" itemprop="recipeInstructions">In a small bowl mix together ground flax with non-dairy milk and vanilla. Set aside.</p><p class="line" itemprop="recipeInstructions">In a medium bowl mix together millet, oats, flour, salt and baking soda.</p><p class="line" itemprop="recipeInstructions">To the flaxseed and milk mixture, stir in brown rice syrup, brown sugar and sunflower oil. Whisk well to combine. Add wet ingredients to dry and gently fold to just combine.</p><p class="line" itemprop="recipeInstructions">Spoon batter into prepared muffin cups and bake about 15 minutes, or until a toothpick inserted in the center of a muffin comes out clean. Remove from oven and let cool for 5 minutes in the muffin tin. Then remove muffins and allow to rest on a wire rack until completely cool.</p><p class="line" itemprop="recipeInstructions">For freezing, wrap completely cooled muffins individually in plastic wrap and then store n an airtight container or large freezer bag for up to 6 weeks</p>
         </div>
     </div>
     
@@ -193,7 +252,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

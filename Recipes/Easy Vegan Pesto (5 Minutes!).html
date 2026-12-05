@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">To a food processor or small blender, add the basil, nuts, garlic, lemon juice, nutritional yeast, and sea salt and blend/mix on high until a loose paste forms.</p><p class="line">Add olive oil a little at a time (streaming in while the machine is on if possible) and scrape down sides as needed. Then add 1 Tbsp (15 ml) water at a time until the desired consistency is reached - a thick but pourable sauce. (If avoiding oil altogether, sub the oil with vegetable broth or just use all water.)</p><p class="line">Taste and adjust flavor as needed, adding more nutritional yeast for cheesy flavor, salt for overall flavor, nuts for nuttiness, garlic for bite / zing, or lemon juice for acidity.</p><p class="line">Perfect for adding to sauces, dressings, breads, and more! My favorite recently has been adding it straight to zucchini or carrot noodles (see photo) for a beautiful, healthy side dish.</p><p class="line">Store leftovers covered in the refrigerator up to 1 week. After that, pour into ice cube molds, freeze, and store up to 1 month or more.</p>
+            <p class="line" itemprop="recipeInstructions">To a food processor or small blender, add the basil, nuts, garlic, lemon juice, nutritional yeast, and sea salt and blend/mix on high until a loose paste forms.</p><p class="line" itemprop="recipeInstructions">Add olive oil a little at a time (streaming in while the machine is on if possible) and scrape down sides as needed. Then add 1 Tbsp (15 ml) water at a time until the desired consistency is reached - a thick but pourable sauce. (If avoiding oil altogether, sub the oil with vegetable broth or just use all water.)</p><p class="line" itemprop="recipeInstructions">Taste and adjust flavor as needed, adding more nutritional yeast for cheesy flavor, salt for overall flavor, nuts for nuttiness, garlic for bite / zing, or lemon juice for acidity.</p><p class="line" itemprop="recipeInstructions">Perfect for adding to sauces, dressings, breads, and more! My favorite recently has been adding it straight to zucchini or carrot noodles (see photo) for a beautiful, healthy side dish.</p><p class="line" itemprop="recipeInstructions">Store leftovers covered in the refrigerator up to 1 week. After that, pour into ice cube molds, freeze, and store up to 1 month or more.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>2 cups packed fresh basil (large stems removed)<br/>3 Tbsp pine nuts or walnuts (if nut-free, try sunflower seeds!)<br/>3 large cloves garlic (peeled)<br/>2 Tbsp lemon juice 3-4 Tbsp nutritional yeast 1/4 tsp sea salt (plus more to taste)<br/>2-3 Tbsp extra virgin olive oil*<br/>3-6 Tbsp water (plus more as needed)<br/>To a food processor or small blender , add the basil, nuts, garlic, lemon juice, nutritional yeast, and sea salt and blend/mix on high until a loose paste forms.<br/>Add olive oil a little at a time (streaming in while the machine is on if possible) and scrape down sides as needed. Then add 1 Tbsp (15 ml) water at a time until the desired consistency is reached - a thick but pourable sauce. (If avoiding oil altogether, sub the oil with vegetable broth or just use all water.)<br/>Taste and adjust flavor as needed, adding more nutritional yeast for cheesy flavor, salt for overall flavor, nuts for nuttiness, garlic for bite / zing, or lemon juice for acidity.<br/>Perfect for adding to sauces, dressings, breads, and more! My favorite recently has been adding it straight to zucchini or carrot noodles (see photo) for a beautiful, healthy side dish.<br/>Store leftovers covered in the refrigerator up to 1 week. After that, pour into ice cube molds, freeze, and store up to 1 month or more.<br/>Calories: 39<br/>Fat: 3.8g<br/>Sodium: 32mg<br/>Potassium: 62mg<br/>Carbohydrates: 1.2g<br/>Protein: 0.8g<br/>Vitamin A: 300IU<br/>Vitamin C: 2.5mg<br/>Calcium: 10mg<br/>Iron: 0.4mg</p>
     </div>
 </div>
+
 
 
 

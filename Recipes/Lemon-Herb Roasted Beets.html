@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Position rack in lower third of oven; preheat to 450 degrees F.</p><p class="line">Combine oil, herbs, lemon zest, salt and pepper in a large bowl. Add beets; toss to coat with the seasoning mixture.</p><p class="line">Spread the beets evenly on a rimmed baking sheet.</p><p class="line">Roast, stirring once or twice, until the beets are tender and browned, 20 to 25 minutes. Toss the roasted vegetables with lemon juice, if using.</p>
+            <p class="line" itemprop="recipeInstructions">Position rack in lower third of oven; preheat to 450 degrees F.</p><p class="line" itemprop="recipeInstructions">Combine oil, herbs, lemon zest, salt and pepper in a large bowl. Add beets; toss to coat with the seasoning mixture.</p><p class="line" itemprop="recipeInstructions">Spread the beets evenly on a rimmed baking sheet.</p><p class="line" itemprop="recipeInstructions">Roast, stirring once or twice, until the beets are tender and browned, 20 to 25 minutes. Toss the roasted vegetables with lemon juice, if using.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p>118 calories; 5 g total fat; 0.7 g saturated fat; 424 mg sodium. 565 mg potassium; 16.7 g carbohydrates; 4.8 g fiber; 12 g sugar; 2.8 g protein; 98 IU vitamin a iu; 10 mg vitamin c; 186 mcg folate; 38 mg calcium; 1 mg iron; 41 mg magnesium</p>
     </div>
 </div>
+
 
 
 

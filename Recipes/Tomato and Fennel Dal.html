@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -110,7 +169,7 @@
         
         <div class="photobox">
             
-            <a href="https://cdn.sanity.io/images/bow86i8j/production/9861e0d7adca43d45819bbf8483d47097cde8ed0-1800x920.jpg?fm=webp&q=75&w=1800">
+            <a href="https://cdn.sanity.io/images/bow86i8j/production/9861e0d7adca43d45819bbf8483d47097cde8ed0-1800x920.jpg?fm=webp&amp;q=75&amp;w=1800">
                 <img src="Images/EC2E2D69-CEB8-40F7-87D1-B3CCE39E57B0/3E64B019-58D0-4CFF-A4AE-AAB4244877A5.jpg" itemprop="image" class="photo photoswipe"/>
             </a>
             
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Rinse the moong lentils 2–3 times in a colander, then soak in 4 cups water for 1–4 hours. Add the soaked lentils to a pot and bring to a boil. If any scum rises to the top, remove with a skimmer or a spoon and discard. Reduce heat to medium-low and add turmeric and salt. Cover and simmer for 10–15 minutes. Add additional water if needed to keep the lentils submerged.</p><p class="line">Meanwhile, heat a frying pan over high and add the ghee. When it’s shimmering but not yet smoking, add the cumin seeds and kari leaves, and fry for 1–2 seconds.</p><p class="line">Immediately add the fennel and cook over high heat until slightly wilted, 3–4 minutes. Add the red chile powder and tomatoes and cook until tomatoes have softened, 3–4 minutes more.</p><p class="line">Scrape the tomato mixture into the Dutch Oven with the lentils and continue cooking until the whole mixture has come together, about 2 minutes. There should not be any water separating from the lentils.</p><p class="line">Just before serving, add the minced ginger, and more ghee, if desired. Top with reserved fennel fronds and serve with rice or naan, if desired.</p>
+            <p class="line" itemprop="recipeInstructions">Rinse the moong lentils 2–3 times in a colander, then soak in 4 cups water for 1–4 hours. Add the soaked lentils to a pot and bring to a boil. If any scum rises to the top, remove with a skimmer or a spoon and discard. Reduce heat to medium-low and add turmeric and salt. Cover and simmer for 10–15 minutes. Add additional water if needed to keep the lentils submerged.</p><p class="line" itemprop="recipeInstructions">Meanwhile, heat a frying pan over high and add the ghee. When it’s shimmering but not yet smoking, add the cumin seeds and kari leaves, and fry for 1–2 seconds.</p><p class="line" itemprop="recipeInstructions">Immediately add the fennel and cook over high heat until slightly wilted, 3–4 minutes. Add the red chile powder and tomatoes and cook until tomatoes have softened, 3–4 minutes more.</p><p class="line" itemprop="recipeInstructions">Scrape the tomato mixture into the Dutch Oven with the lentils and continue cooking until the whole mixture has come together, about 2 minutes. There should not be any water separating from the lentils.</p><p class="line" itemprop="recipeInstructions">Just before serving, add the minced ginger, and more ghee, if desired. Top with reserved fennel fronds and serve with rice or naan, if desired.</p>
         </div>
     </div>
     
@@ -193,7 +252,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

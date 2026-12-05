@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style type="text/css">
+            /* Shared styles */
+            body {
+                font-family: Helvetica, sans-serif;
+                font-size: 16.0px;
+                color: #34302e;
+                margin: 0.25in;
+            }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
+            .name {
+                font-size: 18.0px;
+                font-family: Helvetica, sans-serif;
+                font-weight: normal;
+                margin: 0 0 10px 0;
+            }
+            .categories {
+                color: #605D5D;
+                font-size: 14.0px;
+                font-family: Helvetica, sans-serif;
+                font-style: italic;
+            }
+            .rating {
+                color: #d10505;
+                font-size: 14.0px;
+            }
+            .metadata {
+                font-size: 14.0px;
+            }
+            .infobox p {
+                margin: 0;
+                line-height: 150%;
+            }
+            .subhead {
+                color: #d10505;
+                font-weight: bold;
+                font-size: 14.0px;
+                text-transform: uppercase;
+                margin: 10px 0;
+            }
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
+            .ingredients p {
+                margin: 4px 0;
+            }
+            /* To prevent nutrition/directions from getting too close
+               to ingredients */
+            .ingredients {
+                padding-bottom: 10px;
+            }
+            .clear {
+                clear:both;
+            }
+            a {
+                color: #4990E2;
+                text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
+            }
+            /* Full page specific styles */
+            .text {
+                line-height: 130%;
+            }
+            .photobox {
+                
+                float: left;
+                margin-right: 14px;
+                
+                
+            }
+            .photo {
+                max-width: 140.0px;
+                max-height: 140.0px;
+                width: auto;
+                height: auto;
+            }
+            
+            .inline-image {
+                max-width: 25%;
+                max-height: 25%;
+                width: auto;
+                height: auto;
+            }
+            .photoswipe {
+                border: 1px #dddddd solid;
+                cursor: pointer;
+            }
+            .pswp__caption__center {
+                text-align: center !important;
+            }
+            .recipe {
+                
+                page-break-after: always;
+                
+                
+            }
+            .recipe:first-child {
+                border-top: 0 none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Recipe -->
+<div class="recipe" itemscope itemtype="http://schema.org/Recipe" >
+    
+    <div class="infobox">
+
+        <!-- Image -->
+        
+        <div class="photobox">
+            
+            <a href="https://www.oursweetadventures.com/wp-content/uploads/2020/12/TX-Chili-735x490.jpg">
+                <img src="Images/AA5BE2E4-6C49-42BF-9572-EE3162EAAA67/67F744D8-E8F2-4FAC-AE64-47EB4E8116A6.jpg" itemprop="image" class="photo photoswipe"/>
+            </a>
+            
+            
+        </div>
+        
+
+        <!-- Name -->
+        <h1 itemprop="name" class="name">The Best Authentic Texas Chili</h1>
+        
+        <!-- Info -->
+        
+        
+        <!-- Rating, categories -->
+        <p itemprop="aggregateRating" class="rating" value="0"></p>
+        
+        
+        <p class="metadata">
+        
+            <!-- Cook time, prep time, servings, difficulty -->
+            
+            <b>Prep Time: </b><span itemprop="prepTime">35 minutes</span>
+            
+            <b>Cook Time: </b><span itemprop="cookTime">3 hours total time: 3 hours 35 minutes</span>
+            
+            <b>Servings: </b><span itemprop="recipeYield">Servings: 6 – 8 servings</span>
+            
+
+            <!-- Source -->
+            
+                <b>Source: </b>
+                
+                    <a itemprop="url" href="https://www.oursweetadventures.com/best-texas-chili-recipe/">
+                        <span itemprop="author">oursweetadventures.com</span>
+                    </a>
+                
+                
+            
+        </p>
+        
+        
+        
+        <div class="clear"></div>
+        
+
+    </div>
+    
+    <div class="left-column">
+
+        <!-- Ingredients -->
+        
+        <div class="ingredientsbox">
+            <h3 class="subhead">Ingredients</h3>
+            <div class="ingredients text">
+                <p class="line" itemprop="recipeIngredient"><strong>2</strong> dried Ancho chilies</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> dried Guajillo chilies</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons chili powder</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons paprika</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons ground cumin</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons cocoa powder</p><p class="line" itemprop="recipeIngredient"><strong>3</strong> tablespoons masa flour</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> tablespoon garlic powder</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> tablespoon dried oregano</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> teaspoon ground cinnamon</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> tablespoon salt, plus more for seasoning if needed</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> tablespoon black pepper, plus more for seasoning if needed</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons olive oil</p><p class="line" itemprop="recipeIngredient"><strong>3</strong> pounds beef chuck roast, cut into 1/2 in. cubes</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> medium white onion</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> jalapeños, seeds and membrane removed</p><p class="line" itemprop="recipeIngredient"><strong>3</strong> cups beef stock, divided 1 cup and 2 cups</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> bottle 12 fl oz Shiner Black Lager or Shiner Bock</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons brown sugar</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tablespoons apple cider vinegar</p>
+            </div>
+        </div>
+        
+        
+        <!-- Nutrition (in two-column mode it goes below the ingredients) -->
+        
+
+    </div>
+    
+    <div class="right-column">
+    
+    <!-- Description -->
+    
+
+    <!-- Directions -->
+    
+    <div class="directionsbox">
+        <h3 class="subhead">Directions</h3>
+        <div itemprop="recipeInstructions" class="directions text">
+            <p class="line" itemprop="recipeInstructions">Cut the stems off the dried chilies and remove all of the seeds. Place them in a blender with 1 cup of warm beef stock. Cover the blender and let them soak in the beef stock for 30 minutes.</p><p class="line" itemprop="recipeInstructions">While the dried chilies are soaking, cut the beef chuck roast into 1/2 inch cubes and dice the white onion and jalapeños.</p><p class="line" itemprop="recipeInstructions">In a bowl, mix together the chili powder, paprika, ground cumin, garlic powder, dried oregano, masa flour, ground cinnamon, cocoa powder, salt, and pepper. Set aside.</p><p class="line" itemprop="recipeInstructions">After 30 minutes, puree the chilies and beef stock together to create a homemade chili paste. Set aside.</p><p class="line" itemprop="recipeInstructions">Heat olive oil in a medium cast-iron Dutch oven. Brown the beef chuck cubes on all sides. If there is not enough room in the Dutch oven, brown the beef chuck cubes in batches. Do not remove the brown buts or liquid from the Dutch oven – this has all the flavor and will be used for the Texas Chili. Remove the browned beef chuck and set aside.</p><p class="line" itemprop="recipeInstructions">Using the remaining liquid in the saucepan, sauté the onions till translucent. Then add the diced jalapeños.</p><p class="line" itemprop="recipeInstructions">Deglaze the Dutch oven by adding the Shiner beer, remaining 2 cups of beef stock, and apple cider vinegar. Then scrape the bottom of the pan with a spatula to get all the bits of flavor incorporated.</p><p class="line" itemprop="recipeInstructions">Add the beef chuck back into the Dutch oven along with the homemade chili paste, dry ingredient mix, and brown sugar. Mix all of the ingredients together and bring to a boil.</p><p class="line" itemprop="recipeInstructions">Once it comes to a boil, lower the heat, slightly cover the Dutch oven, and simmer for 2 – 2.5 hours or until the beef chuck is tender. Make sure you stir the Texas Chili occasionally.</p><p class="line" itemprop="recipeInstructions">Once the beef chuck is tender, serve the Texas Chili with a dollop of sour cream, shredded cheddar cheese, sliced jalapeños, and a side of cornbread.</p>
+        </div>
+    </div>
+    
+
+    <!-- Notes -->
+    
+    
+    <div class="notesbox">
+        <h3 class="subhead">Notes</h3>
+        <div itemprop="comment" class="notes text">
+            <p>When working the dried chilies, it is important to wear gloves. If you do not have gloves, you can still minimize the burn by avoiding the cut surfaces of the pepper or try using a paper towel to hold the pepper.</p><p>If you prefer, you can substitute the beef chuck for ground chuck.</p>
+        </div>
+    </div>
+    
+    
+
+    <!-- Nutrition (in regular mode it goes below the notes) -->
+    
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
+
+
+    
+    
+    </div>
+    
+    <div class="clear"></div>
+
+</div>
+
+
+
+
+
+    </body>
+</html>

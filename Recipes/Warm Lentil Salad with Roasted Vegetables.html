@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style type="text/css">
+            /* Shared styles */
+            body {
+                font-family: Helvetica, sans-serif;
+                font-size: 16.0px;
+                color: #34302e;
+                margin: 0.25in;
+            }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
+            .name {
+                font-size: 18.0px;
+                font-family: Helvetica, sans-serif;
+                font-weight: normal;
+                margin: 0 0 10px 0;
+            }
+            .categories {
+                color: #605D5D;
+                font-size: 14.0px;
+                font-family: Helvetica, sans-serif;
+                font-style: italic;
+            }
+            .rating {
+                color: #d10505;
+                font-size: 14.0px;
+            }
+            .metadata {
+                font-size: 14.0px;
+            }
+            .infobox p {
+                margin: 0;
+                line-height: 150%;
+            }
+            .subhead {
+                color: #d10505;
+                font-weight: bold;
+                font-size: 14.0px;
+                text-transform: uppercase;
+                margin: 10px 0;
+            }
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
+            .ingredients p {
+                margin: 4px 0;
+            }
+            /* To prevent nutrition/directions from getting too close
+               to ingredients */
+            .ingredients {
+                padding-bottom: 10px;
+            }
+            .clear {
+                clear:both;
+            }
+            a {
+                color: #4990E2;
+                text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
+            }
+            /* Full page specific styles */
+            .text {
+                line-height: 130%;
+            }
+            .photobox {
+                
+                float: left;
+                margin-right: 14px;
+                
+                
+            }
+            .photo {
+                max-width: 140.0px;
+                max-height: 140.0px;
+                width: auto;
+                height: auto;
+            }
+            
+            .inline-image {
+                max-width: 25%;
+                max-height: 25%;
+                width: auto;
+                height: auto;
+            }
+            .photoswipe {
+                border: 1px #dddddd solid;
+                cursor: pointer;
+            }
+            .pswp__caption__center {
+                text-align: center !important;
+            }
+            .recipe {
+                
+                page-break-after: always;
+                
+                
+            }
+            .recipe:first-child {
+                border-top: 0 none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Recipe -->
+<div class="recipe" itemscope itemtype="http://schema.org/Recipe" >
+    
+    <div class="infobox">
+
+        <!-- Image -->
+        
+        <div class="photobox">
+            
+            <a href="https://frommybowl.com/wp-content/uploads/2018/10/Warm_Lentil_Salad_Roasted_Vegetables_FromMyBowl-8-585x878.jpg">
+                <img src="Images/8AAC0DE2-7AEF-4EEC-87C1-8DE896CFF098/A05237FD-E76B-4765-A41E-9D689437CD02.jpg" itemprop="image" class="photo photoswipe"/>
+            </a>
+            
+            
+        </div>
+        
+
+        <!-- Name -->
+        <h1 itemprop="name" class="name">Warm Lentil Salad with Roasted Vegetables</h1>
+        
+        <!-- Info -->
+        
+        
+        <!-- Rating, categories -->
+        <p itemprop="aggregateRating" class="rating" value="0"></p>
+        
+        
+        <p class="metadata">
+        
+            <!-- Cook time, prep time, servings, difficulty -->
+            
+            <b>Prep Time: </b><span itemprop="prepTime">15 min</span>
+            
+            <b>Cook Time: </b><span itemprop="cookTime">15 minutes</span>
+            
+            <b>Servings: </b><span itemprop="recipeYield">Yield: 4 servings</span>
+            
+
+            <!-- Source -->
+            
+                <b>Source: </b>
+                
+                    <a itemprop="url" href="https://frommybowl.com/warm-lentil-salad-roasted-vegetables/">
+                        <span itemprop="author">frommybowl.com</span>
+                    </a>
+                
+                
+            
+        </p>
+        
+        
+        
+        <div class="clear"></div>
+        
+
+    </div>
+    
+    <div class="left-column">
+
+        <!-- Ingredients -->
+        
+        <div class="ingredientsbox">
+            <h3 class="subhead">Ingredients</h3>
+            <div class="ingredients text">
+                <p class="line" itemprop="recipeIngredient"><strong>For the Roasted Vegetables:</strong></p><p class="line" itemprop="recipeIngredient"><strong>4</strong> Medium Beets</p><p class="line" itemprop="recipeIngredient"><strong>2-3</strong> Medium Sweet Potatoes, cut into coins</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> Shallot, minced</p><p class="line" itemprop="recipeIngredient"><strong>For the Rosemary Garlic Lentils:</strong></p><p class="line" itemprop="recipeIngredient"><strong>1 ½</strong> cup Dry Brown Lentils</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> tsp fresh Thyme</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> tsp fresh Rosemary, finely chopped</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> tsp Garlic Powder</p><p class="line" itemprop="recipeIngredient"><strong>1 1/2</strong> cups Vegan Beef-Flavored Broth* + 1 1/2 cups Water</p><p class="line" itemprop="recipeIngredient"><strong>Other Ingredients:</strong></p><p class="line" itemprop="recipeIngredient"><strong>1</strong> large bunch of Kale, de-stemmed and chopped</p><p class="line" itemprop="recipeIngredient"><strong>2/3</strong> cup Fresh Parsley, chopped</p><p class="line" itemprop="recipeIngredient">Rosemary Garlic Cashew Cream, for dressing</p><p class="line" itemprop="recipeIngredient">Lemon Wedges, for serving</p>
+            </div>
+        </div>
+        
+        
+        <!-- Nutrition (in two-column mode it goes below the ingredients) -->
+        
+
+    </div>
+    
+    <div class="right-column">
+    
+    <!-- Description -->
+    
+
+    <!-- Directions -->
+    
+    <div class="directionsbox">
+        <h3 class="subhead">Directions</h3>
+        <div itemprop="recipeInstructions" class="directions text">
+            <p class="line" itemprop="recipeInstructions">Roast the Vegetables: Preheat the oven to 400F. Cut each Beet in half, then wrap both halves together in tin foil to create a “pocket.” Before you seal the foil, add in 1/2 tsp of Water to help steam the Beets. Place on one side of a greased or lined Baking Tray. Add the Sweet Potato coins to the other side of the tray, and sprinkle the minced Shallot over top. Bake the Sweet Potatoes for 35-40 minutes, then remove and bake the Beets for an additional 15-20 minutes, until tender.</p><p class="line" itemprop="recipeInstructions">In the meantime, make the Lentils by combining all ingredients in a medium pot, stirring, and bringing the mixture to a boil. Cover, reduce the heat, and simmer the lentils until tender, about 20-25 minutes. Drain off any extra liquid.</p><p class="line" itemprop="recipeInstructions">Steam the Kale by adding 1/2 cup of water to a large saucepan over medium heat. Add the Kale to the pan once the water starts to steam, then sauté until it has reduced in size and is tender. Set aside.</p><p class="line" itemprop="recipeInstructions">Assemble the Bowls by adding some Lentils, Roasted Vegetables, and Kale to each bowl. Top with a generous serving of fresh Parsley, a dollop of Rosemary Garlic Cashew Cream, and a Lemon Wedge. Alternatively, you can toss all ingredients together with the Cashew Cream, and serve as a pre-mixed Warm Salad.</p>
+        </div>
+    </div>
+    
+
+    <!-- Notes -->
+    
+    
+    <div class="notesbox">
+        <h3 class="subhead">Notes</h3>
+        <div itemprop="comment" class="notes text">
+            <p>The Beef-flavored broth I used is Vegan and I would highly recommend it, but you can substitute with Vegetable Broth instead.</p><p>Leftovers will last in the fridge for up to 7 days.</p>
+        </div>
+    </div>
+    
+    
+
+    <!-- Nutrition (in regular mode it goes below the notes) -->
+    
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
+
+
+    
+    
+    </div>
+    
+    <div class="clear"></div>
+
+</div>
+
+
+
+
+
+    </body>
+</html>

@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Add the non-dairy milk, protein powder, chia seeds, hemp seeds, and unsweetened coconut into a jar or container.</p><p class="line">Mix/shake well so that the protein powder is fully incorporated with the rest of the ingredients.</p><p class="line">Place in the fridge overnight.</p><p class="line">Next morning, add in fresh or frozen mixed berries and chopped nuts! Enjoy cold!</p><p class="line">Sweetener</p><p class="line">I use Nuzest rich chocolate protein powder, which is already naturally sweetened (hence no added sweetener in the recipe).</p><p class="line">If you prefer to use plain pea protein, you will need to add a natural sweetener such as mashed bananas, maple syrup, or monk fruit (low-carb, keto friendly)</p><p class="line">If you want to omit the protein powder altogether, you may need to play with the ratios a bit, but I would start with 1/2 the amount of non-dairy milk, and slightly increase the amount of dry ingredients. I have not tried this version of the recipe without protein powder.</p>
+            <p class="line" itemprop="recipeInstructions">Add the non-dairy milk, protein powder, chia seeds, hemp seeds, and unsweetened coconut into a jar or container.</p><p class="line" itemprop="recipeInstructions">Mix/shake well so that the protein powder is fully incorporated with the rest of the ingredients.</p><p class="line" itemprop="recipeInstructions">Place in the fridge overnight.</p><p class="line" itemprop="recipeInstructions">Next morning, add in fresh or frozen mixed berries and chopped nuts! Enjoy cold!</p><p class="line" itemprop="recipeInstructions">Sweetener</p><p class="line" itemprop="recipeInstructions">I use Nuzest rich chocolate protein powder, which is already naturally sweetened (hence no added sweetener in the recipe).</p><p class="line" itemprop="recipeInstructions">If you prefer to use plain pea protein, you will need to add a natural sweetener such as mashed bananas, maple syrup, or monk fruit (low-carb, keto friendly)</p><p class="line" itemprop="recipeInstructions">If you want to omit the protein powder altogether, you may need to play with the ratios a bit, but I would start with 1/2 the amount of non-dairy milk, and slightly increase the amount of dry ingredients. I have not tried this version of the recipe without protein powder.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Calories: 500kcal<br/>Calories: 500kcal | Carbohydrates: 20g | Protein: 30g | Fat: 35g | Saturated Fat: 8g | Sodium: 521mg | Potassium: 237mg | Fiber: 12g | Sugar: 4g | Calcium: 403mg | Iron: 8.9mg</p>
     </div>
 </div>
+
 
 
 

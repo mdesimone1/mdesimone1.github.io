@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -161,7 +220,7 @@
         <div class="ingredientsbox">
             <h3 class="subhead">Ingredients</h3>
             <div class="ingredients text">
-                <p class="line" itemprop="recipeIngredient"><strong>FOR THE ZUCCHINI CORN CAKES:</strong></p><p class="line" itemprop="recipeIngredient"><strong>1-1/2</strong> Zucchini shredded (no need to drain)</p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> C Corn fresh is best but you can also use frozen (defrosted), or canned in a pinch</p><p class="line" itemprop="recipeIngredient"><strong>1/4</strong> C Onion shredded or minced</p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> C Cornmeal</p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> C All-Purpose Flour</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> Tbl Non-Dairy Milk I use So Delicious brand Coconut Milk</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> Tbl vegan Parmesan Parma, Go Veggie, etc. all have good products - you could also use Nutritional Yeast to get that &quot;cheesy&quot; flavor. You can do a search on Amazon.com for &quot;vegan parmesan&quot; and you can get most of them there.</p><p class="line" itemprop="recipeIngredient">Salt &amp; Pepper to taste</p><p class="line" itemprop="recipeIngredient">Vegetable Oil for pan frying</p><br/><p class="line" itemprop="recipeIngredient"><strong>FOR THE DIPPING SAUCE:</strong></p><p class="line" itemprop="recipeIngredient"><strong>1</strong> C vegan Sour Cream Tofutti or Follow Your Heart both make good vegan versions</p><p class="line" itemprop="recipeIngredient"><strong>1/4</strong> C vegan Parmesan Parma, Go Veggie, etc. all have good products - you could also use Nutritional Yeast to get that &quot;cheesy&quot; flavor</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> tsp Dijon Mustard or more to taste</p><p class="line" itemprop="recipeIngredient">Salt &amp; Pepper to taste</p><p></p>
+                <p class="line" itemprop="recipeIngredient"><strong>FOR THE ZUCCHINI CORN CAKES:</strong></p><p class="line" itemprop="recipeIngredient"><strong>1-1/2</strong> Zucchini shredded (no need to drain)</p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> C Corn fresh is best but you can also use frozen (defrosted), or canned in a pinch</p><p class="line" itemprop="recipeIngredient"><strong>1/4</strong> C Onion shredded or minced</p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> C Cornmeal</p><p class="line" itemprop="recipeIngredient"><strong>1/2</strong> C All-Purpose Flour</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> Tbl Non-Dairy Milk I use So Delicious brand Coconut Milk</p><p class="line" itemprop="recipeIngredient"><strong>2</strong> Tbl vegan Parmesan Parma, Go Veggie, etc. all have good products - you could also use Nutritional Yeast to get that &quot;cheesy&quot; flavor. You can do a search on <a href="https://Amazon.com">Amazon.com</a> for &quot;vegan parmesan&quot; and you can get most of them there.</p><p class="line" itemprop="recipeIngredient">Salt &amp; Pepper to taste</p><p class="line" itemprop="recipeIngredient">Vegetable Oil for pan frying</p><br/><p class="line" itemprop="recipeIngredient"><strong>FOR THE DIPPING SAUCE:</strong></p><p class="line" itemprop="recipeIngredient"><strong>1</strong> C vegan Sour Cream Tofutti or Follow Your Heart both make good vegan versions</p><p class="line" itemprop="recipeIngredient"><strong>1/4</strong> C vegan Parmesan Parma, Go Veggie, etc. all have good products - you could also use Nutritional Yeast to get that &quot;cheesy&quot; flavor</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> tsp Dijon Mustard or more to taste</p><p class="line" itemprop="recipeIngredient">Salt &amp; Pepper to taste</p><p></p>
             </div>
         </div>
         
@@ -181,7 +240,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Begin with making the &quot;flax egg&quot;. Combine 1 Tbl of ground flax seed to 3 Tbl of water. Mix well and place in the refrigerator. 15 minutes minimum.</p><p class="line">Using a grater or food processor with the grating attachment, process the zucchini and onion together. Transfer to a large bowl and fold in the corn.</p><p class="line">To the zucchini and corn mixture, add the cornmeal, flour, salt and pepper, vegan parmesan (or nutritional yeast), the flax &quot;egg&quot; mixture and non-dairy milk. Combine well and set aside.</p><p class="line">Meanwhile, heat a large skillet on high heat. Add a small amount of oil.</p><p class="line">We used a mini scoop to get these small patties, but you could make them larger with an ice cream scoop or just use a spoon. It&apos;s a dense mixture, so flatten them slightly before flipping.</p><p class="line">Allow to get golden brown on both sides and cooked through.</p><p class="line">While they are cooking, combine all ingredients for the dipping sauce. Taste for seasoning.</p><p class="line">Remove the cooked patties to a paper towel to drain and immediately season with salt while still hot. Finish the remaining patties.</p><p class="line">Serve warm.</p>
+            <p class="line" itemprop="recipeInstructions">Begin with making the &quot;flax egg&quot;. Combine 1 Tbl of ground flax seed to 3 Tbl of water. Mix well and place in the refrigerator. 15 minutes minimum.</p><p class="line" itemprop="recipeInstructions">Using a grater or food processor with the grating attachment, process the zucchini and onion together. Transfer to a large bowl and fold in the corn.</p><p class="line" itemprop="recipeInstructions">To the zucchini and corn mixture, add the cornmeal, flour, salt and pepper, vegan parmesan (or nutritional yeast), the flax &quot;egg&quot; mixture and non-dairy milk. Combine well and set aside.</p><p class="line" itemprop="recipeInstructions">Meanwhile, heat a large skillet on high heat. Add a small amount of oil.</p><p class="line" itemprop="recipeInstructions">We used a mini scoop to get these small patties, but you could make them larger with an ice cream scoop or just use a spoon. It&apos;s a dense mixture, so flatten them slightly before flipping.</p><p class="line" itemprop="recipeInstructions">Allow to get golden brown on both sides and cooked through.</p><p class="line" itemprop="recipeInstructions">While they are cooking, combine all ingredients for the dipping sauce. Taste for seasoning.</p><p class="line" itemprop="recipeInstructions">Remove the cooked patties to a paper towel to drain and immediately season with salt while still hot. Finish the remaining patties.</p><p class="line" itemprop="recipeInstructions">Serve warm.</p>
         </div>
     </div>
     
@@ -191,7 +250,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

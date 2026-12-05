@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -110,7 +169,7 @@
         
         <div class="photobox">
             
-            <a href="https://scontent-dfw5-2.cdninstagram.com/v/t51.2885-15/e35/p1080x1080/75553992_571036756806844_4564910055065237557_n.jpg?_nc_ht=scontent-dfw5-2.cdninstagram.com&_nc_cat=104&_nc_ohc=rbibKkV8NrkAX-fmaPE&tp=1&oh=a697c0235625dcf69df6f462bba6de24&oe=600457E5">
+            <a href="https://scontent-dfw5-2.cdninstagram.com/v/t51.2885-15/e35/p1080x1080/75553992_571036756806844_4564910055065237557_n.jpg?_nc_ht=scontent-dfw5-2.cdninstagram.com&amp;_nc_cat=104&amp;_nc_ohc=rbibKkV8NrkAX-fmaPE&amp;tp=1&amp;oh=a697c0235625dcf69df6f462bba6de24&amp;oe=600457E5">
                 <img src="Images/768A0ADD-FBC6-424A-A49F-8F0FFA3E5E9B-26940-00000D0DB9734593/275ED999-72E2-42EE-A225-79B4A2ACFE64-26940-00000D0E4012C696.jpg" itemprop="image" class="photo photoswipe"/>
             </a>
             
@@ -179,7 +238,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">1. Heat oil in a pan on medium heat, add sliced red onions, season with salt and black pepper and cook for 5-10 minutes until onions brown and soften. The goal is for them start to caramalise before adding in the rest of the ingredients.</p><p class="line">2. Add garlic and cook for a minute until they soften then add in green beans. Mix to combine with onions and garlic. Place a lid on the pan and allow the green beans to cook for around 5 minutes. Remove lid and mix, season with vegan butter(optional) salt and black pepper and cook for another few minutes. Don’t over cook the greens! You want them still vibrant in colour with a very slight bite to them.</p><p class="line">3. When there is just a few minutes of cooking time left, add spring greens, nutritional yeast and lemon/vinegar and mix. Taste to adjust seasoning. Once greens have wilted remove from heat and serve with smokey coconut flakes.</p>
+            <ol><li class="line" itemprop="recipeInstructions">Heat oil in a pan on medium heat, add sliced red onions, season with salt and black pepper and cook for 5-10 minutes until onions brown and soften. The goal is for them start to caramalise before adding in the rest of the ingredients.</li><li class="line" itemprop="recipeInstructions">Add garlic and cook for a minute until they soften then add in green beans. Mix to combine with onions and garlic. Place a lid on the pan and allow the green beans to cook for around 5 minutes. Remove lid and mix, season with vegan butter(optional) salt and black pepper and cook for another few minutes. Don’t over cook the greens! You want them still vibrant in colour with a very slight bite to them.</li><li class="line" itemprop="recipeInstructions">When there is just a few minutes of cooking time left, add spring greens, nutritional yeast and lemon/vinegar and mix. Taste to adjust seasoning. Once greens have wilted remove from heat and serve with smokey coconut flakes.</li></ol>
         </div>
     </div>
     
@@ -189,7 +248,14 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
 
 
     

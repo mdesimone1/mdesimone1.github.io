@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Prepare your green lentils by boiling 2 cups of water with 1 cup of dry green lentils. Turn down to a simmer and cover for 30-35 minutes, or until almost tender. Strain and set aside.</p><p class="line">While your lentils are cooking, drizzle 2 tbsp of coconut oil in a large skillet over medium heat. Sauté 1 diced medium yellow onion in the coconut oil for 3-4 minutes. Add in minced garlic and ginger and continue to cook for another minute.</p><p class="line">Pour diced tomatoes into the pan with the onion, garlic, and ginger. Cook for 1-2 minutes, then add in 1 tbsp of brown mustard seeds. Stir and let the seeds cook for another minute.</p><p class="line">Once the seeds are fragrant, pour in 1 1/2 cups of vegetable broth. Stir in tomato paste and spices: turmeric, garam masala, cumin, and chili powder. Add in cooked lentils. Let simmer for 10 minutes.</p><p class="line">Pour in 1 cup of coconut milk and stir. Let simmer for another 5 minutes.</p><p class="line">Serve daal with brown basmati rice and a few sprinkles of cilantro leaves.</p>
+            <p class="line" itemprop="recipeInstructions">Prepare your green lentils by boiling 2 cups of water with 1 cup of dry green lentils. Turn down to a simmer and cover for 30-35 minutes, or until almost tender. Strain and set aside.</p><p class="line" itemprop="recipeInstructions">While your lentils are cooking, drizzle 2 tbsp of coconut oil in a large skillet over medium heat. Sauté 1 diced medium yellow onion in the coconut oil for 3-4 minutes. Add in minced garlic and ginger and continue to cook for another minute.</p><p class="line" itemprop="recipeInstructions">Pour diced tomatoes into the pan with the onion, garlic, and ginger. Cook for 1-2 minutes, then add in 1 tbsp of brown mustard seeds. Stir and let the seeds cook for another minute.</p><p class="line" itemprop="recipeInstructions">Once the seeds are fragrant, pour in 1 1/2 cups of vegetable broth. Stir in tomato paste and spices: turmeric, garam masala, cumin, and chili powder. Add in cooked lentils. Let simmer for 10 minutes.</p><p class="line" itemprop="recipeInstructions">Pour in 1 cup of coconut milk and stir. Let simmer for another 5 minutes.</p><p class="line" itemprop="recipeInstructions">Serve daal with brown basmati rice and a few sprinkles of cilantro leaves.</p>
         </div>
     </div>
     
@@ -193,7 +252,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -202,6 +265,7 @@
         <p>Calories: 197 | Carbs: 19g | Fat: 13g | Protein: 7g | Sugar: 3g | Sodium: 63mg</p>
     </div>
 </div>
+
 
 
 

@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -183,7 +242,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Grease a bread pan or line with parchment and keep ready. (9 by 5 rectangle or any similar rectangle or smaller square pan).</p><p class="line">In a bowl whisk all the ingredients under chickpea tofu until there are no lumps, or use a blender..(or you can add the ingredients directly to the pan and whisk to combine). I use a blender for quick and smooth batter.</p><p class="line">Pour the chickpea flour mixture into a deep saucepan. Cook over medium heat. Stir continuously. The mixture will start to get lumpy as the pan heats up (see video) and then thicken evenly and considerably. 4 to 5 mins.</p><p class="line">Once the mixture is evenly thick and stiff, keep cooking for another 2 minutes so the chickpea flour gets cooked through. Also tap the spoon or spatula to drop the mixture stuck to it to the pan. If the mixture is starting to brown, reduce the heat to medium low. You can taste test the mixture at this point carefully, to ensure that there is no raw chickpea flour flavor and adjust salt if needed.</p><p class="line">Pour the mixture into the prepared loaf pan or parchment and even it out using a spatula or another parchment if needed. Let it cool, then refrigerate for atleast an hour to set.</p><p class="line">Remove the set slab from the pan. Slice into cubes. Store in an airtight container refrigerated for upto 4 days. The tofu can leak some moisture while it sits. drain and use.</p>
+            <p class="line" itemprop="recipeInstructions">Grease a bread pan or line with parchment and keep ready. (9 by 5 rectangle or any similar rectangle or smaller square pan).</p><p class="line" itemprop="recipeInstructions">In a bowl whisk all the ingredients under chickpea tofu until there are no lumps, or use a blender..(or you can add the ingredients directly to the pan and whisk to combine). I use a blender for quick and smooth batter.</p><p class="line" itemprop="recipeInstructions">Pour the chickpea flour mixture into a deep saucepan. Cook over medium heat. Stir continuously. The mixture will start to get lumpy as the pan heats up (see video) and then thicken evenly and considerably. 4 to 5 mins.</p><p class="line" itemprop="recipeInstructions">Once the mixture is evenly thick and stiff, keep cooking for another 2 minutes so the chickpea flour gets cooked through. Also tap the spoon or spatula to drop the mixture stuck to it to the pan. If the mixture is starting to brown, reduce the heat to medium low. You can taste test the mixture at this point carefully, to ensure that there is no raw chickpea flour flavor and adjust salt if needed.</p><p class="line" itemprop="recipeInstructions">Pour the mixture into the prepared loaf pan or parchment and even it out using a spatula or another parchment if needed. Let it cool, then refrigerate for atleast an hour to set.</p><p class="line" itemprop="recipeInstructions">Remove the set slab from the pan. Slice into cubes. Store in an airtight container refrigerated for upto 4 days. The tofu can leak some moisture while it sits. drain and use.</p>
         </div>
     </div>
     
@@ -202,7 +261,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -211,6 +274,7 @@
         <p>Sodium 315mg<br/>Potassium 253mg<br/>Carbohydrates 17g<br/>Fiber 3g<br/>Protein 6g<br/>Calcium 17mg<br/>Iron 1.6mg</p>
     </div>
 </div>
+
 
 
 

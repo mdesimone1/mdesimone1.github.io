@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <style type="text/css">
+            /* Shared styles */
+            body {
+                font-family: Helvetica, sans-serif;
+                font-size: 16.0px;
+                color: #34302e;
+                margin: 0.25in;
+            }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
+            .name {
+                font-size: 18.0px;
+                font-family: Helvetica, sans-serif;
+                font-weight: normal;
+                margin: 0 0 10px 0;
+            }
+            .categories {
+                color: #605D5D;
+                font-size: 14.0px;
+                font-family: Helvetica, sans-serif;
+                font-style: italic;
+            }
+            .rating {
+                color: #d10505;
+                font-size: 14.0px;
+            }
+            .metadata {
+                font-size: 14.0px;
+            }
+            .infobox p {
+                margin: 0;
+                line-height: 150%;
+            }
+            .subhead {
+                color: #d10505;
+                font-weight: bold;
+                font-size: 14.0px;
+                text-transform: uppercase;
+                margin: 10px 0;
+            }
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
+            .ingredients p {
+                margin: 4px 0;
+            }
+            /* To prevent nutrition/directions from getting too close
+               to ingredients */
+            .ingredients {
+                padding-bottom: 10px;
+            }
+            .clear {
+                clear:both;
+            }
+            a {
+                color: #4990E2;
+                text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
+            }
+            /* Full page specific styles */
+            .text {
+                line-height: 130%;
+            }
+            .photobox {
+                
+                float: left;
+                margin-right: 14px;
+                
+                
+            }
+            .photo {
+                max-width: 140.0px;
+                max-height: 140.0px;
+                width: auto;
+                height: auto;
+            }
+            
+            .inline-image {
+                max-width: 25%;
+                max-height: 25%;
+                width: auto;
+                height: auto;
+            }
+            .photoswipe {
+                border: 1px #dddddd solid;
+                cursor: pointer;
+            }
+            .pswp__caption__center {
+                text-align: center !important;
+            }
+            .recipe {
+                
+                page-break-after: always;
+                
+                
+            }
+            .recipe:first-child {
+                border-top: 0 none;
+                margin-top: 0;
+                padding-top: 0;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Recipe -->
+<div class="recipe" itemscope itemtype="http://schema.org/Recipe" >
+    
+    <div class="infobox">
+
+        <!-- Image -->
+        
+        <div class="photobox">
+            
+            <a href="https://images.getrecipekit.com/20230113184903-sousvideshrimp.png?aspect_ratio=16:9&amp;quality=90&amp;">
+                <img src="Images/09557EF4-8B5E-46D2-90F8-3720A7B7173C/8AF75BB5-C27D-4538-834D-4137F3056C2A.jpg" itemprop="image" class="photo photoswipe"/>
+            </a>
+            
+            
+        </div>
+        
+
+        <!-- Name -->
+        <h1 itemprop="name" class="name">Perfect Garlic Butter Sous Vide Shrimp</h1>
+        
+        <!-- Info -->
+        
+        
+        <!-- Rating, categories -->
+        <p itemprop="aggregateRating" class="rating" value="0"></p>
+        
+        
+        <p class="metadata">
+        
+            <!-- Cook time, prep time, servings, difficulty -->
+            
+            <b>Prep Time: </b><span itemprop="prepTime">10 minutes</span>
+            
+            <b>Cook Time: </b><span itemprop="cookTime">10-30 minutes</span>
+            
+            <b>Servings: </b><span itemprop="recipeYield">Serves: 2</span>
+            
+
+            <!-- Source -->
+            
+                <b>Source: </b>
+                
+                    <a itemprop="url" href="https://www.primeshrimp.com/blogs/easy-shrimp-recipes/how-to-sous-vide-shrimp-an-insanely-delicious-easy-recipe">
+                        <span itemprop="author">primeshrimp.com</span>
+                    </a>
+                
+                
+            
+        </p>
+        
+        
+        
+        <div class="clear"></div>
+        
+
+    </div>
+    
+    <div class="left-column">
+
+        <!-- Ingredients -->
+        
+        <div class="ingredientsbox">
+            <h3 class="subhead">Ingredients</h3>
+            <div class="ingredients text">
+                <p class="line" itemprop="recipeIngredient"><strong>1</strong> pound of shrimp, peeled and deveined. You can even get pre-sealed, frozen shrimp!</p><p class="line" itemprop="recipeIngredient"><strong>8</strong> half-inch strips of lemon zest or 1 tablespoon lemon juice</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> tablespoon chopped thyme</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> tablespoon chopped oregano</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> tablespoon chopped parsley</p><p class="line" itemprop="recipeIngredient"><strong>4</strong> tablespoons extra virgin olive oil or butter</p><p class="line" itemprop="recipeIngredient"><strong>Tools:</strong></p><p class="line" itemprop="recipeIngredient">Pot of water</p><p class="line" itemprop="recipeIngredient">Sous vide cooker</p><p class="line" itemprop="recipeIngredient">Vacuum cooker or a sealable plastic bag (if not using pre-sealed shrimp)</p><p class="line" itemprop="recipeIngredient">Garlic Herb Butter Shrimp Pack</p><p class="line" itemprop="recipeIngredient">Lemon juice or fresh lemon</p><p class="line" itemprop="recipeIngredient"><strong>Tools:</strong></p><p class="line" itemprop="recipeIngredient">A pot of water</p><p class="line" itemprop="recipeIngredient">Sous vide cooker (optional)</p><p class="line" itemprop="recipeIngredient"><strong>1</strong> pound of shrimp, peeled and deveined</p><p class="line" itemprop="recipeIngredient"><strong>4</strong> tablespoons extra virgin olive oil or butter</p><p class="line" itemprop="recipeIngredient"><strong>8</strong> half-inch strips of lemon zest or 1 tablespoon lemon juice</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> tablespoon chopped thyme</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> tablespoon chopped oregano</p><p class="line" itemprop="recipeIngredient"><strong>½</strong> tablespoon chopped parsley</p><p class="line" itemprop="recipeIngredient">Tools</p><p class="line" itemprop="recipeIngredient">Sous vide cooker</p><p class="line" itemprop="recipeIngredient">Vacuum cooker or a sealable plastic bag (if not using pre-sealed shrimp)</p>
+            </div>
+        </div>
+        
+        
+        <!-- Nutrition (in two-column mode it goes below the ingredients) -->
+        
+
+    </div>
+    
+    <div class="right-column">
+    
+    <!-- Description -->
+    
+
+    <!-- Directions -->
+    
+    <div class="directionsbox">
+        <h3 class="subhead">Directions</h3>
+        <div itemprop="recipeInstructions" class="directions text">
+            <p class="line" itemprop="recipeInstructions">How to Cook The Shrimp</p><p class="line" itemprop="recipeInstructions">Set up your sous vide cooker inside a pot of water. Set the temperature to about 135°F (57°C) or as you prefer based on the chart further down. If you’re using pre-sealed shrimp, follow the temperature instructions.</p><p class="line" itemprop="recipeInstructions">If you aren’t using pre-sealed shrimp, place your shrimp into a bowl and mix with the lemon, thyme, oregano, parsley, and butter or olive oil. If you’re using pre-sealed shrimp, these ingredients will need to be added after cooking.</p><p class="line" itemprop="recipeInstructions">Seal the bag with a vacuum sealer. If you do not have a vacuum sealer, you can seal a zip-top bag using the water displacement method described below.</p><p class="line" itemprop="recipeInstructions">Place the shrimp bag into the water and cook for about 15 minutes. If you’re using frozen pre-sealed shrimp, cook for 35 minutes.</p><p class="line" itemprop="recipeInstructions">Remove the shrimp from the pot and take it out of the bag. If you’re using pre-sealed shrimp, you can add the seasonings now.</p><p class="line" itemprop="recipeInstructions">Serve alone or over rice, pasta, or vegetables. Bon appetit!</p><p class="line" itemprop="recipeInstructions">Place food in a bag and seal most of the bag, leaving a small space open so excess air can escape. Don’t use water that is so hot that it may burn you.</p><p class="line" itemprop="recipeInstructions">Submerge the bag slowly into water. As you submerge the bag, massage the area around the food to help get rid of extra air.</p><p class="line" itemprop="recipeInstructions">Once the food is completely submerged, seal the rest of the bag.</p><p class="line" itemprop="recipeInstructions">Put the sous vide cooker in a pot of water and set the water temperature to 165°F (74°C)</p><p class="line" itemprop="recipeInstructions">Place the pouch, frozen in the water and cook for 10 minutes</p><p class="line" itemprop="recipeInstructions">Remove from water, open, and add a squeeze of lemon over the top. Serve alone or over pasta, rice, or veggies.</p><p class="line" itemprop="recipeInstructions">Bring a pot of two quarts of water to a boil on the stove</p><p class="line" itemprop="recipeInstructions">Place the frozen pouch in the water and cook for 7 minutes, turning the shrimp packet 2-3 times during cooking.</p><p class="line" itemprop="recipeInstructions">Remove from the pot and let it stand 2 minutes before serving. Add a squeeze of lemon. Serve alone or over pasta, rice, or veggies.</p><p class="line" itemprop="recipeInstructions">Set up your sous vide cooker inside a pot of water. Set the temperature to about 135°F (57°C) or as you prefer based on the chart below.</p><p class="line" itemprop="recipeInstructions">If using pre-sealed shrimp, follow the temperature instructions on the label.</p><p class="line" itemprop="recipeInstructions">Place your shrimp into a bowl and mix with the lemon, thyme, oregano, parsley, and butter or olive oil.</p><p class="line" itemprop="recipeInstructions">If using pre-sealed shrimp, these ingredients will need to be added after cooking.</p><p class="line" itemprop="recipeInstructions">Seal the bag with a vacuum sealer. If you do not have a vacuum sealer, you can seal a zip-top bag using the water displacement method described below.</p><p class="line" itemprop="recipeInstructions">Place the shrimp bag into the water and cook for about 15 minutes or until shrimp becomes pink in color and reaches at least 130°F.</p><p class="line" itemprop="recipeInstructions">If using frozen pre-sealed shrimp, cook for 35 minutes.</p><p class="line" itemprop="recipeInstructions">Remove the shrimp from the pot and take it out of the bag.</p><p class="line" itemprop="recipeInstructions">If using pre-sealed shrimp, add the seasonings now.</p><p class="line" itemprop="recipeInstructions">Serve alone or over rice, pasta, or vegetables. Bon appetit!</p>
+        </div>
+    </div>
+    
+
+    <!-- Notes -->
+    
+
+    <!-- Nutrition (in regular mode it goes below the notes) -->
+    
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
+
+
+
+
+
+    
+    
+    </div>
+    
+    <div class="clear"></div>
+
+</div>
+
+
+
+
+
+    </body>
+</html>

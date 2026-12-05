@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Bake the tofu: Press the tofu for atleast 15 mins. Then use your hands to tear the tofu into bite sized pieces so that they are organically shaped. Add to a bowl.</p><p class="line">Mix the garlic powder, paprika and poultry seasoning(if using) into the corn starch. Then sprinkle all over the tofu, toss well to coat. Spread this tofu on a parchment-lined baking sheet, then bake at 400F (205C) for 20-25 minutes.</p><p class="line">Crush the spices. Add the cumin seeds, cloves, cardamom pod, black peppercorns to a mortar and pestle and crush to make a coarse mixture. You can also put them in a spice blender and pulse. We want the spices to be coarsely broken down and not powder.</p><p class="line">Make the sauce: Heat the oil in a skillet over medium heat. Once the oil is hot add the crushed spices, cinnamon stick, bay leaves and cook until the bay leaves start to turn brown and the spices are fragrant.</p><p class="line">Then add the onion and a good pinch of salt and cook until the onion is golden. Depending on your pan you might need to sprinkle a little bit of water every now and then to deglaze, as well as to help the onions brown. Sometimes the onions don’t have enough moisture so you’ll want some moisture for the heat conduction from the pan into the onions and they’ll brown evenly. (5-8 mins)</p><p class="line">Once they are starting to get golden, add in the green chili and the ginger garlic paste, then mix well and continue to cook for a minute or two, then add in the garam masala and Kashmiri chili powder or paprika.</p><p class="line">Stir really well, then add the tomatoes, salt and mix well and cook until the tomatoes are really jammy. Add sprinkles of water in between to help the tomatoes cook evenly. 5-7 mins. Mash the large pieces and continue to cook. Once the tomatoes are jammy, add ½ a cup to ¾ of water and mix well.</p><p class="line">Once the mixture starts to come to a boil, taste and adjust the salt and flavor in the sauce. Then add the baked tofu and toss well to coat.</p><p class="line">Let it simmer for a minute or two then switch off the heat. We simmer the tofu just for a minute so that it stays somewhat crisp. Garnish with cilantro, and serve with some flat bread, Naan, garlic bread or rice.</p>
+            <p class="line" itemprop="recipeInstructions">Bake the tofu: Press the tofu for atleast 15 mins. Then use your hands to tear the tofu into bite sized pieces so that they are organically shaped. Add to a bowl.</p><p class="line" itemprop="recipeInstructions">Mix the garlic powder, paprika and poultry seasoning(if using) into the corn starch. Then sprinkle all over the tofu, toss well to coat. Spread this tofu on a parchment-lined baking sheet, then bake at 400F (205C) for 20-25 minutes.</p><p class="line" itemprop="recipeInstructions">Crush the spices. Add the cumin seeds, cloves, cardamom pod, black peppercorns to a mortar and pestle and crush to make a coarse mixture. You can also put them in a spice blender and pulse. We want the spices to be coarsely broken down and not powder.</p><p class="line" itemprop="recipeInstructions">Make the sauce: Heat the oil in a skillet over medium heat. Once the oil is hot add the crushed spices, cinnamon stick, bay leaves and cook until the bay leaves start to turn brown and the spices are fragrant.</p><p class="line" itemprop="recipeInstructions">Then add the onion and a good pinch of salt and cook until the onion is golden. Depending on your pan you might need to sprinkle a little bit of water every now and then to deglaze, as well as to help the onions brown. Sometimes the onions don’t have enough moisture so you’ll want some moisture for the heat conduction from the pan into the onions and they’ll brown evenly. (5-8 mins)</p><p class="line" itemprop="recipeInstructions">Once they are starting to get golden, add in the green chili and the ginger garlic paste, then mix well and continue to cook for a minute or two, then add in the garam masala and Kashmiri chili powder or paprika.</p><p class="line" itemprop="recipeInstructions">Stir really well, then add the tomatoes, salt and mix well and cook until the tomatoes are really jammy. Add sprinkles of water in between to help the tomatoes cook evenly. 5-7 mins. Mash the large pieces and continue to cook. Once the tomatoes are jammy, add ½ a cup to ¾ of water and mix well.</p><p class="line" itemprop="recipeInstructions">Once the mixture starts to come to a boil, taste and adjust the salt and flavor in the sauce. Then add the baked tofu and toss well to coat.</p><p class="line" itemprop="recipeInstructions">Let it simmer for a minute or two then switch off the heat. We simmer the tofu just for a minute so that it stays somewhat crisp. Garnish with cilantro, and serve with some flat bread, Naan, garlic bread or rice.</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Saturated Fat 1g<br/>Sodium 340mg<br/>Potassium 238mg<br/>Carbohydrates 15g<br/>Fiber 4g<br/>Protein 10g<br/>Vitamin C 13mg<br/>Calcium 158mg<br/>Iron 2mg</p>
     </div>
 </div>
+
 
 
 

@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">TOFU AND CAULIFLOWER: Preheat your oven to 425 degrees F (218 C) and line a baking sheet with parchment paper.</p><p class="line">Place the bite-sized cauliflower florets and 1-inch pieces of tofu onto the baking sheet. Drizzle with oil then sprinkle with curry powder and salt. Toss to thoroughly coat. Bake for 20-25 minutes, tossing halfway through. The cauliflower will be tender and golden brown on the outside and the tofu slightly crispy.</p><p class="line">KORMA SAUCE: Meanwhile, heat the oil in a large rimmed skillet or pot over medium heat. Once hot, add the onions, garlic, and ginger. Cook over medium heat, stirring occasionally, until the onions are soft and golden, about 10 minutes.</p><p class="line">Stir in the curry powder, tomato paste, and sea salt and continue cooking for 2-3 minutes, until fragrant. Next add 1/2 cup (120 ml) of water to deglaze the pan. Stir and cook for about 3 more minutes until the water has reduced slightly.</p><p class="line">Place the onion and spice mixture into a high-speed blender with 1 ½ cups (360 ml) of water (adjust amount if altering batch size) and the cashews. Blend on high until the mixture is smooth and creamy, about 2 minutes.</p><p class="line">Pour the contents of the blender back into the pan and bring to a simmer over medium heat. Reduce heat and simmer for 10-15 minutes, or until the sauce has thickened.</p><p class="line">COMBINE: Once the roasted cauliflower and tofu look crispy, add them to the sauce and reduce for about 5 minutes until the consistency is to your liking (we prefer it to be almost a cheese sauce consistency). Taste and adjust as needed, adding more salt for overall flavor or optional lemon juice for brightness.</p><p class="line">We like to serve it over rice with dairy-free yogurt, pickled onions, and cilantro (all optional, but extra delicious!). Store in a sealed container in the refrigerator for up to 4-5 days or in the freezer for 1 month (or longer).</p>
+            <p class="line" itemprop="recipeInstructions">TOFU AND CAULIFLOWER: Preheat your oven to 425 degrees F (218 C) and line a baking sheet with parchment paper.</p><p class="line" itemprop="recipeInstructions">Place the bite-sized cauliflower florets and 1-inch pieces of tofu onto the baking sheet. Drizzle with oil then sprinkle with curry powder and salt. Toss to thoroughly coat. Bake for 20-25 minutes, tossing halfway through. The cauliflower will be tender and golden brown on the outside and the tofu slightly crispy.</p><p class="line" itemprop="recipeInstructions">KORMA SAUCE: Meanwhile, heat the oil in a large rimmed skillet or pot over medium heat. Once hot, add the onions, garlic, and ginger. Cook over medium heat, stirring occasionally, until the onions are soft and golden, about 10 minutes.</p><p class="line" itemprop="recipeInstructions">Stir in the curry powder, tomato paste, and sea salt and continue cooking for 2-3 minutes, until fragrant. Next add 1/2 cup (120 ml) of water to deglaze the pan. Stir and cook for about 3 more minutes until the water has reduced slightly.</p><p class="line" itemprop="recipeInstructions">Place the onion and spice mixture into a high-speed blender with 1 ½ cups (360 ml) of water (adjust amount if altering batch size) and the cashews. Blend on high until the mixture is smooth and creamy, about 2 minutes.</p><p class="line" itemprop="recipeInstructions">Pour the contents of the blender back into the pan and bring to a simmer over medium heat. Reduce heat and simmer for 10-15 minutes, or until the sauce has thickened.</p><p class="line" itemprop="recipeInstructions">COMBINE: Once the roasted cauliflower and tofu look crispy, add them to the sauce and reduce for about 5 minutes until the consistency is to your liking (we prefer it to be almost a cheese sauce consistency). Taste and adjust as needed, adding more salt for overall flavor or optional lemon juice for brightness.</p><p class="line" itemprop="recipeInstructions">We like to serve it over rice with dairy-free yogurt, pickled onions, and cilantro (all optional, but extra delicious!). Store in a sealed container in the refrigerator for up to 4-5 days or in the freezer for 1 month (or longer).</p>
         </div>
     </div>
     
@@ -204,7 +263,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -213,6 +276,7 @@
         <p>Calories: 307<br/>Carbohydrates: 17.3 g<br/>Protein: 17.5 g<br/>Fat: 21.4 g<br/>Saturated Fat: 3.4 g<br/>Polyunsaturated Fat: 5.3 g<br/>Monounsaturated Fat: 11.3 g<br/>Trans Fat: 0 g<br/>Cholesterol: 0 mg<br/>Sodium: 620 mg<br/>Potassium: 651 mg<br/>Fiber: 4 g<br/>Sugar: 5.8 g<br/>Vitamin A: 22 IU<br/>Vitamin C: 40 mg<br/>Calcium: 432 mg<br/>Iron: 5.6 mg</p>
     </div>
 </div>
+
 
 
 

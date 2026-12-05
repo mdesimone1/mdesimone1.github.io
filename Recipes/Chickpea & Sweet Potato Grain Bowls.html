@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Bring a large pot of water to a boil over high heat. Add sorghum (or farro); reduce heat to medium-low and simmer, uncovered and stirring occasionally, until tender, 50 minutes to 1 hour for sorghum and 30 minutes for farro. Drain and set aside to cool.</p><p class="line">Meanwhile, place a large rimmed baking sheet on center oven rack; preheat to 425°F. Place sweet potatoes in a large bowl. Add 1½ tablespoons oil and ½ teaspoon each paprika, coriander and onion powder; toss to coat. Remove the hot pan from the oven; spread the sweet potato mixture on it in an even layer, ensuring most of the sweet potatoes are not touching. Using a rubber spatula, scrape as much oil and seasoning as possible from the bowl onto the potatoes; reserve the bowl. Roast the sweet potatoes for 10 minutes.</p><p class="line">Meanwhile, place chickpeas in the reserved bowl. Add 1½ tablespoons oil, ¼ teaspoon salt and the remaining ½ teaspoon each paprika and coriander; toss to coat. Remove the sweet potatoes from the oven; stir and move them to the edges of the pan to create space in the center. Spread the chickpeas in an even layer in the center space. Roast, stirring every 10 minutes, until the chickpeas are crispy and the sweet potatoes are tender and browned in spots, 20 to 30 minutes. Let cool completely, about 15 minutes.</p><p class="line">PHOTOGRAPHER: JEN CAUSEY, FOOD STYLIST: JENNIFER WENDORF, PROP STYLIST: CHRISTINA BROCKMAN</p><p class="line">Whisk ½ cup yogurt, 3 tablespoons each water and lemon juice, 2 tablespoons oil, 1 tablespoon tahini, 1 teaspoon mustard and ¼ teaspoon salt in a medium bowl until combined. Combine 3 cups salad greens, the sorghum (or farro) and the remaining ¼ teaspoon salt in a large bowl. Drizzle with ¼ cup of the dressing; toss to coat. Divide among 4 wide bowls; top each bowl with sweet potatoes, chickpeas, avocado and 2 tablespoons feta; drizzle each with ¾ teaspoon oil and about 2 tablespoons dressing.</p>
+            <p class="line" itemprop="recipeInstructions">Bring a large pot of water to a boil over high heat. Add sorghum (or farro); reduce heat to medium-low and simmer, uncovered and stirring occasionally, until tender, 50 minutes to 1 hour for sorghum and 30 minutes for farro. Drain and set aside to cool.</p><p class="line" itemprop="recipeInstructions">Meanwhile, place a large rimmed baking sheet on center oven rack; preheat to 425°F. Place sweet potatoes in a large bowl. Add 1½ tablespoons oil and ½ teaspoon each paprika, coriander and onion powder; toss to coat. Remove the hot pan from the oven; spread the sweet potato mixture on it in an even layer, ensuring most of the sweet potatoes are not touching. Using a rubber spatula, scrape as much oil and seasoning as possible from the bowl onto the potatoes; reserve the bowl. Roast the sweet potatoes for 10 minutes.</p><p class="line" itemprop="recipeInstructions">Meanwhile, place chickpeas in the reserved bowl. Add 1½ tablespoons oil, ¼ teaspoon salt and the remaining ½ teaspoon each paprika and coriander; toss to coat. Remove the sweet potatoes from the oven; stir and move them to the edges of the pan to create space in the center. Spread the chickpeas in an even layer in the center space. Roast, stirring every 10 minutes, until the chickpeas are crispy and the sweet potatoes are tender and browned in spots, 20 to 30 minutes. Let cool completely, about 15 minutes.</p><p class="line" itemprop="recipeInstructions">PHOTOGRAPHER: JEN CAUSEY, FOOD STYLIST: JENNIFER WENDORF, PROP STYLIST: CHRISTINA BROCKMAN</p><p class="line" itemprop="recipeInstructions">Whisk ½ cup yogurt, 3 tablespoons each water and lemon juice, 2 tablespoons oil, 1 tablespoon tahini, 1 teaspoon mustard and ¼ teaspoon salt in a medium bowl until combined. Combine 3 cups salad greens, the sorghum (or farro) and the remaining ¼ teaspoon salt in a large bowl. Drizzle with ¼ cup of the dressing; toss to coat. Divide among 4 wide bowls; top each bowl with sweet potatoes, chickpeas, avocado and 2 tablespoons feta; drizzle each with ¾ teaspoon oil and about 2 tablespoons dressing.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>Calories 649, Fat 34g, Saturated Fat 7g, Cholesterol 17mg, Carbohydrates 71g, Total Sugars 8g, Added Sugars 0g, Protein 19g, Fiber 12g, Sodium 718mg, Potassium 779mg</p>
     </div>
 </div>
+
 
 
 

@@ -10,6 +10,10 @@
                 color: #34302e;
                 margin: 0.25in;
             }
+            @page {
+                size: letter portrait;
+                margin: 0.25in;
+            }
             .name {
                 font-size: 18.0px;
                 font-family: Helvetica, sans-serif;
@@ -40,7 +44,61 @@
                 text-transform: uppercase;
                 margin: 10px 0;
             }
-            
+
+            /* Shared Markdown heading & list styles */
+            /* Shared styling for user-authored Markdown headings and lists.
+   Loaded via Html.readExtraFile and injected into the recipe templates in place of the
+   {{{ markdown_styles }}} token. Template-specific tweaks (e.g. the interactive tap-highlight
+   halo in recipe-view) live in the including template and override these. */
+
+/* Headings — distinct from the section headers/subheads. */
+.md-heading {
+    color: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.6em 0 0.3em;
+    padding: 0;
+}
+h1.md-heading { font-size: 1.4em; }
+h2.md-heading { font-size: 1.3em; }
+h3.md-heading { font-size: 1.2em; }
+h4.md-heading { font-size: 1.1em; }
+h5.md-heading { font-size: 1.0em; }
+h6.md-heading { font-size: 0.9em; }
+
+/* Lists. Markers are drawn via ::before (native marker disabled) so they live inside the list
+   item's box — keeping them within the tap highlight — while a negative-margin marker box gives a
+   hanging indent so wrapped lines align past the marker. */
+ul, ol {
+    margin: 1em 0;
+    padding-left: 0;
+    list-style: none;
+}
+ol {
+    counter-reset: md-item;
+}
+/* List items by default are 1em apart for directions, description, and notes.
+   Ingredients and nutrition override. */
+li {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+li::before {
+    display: inline-block;
+    width: 1.5em;
+    margin-left: -1.5em;
+}
+ul > li::before {
+    content: "\2022"; /* bullet • */
+}
+ol > li {
+    counter-increment: md-item;
+}
+ol > li::before {
+    content: counter(md-item) ".";
+}
+
+
             .ingredients p {
                 margin: 4px 0;
             }
@@ -55,6 +113,7 @@
             a {
                 color: #4990E2;
                 text-decoration: none;
+                overflow-wrap: anywhere; /* A long web address has no spaces to wrap at */
             }
             /* Full page specific styles */
             .text {
@@ -185,7 +244,7 @@
     <div class="directionsbox">
         <h3 class="subhead">Directions</h3>
         <div itemprop="recipeInstructions" class="directions text">
-            <p class="line">Dissolve yeast in warm water in warmed bowl.</p><p class="line">Add salt, olive oil, and 2 1/2 cup flour.</p><p class="line">Attach bowl and dough hook, turn to speed 2 and mix 1 minute.</p><p class="line">Continuing on speed 2, add remaining flour, 1/2 cup at a time, until dough clings to dough hook and cleans sides of bowl. Knead on speed 2 for 2 minutes.</p><p class="line">Place in greased bowl, turning to grease top.</p><p class="line">Cover, let rise in warm place until doubled in bulk (about 1 hour).</p><p class="line">Punch dough down.</p><p class="line">Brush 14 inch pizza pan with oil.</p><p class="line">Press dough across bottom of pan forming collar around edge to hold filling Top with fillings and bake at 450°F for 15 to 20 minutes.</p>
+            <p class="line" itemprop="recipeInstructions">Dissolve yeast in warm water in warmed bowl.</p><p class="line" itemprop="recipeInstructions">Add salt, olive oil, and 2 1/2 cup flour.</p><p class="line" itemprop="recipeInstructions">Attach bowl and dough hook, turn to speed 2 and mix 1 minute.</p><p class="line" itemprop="recipeInstructions">Continuing on speed 2, add remaining flour, 1/2 cup at a time, until dough clings to dough hook and cleans sides of bowl. Knead on speed 2 for 2 minutes.</p><p class="line" itemprop="recipeInstructions">Place in greased bowl, turning to grease top.</p><p class="line" itemprop="recipeInstructions">Cover, let rise in warm place until doubled in bulk (about 1 hour).</p><p class="line" itemprop="recipeInstructions">Punch dough down.</p><p class="line" itemprop="recipeInstructions">Brush 14 inch pizza pan with oil.</p><p class="line" itemprop="recipeInstructions">Press dough across bottom of pan forming collar around edge to hold filling Top with fillings and bake at 450°F for 15 to 20 minutes.</p>
         </div>
     </div>
     
@@ -195,7 +254,11 @@
 
     <!-- Nutrition (in regular mode it goes below the notes) -->
     
-        <!-- Used in two different places depending on the recipe layout -->
+        <!-- Used in two different places depending on the recipe layout. Shows the structured
+     USDA label (when present) and/or the free-form nutrition text. -->
+
+
+
 
 
 <div class="nutritionbox textbox">
@@ -204,6 +267,7 @@
         <p>Fat: 3.1<br/>Calories: 310<br/>Saturated Fat: 0.5<br/>Sodium: 295<br/>Fiber: 2.6<br/>Sugar: 0.2<br/>Carbohydrate: 60.4<br/>Cholesterol: 0<br/>Protein: 8.8</p>
     </div>
 </div>
+
 
 
 
